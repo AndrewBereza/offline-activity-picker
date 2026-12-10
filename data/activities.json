@@ -2,761 +2,761 @@
   {
     "id": "walk-new", "kind": "explore", "time": [1,2], "who": "spk", "where": "o", "energy": [1,2], "cost": 0, "needs": ["dry"], "only": [], "places": [],
     "en": {"title":"Walk a street you have never walked","need":"Shoes.","first":"Leave the building. At the first corner, turn the way you normally don't."},
-    "uk": {"title":"Пройдіться вулицею, якою ще не ходили","need":"Взуття.","first":"Вийдіть із дому. На першому ж розі поверніть туди, куди зазвичай не повертаєте."}
+    "uk": {"title":"Пройдися незнайомою вулицею","need":"Взуття.","first":"Вийди з дому. На першому ж розі поверни туди, куди зазвичай не повертаєш."}
   },
   {
     "id": "draw-object", "kind": "make", "time": [1], "who": "sk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Draw one object on your desk","need":"A pen and any paper.","first":"Pick the most boring object within reach. Set a timer for 10 minutes and draw only its outline."},
-    "uk": {"title":"Намалюйте один предмет зі свого столу","need":"Ручка й будь-який папір.","first":"Оберіть найнудніший предмет під рукою. Поставте таймер на 10 хвилин і малюйте лише його контур."}
+    "uk": {"title":"Намалюй один предмет зі свого столу","need":"Ручка й будь-який папір.","first":"Обери найнудніший предмет під рукою. Постав таймер на 10 хвилин і малюй лише його контур."}
   },
   {
     "id": "bread", "kind": "make", "time": [3], "who": "spk", "where": "i", "energy": [2], "cost": 1, "needs": ["power"], "only": [], "places": [],
     "en": {"title":"Bake a loaf of bread","need":"Flour, dry yeast, salt, water and an oven.","first":"Mix 500 g flour, 350 ml warm water, 7 g dry yeast and 10 g salt in a bowl. Cover it and leave it for an hour."},
-    "uk": {"title":"Спечіть хлібину","need":"Борошно, сухі дріжджі, сіль, вода й духовка.","first":"Змішайте в мисці 500 г борошна, 350 мл теплої води, 7 г сухих дріжджів і 10 г солі. Накрийте й залиште на годину."}
+    "uk": {"title":"Спечи хлібину","need":"Борошно, сухі дріжджі, сіль, вода й духовка.","first":"Змішай у мисці 500 г борошна, 350 мл теплої води, 7 г сухих дріжджів і 10 г солі. Накрий і залиш на годину."}
   },
   {
     "id": "letter", "kind": "people", "time": [1,2], "who": "s", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Write a letter by hand","need":"Paper, a pen and an envelope.","first":"Write the name of someone you have not spoken to this year at the top of the page."},
-    "uk": {"title":"Напишіть листа від руки","need":"Папір, ручка й конверт.","first":"Угорі сторінки напишіть ім’я людини, з якою ви цього року ще не розмовляли."}
+    "uk": {"title":"Напиши листа від руки","need":"Папір, ручка й конверт.","first":"Угорі сторінки напиши ім’я людини, з якою цього року ще не було розмови."}
   },
   {
     "id": "fix-one", "kind": "fix", "time": [1,2], "who": "sp", "where": "i", "energy": [2,3], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Fix the thing that has been broken for months","need":"Whatever tools you already own.","first":"Walk through your home and stop at the first thing that squeaks, wobbles or drips."},
-    "uk": {"title":"Полагодьте те, що зламане вже кілька місяців","need":"Інструменти, які у вас уже є.","first":"Пройдіться домом і зупиніться біля першої речі, яка скрипить, хитається або протікає."}
+    "uk": {"title":"Полагодь те, що зламане вже кілька місяців","need":"Інструменти, які в тебе вже є.","first":"Пройдися домом і зупинися біля першої речі, яка скрипить, хитається або протікає."}
   },
   {
     "id": "table-game", "kind": "people", "time": [1,2,3], "who": "pgk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Play a board or card game","need":"A deck of cards or any game from the shelf.","first":"Set the game out on the table before you ask anyone. A game that is already set up is hard to refuse."},
-    "uk": {"title":"Зіграйте в настільну гру або в карти","need":"Колода карт або будь-яка гра з полиці.","first":"Розкладіть гру на столі ще до того, як когось кликати. Від уже розкладеної гри важко відмовитися."}
+    "uk": {"title":"Зіграй у настільну гру або в карти","need":"Колода карт або будь-яка гра з полиці.","first":"Розклади гру на столі ще до того, як когось кликати. Від уже розкладеної гри важко відмовитися."}
   },
   {
     "id": "stretch", "kind": "move", "time": [1], "who": "sp", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Stretch slowly for 20 minutes","need":"A patch of floor.","first":"Lie on your back and pull one knee to your chest. Hold it for a full minute, then switch."},
-    "uk": {"title":"20 хвилин повільної розтяжки","need":"Трохи місця на підлозі.","first":"Ляжте на спину й підтягніть одне коліно до грудей. Потримайте цілу хвилину, потім змініть ногу."}
+    "uk": {"title":"20 хвилин повільної розтяжки","need":"Трохи місця на підлозі.","first":"Ляж на спину й підтягни одне коліно до грудей. Потримай цілу хвилину, потім зміни ногу."}
   },
   {
     "id": "cook-new", "kind": "make", "time": [2,3], "who": "spg", "where": "i", "energy": [2], "cost": 1, "needs": ["power"], "only": [], "places": [],
     "en": {"title":"Cook a dish you have never made","need":"A kitchen and a few ingredients.","first":"Pick one ingredient you already have and build the dish around it. Ask a relative or open a cookbook for the method."},
-    "uk": {"title":"Приготуйте страву, якої ще не готували","need":"Кухня й кілька продуктів.","first":"Оберіть один продукт, який уже є вдома, і побудуйте страву довкола нього. Рецепт спитайте в рідних або знайдіть у кулінарній книжці."}
+    "uk": {"title":"Приготуй страву, якої ще не вмієш готувати","need":"Кухня й кілька продуктів.","first":"Обери один продукт, який уже є вдома, і побудуй страву довкола нього. Рецепт спитай у рідних або знайди в кулінарній книжці."}
   },
   {
     "id": "easy-run", "kind": "move", "time": [1,2], "who": "sp", "where": "o", "energy": [3], "cost": 0, "needs": ["dry"], "only": [], "places": ["park"],
     "en": {"title":"Go for an easy run","need":"Running shoes.","first":"Put your shoes on and jog for 5 minutes at a pace where you could still talk. Turning back after that still counts."},
-    "uk": {"title":"Вийдіть на легку пробіжку","need":"Кросівки.","first":"Взуйтеся й пробіжіть 5 хвилин у такому темпі, щоб могли розмовляти. Якщо після цього повернетеся додому, це теж рахується."}
+    "uk": {"title":"Вийди на легку пробіжку","need":"Кросівки.","first":"Взуйся й пробіжи 5 хвилин у такому темпі, щоб було легко розмовляти. Якщо після цього повернешся додому, це теж рахується."}
   },
   {
     "id": "bike-view", "kind": "move", "time": [2,3], "who": "spg", "where": "o", "energy": [2,3], "cost": 0, "needs": ["daylight","dry"], "only": [], "places": [],
     "en": {"title":"Ride a bike to somewhere with a view","need":"A bike.","first":"Check the tyres and brakes. Then choose a hill, a river or a bridge as the destination."},
-    "uk": {"title":"Поїдьте велосипедом туди, де гарний краєвид","need":"Велосипед.","first":"Перевірте шини й гальма. Потім оберіть за мету пагорб, річку або міст."}
+    "uk": {"title":"Поїдь велосипедом туди, де гарний краєвид","need":"Велосипед.","first":"Перевір шини й гальма. Потім обери за мету пагорб, річку або міст."}
   },
   {
     "id": "cutting", "kind": "make", "time": [1], "who": "spk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Start a new plant from a cutting","need":"A houseplant, scissors and a glass of water.","first":"Cut a 10 cm stem just below a leaf, strip the lowest leaves and stand it in the glass on a windowsill."},
-    "uk": {"title":"Виростіть нову рослину з живця","need":"Кімнатна рослина, ножиці й склянка води.","first":"Зріжте 10 см стебла трохи нижче листка, обірвіть нижнє листя й поставте живець у склянку на підвіконні."}
+    "uk": {"title":"Вирости нову рослину з живця","need":"Кімнатна рослина, ножиці й склянка води.","first":"Зріж 10 см стебла трохи нижче листка, обірви нижнє листя й постав живець у склянку на підвіконні."}
   },
   {
     "id": "one-drawer", "kind": "fix", "time": [1], "who": "s", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Empty and sort one drawer","need":"One messy drawer.","first":"Tip the whole drawer out onto a table. Put back only what you have used this year."},
-    "uk": {"title":"Розберіть одну шухляду","need":"Одна захаращена шухляда.","first":"Висипте весь вміст на стіл. Покладіть назад лише те, чим користувалися цього року."}
+    "uk": {"title":"Розбери одну шухляду","need":"Одна захаращена шухляда.","first":"Висип весь вміст на стіл. Поклади назад лише те, що знадобилося цього року."}
   },
   {
     "id": "library", "kind": "learn", "time": [2], "who": "spk", "where": "o", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": ["library"],
     "en": {"title":"Borrow one book from a library","need":"A library within reach.","first":"Go to the nearest library and ask the librarian what they would recommend. Take the first answer."},
-    "uk": {"title":"Візьміть книжку в бібліотеці","need":"Бібліотека неподалік.","first":"Зайдіть до найближчої бібліотеки й спитайте, що там порадять почитати. Беріть перше, що назвуть."}
+    "uk": {"title":"Візьми книжку в бібліотеці","need":"Бібліотека неподалік.","first":"Зайди до найближчої бібліотеки й спитай, що там порадять почитати. Бери перше, що назвуть."}
   },
   {
     "id": "paper-book", "kind": "calm", "time": [2,3], "who": "s", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Read a paper book for an hour","need":"A book you have been meaning to read.","first":"Leave your phone in another room. Open the book at page one."},
-    "uk": {"title":"Годину почитайте паперову книжку","need":"Книжка, яку ви давно збиралися прочитати.","first":"Залиште телефон в іншій кімнаті. Розгорніть книжку на першій сторінці."}
+    "uk": {"title":"Годину почитай паперову книжку","need":"Книжка, яка давно чекає своєї черги.","first":"Залиш телефон в іншій кімнаті. Розгорни книжку на першій сторінці."}
   },
   {
     "id": "market", "kind": "explore", "time": [2], "who": "spgk", "where": "o", "energy": [2], "cost": 1, "needs": ["daylight"], "only": [], "places": ["market"],
     "en": {"title":"Buy one food you have never tried","need":"A food market or a small grocery you rarely visit.","first":"Walk the whole market once without buying. On the second lap, buy the thing you could not name."},
-    "uk": {"title":"Купіть їжу, якої ще ніколи не куштували","need":"Ринок або крамничка, куди ви рідко заходите.","first":"Спершу обійдіть увесь ринок, нічого не купуючи. На другому колі купіть те, чого не змогли назвати."}
+    "uk": {"title":"Купи їжу, якої ще не знаєш на смак","need":"Ринок або крамничка, куди ти рідко заходиш.","first":"Спершу обійди весь ринок, нічого не купуючи. На другому колі купи те, чому не знаєш назви."}
   },
   {
     "id": "picnic", "kind": "people", "time": [3], "who": "pgk", "where": "o", "energy": [1,2], "cost": 1, "needs": ["daylight","dry"], "only": [], "places": ["park"],
     "en": {"title":"Have a picnic","need":"Bread, cheese, fruit and something to sit on.","first":"Pack the bag first. Then head for the nearest patch of grass or a bench with a view."},
-    "uk": {"title":"Влаштуйте пікнік","need":"Хліб, сир, фрукти й щось, на чому можна сидіти.","first":"Спочатку складіть сумку. Потім рушайте до найближчої галявини або лавки з гарним видом."}
+    "uk": {"title":"Влаштуй пікнік","need":"Хліб, сир, фрукти й щось, на чому можна сидіти.","first":"Спочатку склади сумку. Потім рушай до найближчої галявини або лавки з гарним видом."}
   },
   {
     "id": "circuit", "kind": "move", "time": [1], "who": "sp", "where": "i", "energy": [3], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Do a bodyweight circuit","need":"Two square metres of floor.","first":"5 squats, 5 push-ups (from the knees is fine), a 20-second plank. Rest one minute. Repeat four times."},
-    "uk": {"title":"Зробіть колове тренування з власною вагою","need":"Два квадратні метри підлоги.","first":"5 присідань, 5 віджимань (можна з колін), планка на 20 секунд. Хвилина відпочинку. Повторіть чотири рази."}
+    "uk": {"title":"Зроби колове тренування з власною вагою","need":"Два квадратні метри підлоги.","first":"5 присідань, 5 віджимань (можна з колін), планка на 20 секунд. Хвилина відпочинку. Повтори чотири рази."}
   },
   {
     "id": "paper-planes", "kind": "make", "time": [1], "who": "spgk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Fold paper planes and race them","need":"A few sheets of paper.","first":"Fold three different designs. Throw each one three times and mark where the best one lands."},
-    "uk": {"title":"Складіть паперові літачки й влаштуйте перегони","need":"Кілька аркушів паперу.","first":"Складіть три різні моделі. Запустіть кожну тричі й позначте, де приземлилася найкраща."}
+    "uk": {"title":"Склади паперові літачки й влаштуй перегони","need":"Кілька аркушів паперу.","first":"Склади три різні моделі. Запусти кожну тричі й познач, де приземлилася найкраща."}
   },
   {
     "id": "museum", "kind": "explore", "time": [3], "who": "spgk", "where": "o", "energy": [1,2], "cost": 1, "needs": ["power"], "only": [], "places": ["museum"],
     "en": {"title":"Visit a museum you keep walking past","need":"A museum nearby and the price of a ticket.","first":"Pick the closest one, even if the subject sounds dull. Give it one hour before you judge."},
-    "uk": {"title":"Зайдіть до музею, повз який завжди проходите","need":"Музей неподалік і гроші на квиток.","first":"Оберіть найближчий, навіть якщо тема здається нудною. Дайте йому годину, перш ніж робити висновки."}
+    "uk": {"title":"Зайди до музею, повз який завжди проходиш","need":"Музей неподалік і гроші на квиток.","first":"Обери найближчий, навіть якщо тема здається нудною. Дай йому годину, перш ніж робити висновки."}
   },
   {
     "id": "swim", "kind": "move", "time": [2,3], "who": "spgk", "where": "o", "energy": [3], "cost": 1, "needs": ["power"], "only": [], "places": ["pool"],
     "en": {"title":"Go swimming","need":"Swimwear, a towel and a pool.","first":"Pack the bag now, before you decide whether you feel like it."},
-    "uk": {"title":"Сходіть поплавати","need":"Купальний костюм, рушник і басейн.","first":"Складіть сумку вже зараз, ще до того, як вирішите, чи є у вас настрій."}
+    "uk": {"title":"Сходи поплавати","need":"Купальний костюм, рушник і басейн.","first":"Склади сумку вже зараз, ще до того, як вирішиш, чи є настрій."}
   },
   {
     "id": "tea-guest", "kind": "people", "time": [2], "who": "sp", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Invite someone over for tea","need":"Tea and two cups.","first":"Knock on a neighbour's door or call one friend and say: tea at my place in an hour?"},
-    "uk": {"title":"Запросіть когось на чай","need":"Чай і дві чашки.","first":"Постукайте до сусідів або зателефонуйте комусь із друзів і скажіть: чай у мене за годину?"}
+    "uk": {"title":"Запроси когось на чай","need":"Чай і дві чашки.","first":"Постукай до сусідів або зателефонуй комусь із друзів і скажи: чай у мене за годину?"}
   },
   {
     "id": "dumplings", "kind": "make", "time": [3], "who": "pgk", "where": "i", "energy": [2], "cost": 1, "needs": ["power"], "only": [], "places": [],
     "en": {"title":"Make dumplings together","need":"Flour, water, salt and anything for a filling.","first":"One person makes the dough from 300 g flour, 150 ml warm water and a pinch of salt. The other makes a filling from what is in the fridge."},
-    "uk": {"title":"Наліпіть разом вареників","need":"Борошно, вода, сіль і будь-що для начинки.","first":"Хтось один замішує тісто з 300 г борошна, 150 мл теплої води й дрібки солі. Інший готує начинку з того, що є в холодильнику."}
+    "uk": {"title":"Наліпи з кимось вареників","need":"Борошно, вода, сіль і будь-що для начинки.","first":"Хтось один замішує тісто з 300 г борошна, 150 мл теплої води й дрібки солі. Інший готує начинку з того, що є в холодильнику."}
   },
   {
     "id": "mend", "kind": "fix", "time": [1], "who": "s", "where": "i", "energy": [1], "cost": 0, "needs": ["light"], "only": [], "places": [],
     "en": {"title":"Mend a piece of clothing","need":"A needle and thread.","first":"Find the shirt with the missing button or the sock with the hole. Thread the needle before you sit down."},
-    "uk": {"title":"Полагодьте одяг","need":"Голка й нитка.","first":"Знайдіть сорочку без ґудзика або шкарпетку з діркою. Затягніть нитку в голку ще до того, як сядете."}
+    "uk": {"title":"Полагодь одяг","need":"Голка й нитка.","first":"Знайди сорочку без ґудзика або шкарпетку з діркою. Затягни нитку в голку ще до того, як сядеш."}
   },
   {
     "id": "knives", "kind": "fix", "time": [1], "who": "s", "where": "i", "energy": [1,2], "cost": 0, "needs": ["light"], "only": [], "places": [],
     "en": {"title":"Sharpen your kitchen knives","need":"A whetstone, or the rough unglazed ring under a ceramic mug.","first":"Hold the blade at a shallow angle and draw it across the stone ten times on each side. Test it on a tomato."},
-    "uk": {"title":"Нагостріть кухонні ножі","need":"Точильний камінь або шорсткий неглазурований обідок на дні керамічної чашки.","first":"Тримайте лезо під невеликим кутом і проведіть ним по каменю десять разів з кожного боку. Перевірте на помідорі."}
+    "uk": {"title":"Нагостри кухонні ножі","need":"Точильний камінь або шорсткий неглазурований обідок на дні керамічної чашки.","first":"Тримай лезо під невеликим кутом і проведи ним по каменю десять разів з кожного боку. Перевір на помідорі."}
   },
   {
     "id": "three-pages", "kind": "calm", "time": [1], "who": "s", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Write three pages by hand","need":"A notebook and a pen.","first":"Write \"Right now I am thinking about\" and keep the pen moving until the page is full."},
-    "uk": {"title":"Напишіть три сторінки від руки","need":"Зошит і ручка.","first":"Напишіть «Просто зараз я думаю про» й не зупиняйте ручку, доки сторінка не закінчиться."}
+    "uk": {"title":"Напиши три сторінки від руки","need":"Зошит і ручка.","first":"Напиши «Просто зараз я думаю про» й не зупиняй ручку, доки сторінка не закінчиться."}
   },
   {
     "id": "night-sky", "kind": "calm", "time": [1,2], "who": "spgk", "where": "o", "energy": [1], "cost": 0, "needs": ["dry"], "only": ["dark"], "places": [],
     "en": {"title":"Look at the night sky","need":"A clear evening.","first":"Walk to the darkest spot within 10 minutes of home. Give your eyes 10 minutes to adjust before you decide there is nothing to see."},
-    "uk": {"title":"Подивіться на нічне небо","need":"Ясний вечір.","first":"Дійдіть до найтемнішого місця за 10 хвилин від дому. Дайте очам 10 хвилин звикнути, перш ніж вирішите, що там нічого не видно."}
+    "uk": {"title":"Подивися на нічне небо","need":"Ясний вечір.","first":"Дійди до найтемнішого місця за 10 хвилин від дому. Дай очам 10 хвилин звикнути, перш ніж вирішиш, що там нічого не видно."}
   },
   {
     "id": "bench", "kind": "calm", "time": [1], "who": "s", "where": "o", "energy": [1], "cost": 0, "needs": ["dry"], "only": [], "places": ["park"],
     "en": {"title":"Sit on a bench with empty hands","need":"A bench.","first":"Leave your phone at home or switch it off. Count how many different sounds you can hear."},
-    "uk": {"title":"Посидьте на лавці з порожніми руками","need":"Лавка.","first":"Залиште телефон удома або вимкніть його. Порахуйте, скільки різних звуків ви чуєте."}
+    "uk": {"title":"Посидь на лавці з порожніми руками","need":"Лавка.","first":"Залиш телефон удома або вимкни його. Порахуй, скільки різних звуків чуєш."}
   },
   {
     "id": "ball", "kind": "move", "time": [1,2], "who": "pgk", "where": "o", "energy": [2,3], "cost": 0, "needs": ["daylight","dry"], "only": [], "places": ["park"],
     "en": {"title":"Kick or throw a ball around","need":"Any ball.","first":"Find the nearest open space. Start with simple passes and add one rule every five minutes."},
-    "uk": {"title":"Поганяйте м’яча","need":"Будь-який м’яч.","first":"Знайдіть найближчий вільний майданчик. Почніть із простих пасів і щоп’ять хвилин додавайте одне правило."}
+    "uk": {"title":"Поганяй м’яча","need":"Будь-який м’яч.","first":"Знайди найближчий вільний майданчик. Почніть із простих пасів і щоп’ять хвилин додавайте одне правило."}
   },
   {
     "id": "shelf", "kind": "make", "time": [2,3], "who": "sp", "where": "i", "energy": [2,3], "cost": 2, "needs": ["light"], "only": [], "places": [],
     "en": {"title":"Build a small shelf","need":"A board, a saw, screws and two brackets.","first":"Measure the gap where a shelf would be useful. Write the width down before you go to buy the board."},
-    "uk": {"title":"Змайструйте невелику полицю","need":"Дошка, пилка, шурупи й два кронштейни.","first":"Виміряйте місце, де полиця стала б у пригоді. Запишіть ширину, перш ніж іти по дошку."}
+    "uk": {"title":"Змайструй невелику полицю","need":"Дошка, пилка, шурупи й два кронштейни.","first":"Виміряй місце, де полиця стала б у пригоді. Запиши ширину, перш ніж іти по дошку."}
   },
   {
     "id": "salt-dough", "kind": "make", "time": [2], "who": "spk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Model figures from salt dough","need":"Flour, salt and water.","first":"Mix 2 cups of flour, 1 cup of salt and 1 cup of water into a dough. Start with an animal."},
-    "uk": {"title":"Зліпіть фігурки із солоного тіста","need":"Борошно, сіль і вода.","first":"Замісіть тісто з 2 склянок борошна, 1 склянки солі й 1 склянки води. Почніть із якоїсь тварини."}
+    "uk": {"title":"Зліпи фігурки із солоного тіста","need":"Борошно, сіль і вода.","first":"Заміси тісто з 2 склянок борошна, 1 склянки солі й 1 склянки води. Почни з якоїсь тварини."}
   },
   {
     "id": "hike", "kind": "explore", "time": [3], "who": "spgk", "where": "o", "energy": [3], "cost": 0, "needs": ["daylight","dry"], "only": [], "places": [],
     "en": {"title":"Take a half-day hike","need":"Sturdy shoes, water and a snack.","first":"Choose a marked trail or a riverbank. Tell someone where you are going, then pack the bag."},
-    "uk": {"title":"Вирушайте в похід на пів дня","need":"Міцне взуття, вода й перекус.","first":"Оберіть маркований маршрут або знайому стежку в парку. Скажіть комусь, куди йдете, і тоді складайте рюкзак."}
+    "uk": {"title":"Вирушай у похід на пів дня","need":"Міцне взуття, вода й перекус.","first":"Обери маркований маршрут або знайому стежку в парку. Скажи комусь, куди йдеш, і тоді складай рюкзак."}
   },
   {
     "id": "volunteer", "kind": "people", "time": [3], "who": "spg", "where": "o", "energy": [2,3], "cost": 0, "needs": [], "only": [], "places": ["shelter","community"],
     "en": {"title":"Give two hours to a local volunteer group","need":"A shelter, food bank or community centre nearby.","first":"Walk in and ask what needs doing this week. Offer two hours, no more."},
-    "uk": {"title":"Присвятіть дві години волонтерству","need":"Притулок для тварин, волонтерський штаб або громадський центр неподалік.","first":"Зайдіть і спитайте, що треба зробити цього тижня. Запропонуйте дві години, не більше."}
+    "uk": {"title":"Присвяти дві години волонтерству","need":"Притулок для тварин, волонтерський штаб або громадський центр неподалік.","first":"Зайди і спитай, що треба зробити цього тижня. Запропонуй дві години, не більше."}
   },
   {
     "id": "bike-service", "kind": "fix", "time": [2], "who": "s", "where": "o", "energy": [2], "cost": 0, "needs": ["daylight","dry"], "only": [], "places": [],
     "en": {"title":"Clean and oil your bike","need":"A bike, a rag and chain oil.","first":"Turn the bike upside down. Wipe the chain with the rag until the rag comes away almost clean."},
-    "uk": {"title":"Почистіть і змастіть велосипед","need":"Велосипед, ганчірка й мастило для ланцюга.","first":"Переверніть велосипед колесами догори. Протирайте ланцюг ганчіркою, доки на ній майже не лишатиметься бруду."}
+    "uk": {"title":"Почисть і змасти велосипед","need":"Велосипед, ганчірка й мастило для ланцюга.","first":"Переверни велосипед колесами догори. Протирай ланцюг ганчіркою, доки на ній майже не лишатиметься бруду."}
   },
   {
     "id": "dance", "kind": "move", "time": [1], "who": "spgk", "where": "i", "energy": [2,3], "cost": 0, "needs": ["power"], "only": [], "places": [],
     "en": {"title":"Dance for three songs","need":"Music and some floor space.","first":"Push the chairs to the wall. Pick the first song yourself and let someone else pick the next."},
-    "uk": {"title":"Потанцюйте під три пісні","need":"Музика й трохи вільного місця.","first":"Відсуньте стільці до стіни. Першу пісню оберіть самі, а наступну нехай обере хтось інший."}
+    "uk": {"title":"Потанцюй під три пісні","need":"Музика й трохи вільного місця.","first":"Відсунь стільці до стіни. Першу пісню обери на свій смак, а наступну нехай обере хтось інший."}
   },
   {
     "id": "instrument", "kind": "learn", "time": [1,2], "who": "s", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Play an instrument for 30 minutes","need":"Any instrument in the house. Your voice counts.","first":"Play one short phrase slowly ten times. Only then try it faster."},
-    "uk": {"title":"Пограйте на музичному інструменті 30 хвилин","need":"Будь-який інструмент, що є вдома. Голос теж рахується.","first":"Десять разів повільно зіграйте одну коротку фразу. Лише потім спробуйте швидше."}
+    "uk": {"title":"Пограй на музичному інструменті 30 хвилин","need":"Будь-який інструмент, що є вдома. Голос теж рахується.","first":"Десять разів повільно зіграй одну коротку фразу. Лише потім спробуй швидше."}
   },
   {
     "id": "cafe-plan", "kind": "calm", "time": [2], "who": "sp", "where": "o", "energy": [1], "cost": 1, "needs": [], "only": [], "places": [],
     "en": {"title":"Plan something in a notebook at a café","need":"A notebook, a pen and the price of a coffee.","first":"Leave the laptop at home. On the first page write one thing you want to have done by spring."},
-    "uk": {"title":"Сплануйте щось у блокноті в кав’ярні","need":"Блокнот, ручка й гроші на каву.","first":"Ноутбук залиште вдома. На першій сторінці запишіть одну справу, яку хочете завершити до весни."}
+    "uk": {"title":"Сплануй щось у блокноті в кав’ярні","need":"Блокнот, ручка й гроші на каву.","first":"Ноутбук залиш удома. На першій сторінці запиши одну справу, яку хочеш завершити до весни."}
   },
   {
     "id": "second-hand", "kind": "explore", "time": [2], "who": "spg", "where": "o", "energy": [1,2], "cost": 1, "needs": [], "only": [], "places": ["second_hand"],
     "en": {"title":"Browse a second-hand shop or flea market","need":"A little cash.","first":"Set a small limit and look for one object with a story, not one you need."},
-    "uk": {"title":"Зазирніть до секонд-хенду або на блошиний ринок","need":"Трохи готівки.","first":"Визначте невеликий ліміт і шукайте одну річ з історією, а не ту, яка вам потрібна."}
+    "uk": {"title":"Зазирни до секонд-хенду або на блошиний ринок","need":"Трохи готівки.","first":"Визнач невеликий ліміт і шукай одну річ з історією, а не ту, яка тобі потрібна."}
   },
   {
     "id": "rearrange", "kind": "fix", "time": [2,3], "who": "sp", "where": "i", "energy": [3], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Rearrange a room","need":"A room and some patience.","first":"Move the biggest piece of furniture first. Everything else follows from where it lands."},
-    "uk": {"title":"Зробіть перестановку в кімнаті","need":"Кімната й трохи терпіння.","first":"Спершу пересуньте найбільші меблі. Усе інше стане на місця залежно від них."}
+    "uk": {"title":"Зроби перестановку в кімнаті","need":"Кімната й трохи терпіння.","first":"Спершу пересунь найбільші меблі. Усе інше стане на місця залежно від них."}
   },
   {
     "id": "fort", "kind": "make", "time": [1,2], "who": "pk", "where": "i", "energy": [2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Build a blanket fort","need":"Blankets, chairs and clothes pegs.","first":"Put two chairs back to back, a metre apart, and stretch the largest blanket between them."},
-    "uk": {"title":"Збудуйте халабуду з ковдр","need":"Ковдри, стільці й прищіпки.","first":"Поставте два стільці спинками один до одного на відстані метра й натягніть між ними найбільшу ковдру."}
+    "uk": {"title":"Збудуй халабуду з ковдр","need":"Ковдри, стільці й прищіпки.","first":"Постав два стільці спинками один до одного на відстані метра й натягни між ними найбільшу ковдру."}
   },
   {
     "id": "treasure-hunt", "kind": "people", "time": [2], "who": "gk", "where": "i", "energy": [2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Set up a treasure hunt","need":"Paper, a pen and one small prize.","first":"Hide the prize first. Then write five clues, each one leading to where the next is hidden."},
-    "uk": {"title":"Влаштуйте пошуки скарбу","need":"Папір, ручка й один маленький приз.","first":"Спершу сховайте приз. Потім напишіть п’ять підказок, кожна з яких веде до місця, де схована наступна."}
+    "uk": {"title":"Влаштуй пошуки скарбу","need":"Папір, ручка й один маленький приз.","first":"Спершу сховай приз. Потім напиши п’ять підказок, кожна з яких веде до місця, де схована наступна."}
   },
   {
     "id": "knots", "kind": "learn", "time": [1], "who": "spk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Learn three knots","need":"A metre of rope or a long shoelace.","first":"Start with the bowline. Make a small loop, pass the end up through it, around the long part and back down through the loop."},
-    "uk": {"title":"Навчіться в’язати три вузли","need":"Метр мотузки або довгий шнурок.","first":"Почніть із булиня. Зробіть маленьку петлю, просуньте кінець крізь неї знизу, обведіть довкола основної мотузки й поверніть назад у петлю."}
+    "uk": {"title":"Навчися в’язати три вузли","need":"Метр мотузки або довгий шнурок.","first":"Почни з булиня. Зроби маленьку петлю, просунь кінець крізь неї знизу, обведи довкола основної мотузки й поверни назад у петлю."}
   },
   {
     "id": "juggle", "kind": "learn", "time": [1,2], "who": "spk", "where": "i", "energy": [2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Learn to juggle","need":"Three pairs of socks rolled into balls.","first":"Throw one ball from hand to hand in an arc at eye height until it is boring. Then add the second."},
-    "uk": {"title":"Навчіться жонглювати","need":"Три пари шкарпеток, згорнуті в м’ячики.","first":"Перекидайте один м’ячик з руки в руку дугою на рівні очей, доки не стане нудно. Тоді додайте другий."}
+    "uk": {"title":"Навчися жонглювати","need":"Три пари шкарпеток, згорнуті в м’ячики.","first":"Перекидай один м’ячик з руки в руку дугою на рівні очей, доки не стане нудно. Тоді додай другий."}
   },
   {
     "id": "memory-map", "kind": "learn", "time": [1,2], "who": "spk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Draw your neighbourhood from memory","need":"Paper and a pencil.","first":"Mark your home in the middle and draw every street you can remember. Then walk outside and see what you got wrong."},
-    "uk": {"title":"Намалюйте свій район з пам’яті","need":"Папір і олівець.","first":"Позначте посередині свій дім і намалюйте всі вулиці, які пригадаєте. Потім вийдіть надвір і перевірте, де помилилися."}
+    "uk": {"title":"Намалюй свій район з пам’яті","need":"Папір і олівець.","first":"Познач посередині свій дім і намалюй усі вулиці, які пригадаєш. Потім вийди надвір і перевір, де є помилки."}
   },
   {
     "id": "boulder", "kind": "move", "time": [2,3], "who": "spg", "where": "o", "energy": [3], "cost": 2, "needs": ["power"], "only": [], "places": ["climbing"],
     "en": {"title":"Try a bouldering gym","need":"Comfortable clothes. Shoes are rented at the desk.","first":"Tell the desk it is your first time. Start on the easiest colour and climb down instead of jumping."},
-    "uk": {"title":"Спробуйте болдеринг на скеледромі","need":"Зручний одяг. Скельні туфлі можна взяти напрокат на місці.","first":"Скажіть адміністратору, що ви вперше. Почніть із найлегших трас і злазьте вниз, а не стрибайте."}
+    "uk": {"title":"Спробуй болдеринг на скеледромі","need":"Зручний одяг. Скельні туфлі можна взяти напрокат на місці.","first":"Скажи адміністратору, що ти тут уперше. Почни з найлегших трас і злазь униз, а не стрибай."}
   },
   {
     "id": "long-bath", "kind": "calm", "time": [1,2], "who": "s", "where": "i", "energy": [1], "cost": 0, "needs": ["power"], "only": [], "places": [],
     "en": {"title":"Take a long bath with no screen","need":"A bathtub and a towel.","first":"Leave the phone outside the bathroom. Take a paper book or nothing at all."},
-    "uk": {"title":"Полежте у ванні без екрана","need":"Ванна й рушник.","first":"Залиште телефон за дверима ванної. Візьміть паперову книжку або взагалі нічого."}
+    "uk": {"title":"Полеж у ванні без екрана","need":"Ванна й рушник.","first":"Залиш телефон за дверима ванної. Візьми паперову книжку або взагалі нічого."}
   },
   {
     "id": "litter", "kind": "fix", "time": [1,2], "who": "spgk", "where": "o", "energy": [2], "cost": 0, "needs": ["daylight","dry"], "only": [], "places": [],
     "en": {"title":"Clear the litter from your street","need":"Gloves and a bag.","first":"Start at your own front door and work towards the nearest bin."},
-    "uk": {"title":"Приберіть сміття на своїй вулиці","need":"Рукавички й пакет.","first":"Почніть від власних дверей і рухайтеся до найближчого смітника."}
+    "uk": {"title":"Прибери сміття на своїй вулиці","need":"Рукавички й пакет.","first":"Почни від власних дверей і рухайся до найближчого смітника."}
   },
   {
     "id": "teach", "kind": "people", "time": [1,2], "who": "pgk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Teach someone a thing you know","need":"A skill you take for granted.","first":"Ask what they would like to learn from you. If they cannot think of anything, show them your best dish."},
-    "uk": {"title":"Навчіть когось того, що вмієте самі","need":"Уміння, яке для вас буденне.","first":"Спитайте, чого вони хотіли б у вас навчитися. Якщо нічого не спаде на думку, покажіть, як готувати вашу найкращу страву."}
+    "uk": {"title":"Навчи когось того, що вмієш","need":"Уміння, яке для тебе буденне.","first":"Спитай, чого вони хотіли б у тебе навчитися. Якщо нічого не спаде на думку, покажи, як готувати свою найкращу страву."}
   },
   {
     "id": "dinner", "kind": "people", "time": [3], "who": "pg", "where": "i", "energy": [2,3], "cost": 1, "needs": ["power"], "only": [], "places": [],
     "en": {"title":"Cook dinner for friends","need":"A dish you can cook without stress.","first":"Invite two people before you plan the menu. A date in the calendar comes first."},
-    "uk": {"title":"Приготуйте вечерю для друзів","need":"Страва, яку ви готуєте без стресу.","first":"Спершу запросіть двох людей, а вже потім думайте про меню. Головне, щоб у календарі з’явилася дата."}
+    "uk": {"title":"Приготуй вечерю для друзів","need":"Страва, яку ти готуєш без стресу.","first":"Спершу запроси двох людей, а вже потім думай про меню. Головне, щоб у календарі з’явилася дата."}
   },
   {
     "id": "walk-talk", "kind": "people", "time": [2], "who": "pg", "where": "o", "energy": [1,2], "cost": 0, "needs": ["dry"], "only": [], "places": ["park"],
     "en": {"title":"Walk with someone and no destination","need":"Shoes and company.","first":"Agree to turn back after 40 minutes. Until then, the person on the left chooses every turn."},
-    "uk": {"title":"Прогуляйтеся з кимось без мети","need":"Взуття й компанія.","first":"Домовтеся повернути назад за 40 хвилин. А доти кожен поворот обирає той, хто йде ліворуч."}
+    "uk": {"title":"Прогуляйся з кимось без мети","need":"Взуття й компанія.","first":"Домовтеся повернути назад за 40 хвилин. А доти кожен поворот обирає той, хто йде ліворуч."}
   },
   {
     "id": "racket", "kind": "move", "time": [2], "who": "pgk", "where": "o", "energy": [3], "cost": 1, "needs": ["daylight","dry"], "only": [], "places": ["table_tennis"],
     "en": {"title":"Play badminton or table tennis","need":"Rackets and a court or an outdoor table.","first":"Play to 11 points. The loser picks the next game."},
-    "uk": {"title":"Зіграйте в бадмінтон або настільний теніс","need":"Ракетки й майданчик або вуличний стіл.","first":"Грайте до 11 очок. Хто програв, обирає наступну гру."}
+    "uk": {"title":"Зіграй у бадмінтон або настільний теніс","need":"Ракетки й майданчик або вуличний стіл.","first":"Грайте до 11 очок. Хто програв, обирає наступну гру."}
   },
   {
     "id": "birds", "kind": "explore", "time": [1], "who": "spk", "where": "o", "energy": [1], "cost": 0, "needs": ["daylight","dry"], "only": [], "places": ["park"],
     "en": {"title":"Count the birds you can see from one spot","need":"A window, a balcony or a bench.","first":"Stay in one place for 15 minutes. Keep a tally of every different kind, even if you cannot name them."},
-    "uk": {"title":"Порахуйте птахів, яких видно з одного місця","need":"Вікно, балкон або лавка.","first":"Побудьте на одному місці 15 хвилин. Рахуйте кожен новий вид, навіть якщо не знаєте його назви."}
+    "uk": {"title":"Порахуй птахів, яких видно з одного місця","need":"Вікно, балкон або лавка.","first":"Побудь на одному місці 15 хвилин. Рахуй кожен новий вид, навіть якщо не знаєш його назви."}
   },
   {
     "id": "jigsaw", "kind": "calm", "time": [2,3], "who": "spgk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Start a jigsaw puzzle","need":"A jigsaw from the shelf or borrowed from a neighbour.","first":"Turn every piece face up. Pull out the edge pieces first."},
-    "uk": {"title":"Почніть складати пазл","need":"Пазл із полиці або позичений у сусідів.","first":"Переверніть усі шматочки малюнком догори. Спершу відберіть крайні."}
+    "uk": {"title":"Почни складати пазл","need":"Пазл із полиці або позичений у сусідів.","first":"Переверни всі шматочки малюнком догори. Спершу відбери крайні."}
   },
   {
     "id": "take-apart", "kind": "learn", "time": [2], "who": "spk", "where": "i", "energy": [2], "cost": 0, "needs": ["light"], "only": [], "places": [],
     "en": {"title":"Take apart a dead gadget","need":"A screwdriver and something already broken.","first":"Unplug it and remove the batteries. Do not open microwaves, old TVs or power supplies. They can hold a dangerous charge."},
-    "uk": {"title":"Розберіть зламаний прилад","need":"Викрутка й річ, яка вже не працює.","first":"Вимкніть прилад із розетки й вийміть батарейки. Не розбирайте мікрохвильовки, старі телевізори й блоки живлення: у них може лишатися небезпечний заряд."}
+    "uk": {"title":"Розбери зламаний прилад","need":"Викрутка й річ, яка вже не працює.","first":"Вимкни прилад із розетки й вийми батарейки. Не розбирай мікрохвильовки, старі телевізори й блоки живлення: у них може лишатися небезпечний заряд."}
   },
   {
     "id": "high-point", "kind": "explore", "time": [2,3], "who": "spgk", "where": "o", "energy": [3], "cost": 0, "needs": ["daylight","dry"], "only": [], "places": ["viewpoint"],
     "en": {"title":"Climb to the highest point in your town","need":"Shoes and water.","first":"Name the highest hill, tower or rooftop you are allowed onto. Walk there instead of riding."},
-    "uk": {"title":"Підніміться на найвищу точку свого міста","need":"Взуття й вода.","first":"Згадайте найвищий пагорб, вежу або оглядовий майданчик, куди можна потрапити. Ідіть туди пішки, а не їдьте."}
+    "uk": {"title":"Піднімися на найвищу точку свого міста","need":"Взуття й вода.","first":"Згадай найвищий пагорб, вежу або оглядовий майданчик, куди можна потрапити. Іди туди пішки, а не їдь."}
   },
   {
     "id": "thermos", "kind": "people", "time": [1,2], "who": "pg", "where": "o", "energy": [1], "cost": 0, "needs": ["dry"], "only": [], "places": ["park"],
     "en": {"title":"Sit outside with friends and a thermos","need":"A thermos of tea and something warm to wear.","first":"Fill the thermos first. Then message one person: bench by the park in 30 minutes."},
-    "uk": {"title":"Посидьте надворі з друзями й термосом","need":"Термос чаю й теплий одяг.","first":"Спершу наповніть термос. Потім напишіть комусь: лавка біля парку за 30 хвилин."}
+    "uk": {"title":"Посидь надворі з друзями й термосом","need":"Термос чаю й теплий одяг.","first":"Спершу наповни термос. Потім напиши комусь: лавка біля парку за 30 хвилин."}
   },
   {
     "id": "windowsill-herbs", "kind": "make", "time": [1,2], "who": "spk", "where": "i", "energy": [1,2], "cost": 1, "needs": [], "only": [], "places": [],
     "en": {"title":"Plant herbs on a windowsill","need":"A pot, soil and seeds for basil, dill or parsley.","first":"Fill the pot, scatter the seeds, cover them with a thin layer of soil and water gently."},
-    "uk": {"title":"Посадіть зелень на підвіконні","need":"Горщик, ґрунт і насіння базиліку, кропу або петрушки.","first":"Наповніть горщик ґрунтом, розсипте насіння, присипте тонким шаром землі й обережно полийте."}
+    "uk": {"title":"Посади зелень на підвіконні","need":"Горщик, ґрунт і насіння базиліку, кропу або петрушки.","first":"Наповни горщик ґрунтом, розсип насіння, присип тонким шаром землі й обережно полий."}
   },
   {
     "id": "stairs", "kind": "move", "time": [1], "who": "s", "where": "o", "energy": [3], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Climb stairs for 15 minutes","need":"A stairwell or outdoor steps.","first":"Walk up at a steady pace and take the way down slowly. Count the floors, not the minutes."},
-    "uk": {"title":"15 хвилин ходіть сходами вгору","need":"Під’їзд або вуличні сходи.","first":"Піднімайтеся рівним темпом, а спускайтеся повільно. Рахуйте поверхи, а не хвилини."}
+    "uk": {"title":"15 хвилин ходи сходами вгору","need":"Під’їзд або вуличні сходи.","first":"Піднімайся рівним темпом, а спускайся повільно. Рахуй поверхи, а не хвилини."}
   },
   {
     "id": "collage", "kind": "make", "time": [1,2], "who": "sk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Make a collage from old magazines","need":"Old magazines or leaflets, scissors and glue.","first":"Tear out ten pages whose colours you like before you decide what the picture will be."},
-    "uk": {"title":"Зробіть колаж зі старих журналів","need":"Старі журнали або рекламні буклети, ножиці й клей.","first":"Вирвіть десять сторінок, кольори яких вам подобаються, ще до того, як вирішите, що буде на картині."}
+    "uk": {"title":"Зроби колаж зі старих журналів","need":"Старі журнали або рекламні буклети, ножиці й клей.","first":"Вирви десять сторінок, кольори яких тобі подобаються, ще до того, як вирішиш, що буде на картині."}
   },
   {
     "id": "soup", "kind": "make", "time": [2], "who": "spk", "where": "i", "energy": [1,2], "cost": 1, "needs": ["power"], "only": [], "places": [],
     "en": {"title":"Cook a big pot of soup","need":"An onion, a carrot, potatoes and whatever else is in the fridge.","first":"Chop the onion and the carrot and fry them gently in the pot. Decide the rest while they soften."},
-    "uk": {"title":"Зваріть велику каструлю супу","need":"Цибулина, морквина, картопля й усе, що знайдеться в холодильнику.","first":"Наріжте цибулю й моркву та обсмажте їх на слабкому вогні просто в каструлі. Поки вони м’якнуть, вирішіть, що додати далі."}
+    "uk": {"title":"Звари велику каструлю супу","need":"Цибулина, морквина, картопля й усе, що знайдеться в холодильнику.","first":"Наріж цибулю й моркву та обсмаж їх на слабкому вогні просто в каструлі. Поки вони м’якнуть, виріши, що додати далі."}
   },
   {
     "id": "pancakes", "kind": "make", "time": [1,2], "who": "spgk", "where": "i", "energy": [2], "cost": 0, "needs": ["power"], "only": [], "places": [],
     "en": {"title":"Fry a stack of thin pancakes","need":"250 g flour, 2 eggs, 500 ml milk, a pinch of salt and a frying pan.","first":"Whisk the eggs with the milk and salt, then add the flour a spoonful at a time. Let the batter rest for 15 minutes."},
-    "uk": {"title":"Насмажте гору млинців","need":"250 г борошна, 2 яйця, 500 мл молока, дрібка солі й сковорідка.","first":"Збийте яйця з молоком і сіллю, потім по ложці додайте борошно. Дайте тісту постояти 15 хвилин."}
+    "uk": {"title":"Насмаж гору млинців","need":"250 г борошна, 2 яйця, 500 мл молока, дрібка солі й сковорідка.","first":"Збий яйця з молоком і сіллю, потім по ложці додай борошно. Дай тісту постояти 15 хвилин."}
   },
   {
     "id": "crochet", "kind": "make", "time": [2], "who": "s", "where": "i", "energy": [1], "cost": 1, "needs": [], "only": [], "places": [],
     "en": {"title":"Learn your first crochet stitch","need":"A crochet hook and a ball of yarn.","first":"Make a slip knot on the hook. Pull the yarn through the loop twenty times to make a chain."},
-    "uk": {"title":"Опануйте першу петлю гачком","need":"Гачок і клубок пряжі.","first":"Зробіть на гачку початкову петлю. Двадцять разів протягніть нитку крізь петлю, щоб вийшов ланцюжок."}
+    "uk": {"title":"Опануй першу петлю гачком","need":"Гачок і клубок пряжі.","first":"Зроби на гачку початкову петлю. Двадцять разів протягни нитку крізь петлю, щоб вийшов ланцюжок."}
   },
   {
     "id": "bracelet", "kind": "make", "time": [1,2], "who": "spk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Braid a bracelet from thread","need":"Three colours of thread or yarn and sticky tape.","first":"Cut three strands as long as your arm, knot them together at one end and tape the knot to the table. Braid until it fits your wrist."},
-    "uk": {"title":"Сплетіть браслет із ниток","need":"Нитки або пряжа трьох кольорів і скотч.","first":"Відріжте три нитки завдовжки з вашу руку, зв’яжіть їх вузлом з одного кінця й приклейте вузол скотчем до столу. Плетіть косичку, доки не вистачить на зап’ястя."}
+    "uk": {"title":"Сплети браслет із ниток","need":"Нитки або пряжа трьох кольорів і скотч.","first":"Відріж три нитки з руку завдовжки, зв’яжи їх вузлом з одного кінця й приклей вузол скотчем до столу. Плети косичку, доки не вистачить на зап’ястя."}
   },
   {
     "id": "bird-feeder", "kind": "make", "time": [1,2], "who": "spk", "where": "i", "energy": [2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Build a bird feeder","need":"An empty juice carton or plastic bottle, string and unsalted seeds.","first":"Cut a window in the side of the carton a few centimetres above the bottom. Hang it where you can see it from a window."},
-    "uk": {"title":"Змайструйте годівничку для птахів","need":"Порожній пакет від соку або пластикова пляшка, мотузка й несолоне насіння.","first":"Виріжте в боковій стінці віконце за кілька сантиметрів від дна. Повісьте годівничку там, де її видно з вікна."}
+    "uk": {"title":"Змайструй годівничку для птахів","need":"Порожній пакет від соку або пластикова пляшка, мотузка й несолоне насіння.","first":"Виріж у боковій стінці віконце за кілька сантиметрів від дна. Повісь годівничку там, де її видно з вікна."}
   },
   {
     "id": "snowflakes", "kind": "make", "time": [1], "who": "spgk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Cut paper snowflakes","need":"Paper and scissors.","first":"Fold a square of paper in half three times to make a wedge. Cut notches out of every edge, then unfold."},
-    "uk": {"title":"Виріжте паперові сніжинки","need":"Папір і ножиці.","first":"Тричі складіть паперовий квадрат навпіл, щоб вийшов клин. Повирізайте зубчики з кожного краю й розгорніть."}
+    "uk": {"title":"Виріж паперові сніжинки","need":"Папір і ножиці.","first":"Тричі склади паперовий квадрат навпіл, щоб вийшов клин. Повирізай зубчики з кожного краю й розгорни."}
   },
   {
     "id": "old-photos", "kind": "calm", "time": [2], "who": "spg", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Sort a box of old printed photos","need":"A box or album of family photos and a pencil.","first":"Tip the photos out onto a table and sort them by decade. Write the names you know on the back in pencil."},
-    "uk": {"title":"Розберіть коробку старих фотографій","need":"Коробка або альбом із родинними фото й олівець.","first":"Висипте фотографії на стіл і розкладіть за десятиліттями. На звороті олівцем підпишіть імена, які знаєте."}
+    "uk": {"title":"Розбери коробку старих фотографій","need":"Коробка або альбом із родинними фото й олівець.","first":"Висип фотографії на стіл і розклади за десятиліттями. На звороті олівцем підпиши імена, які знаєш."}
   },
   {
     "id": "one-page-story", "kind": "make", "time": [1,2], "who": "s", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Write a one-page story","need":"Paper and a pen.","first":"Start with something real that happened to you this week and change one detail. Stop at the bottom of the page."},
-    "uk": {"title":"Напишіть оповідання на одну сторінку","need":"Папір і ручка.","first":"Почніть із того, що справді сталося з вами цього тижня, і змініть одну деталь. Зупиніться внизу сторінки."}
+    "uk": {"title":"Напиши оповідання на одну сторінку","need":"Папір і ручка.","first":"Почни з того, що справді сталося з тобою цього тижня, і зміни одну деталь. Зупинися внизу сторінки."}
   },
   {
     "id": "cardboard", "kind": "make", "time": [2], "who": "pk", "where": "i", "energy": [2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Build something from a cardboard box","need":"A big box, scissors, tape and markers.","first":"Decide what the box wants to be: a car, a house or a robot. Cut the door first."},
-    "uk": {"title":"Збудуйте щось із картонної коробки","need":"Велика коробка, ножиці, скотч і фломастери.","first":"Вирішіть, чим хоче стати коробка: машиною, будинком чи роботом. Спершу виріжте двері."}
+    "uk": {"title":"Збудуй щось із картонної коробки","need":"Велика коробка, ножиці, скотч і фломастери.","first":"Виріши, чим хоче стати коробка: машиною, будинком чи роботом. Спершу виріж двері."}
   },
   {
     "id": "tote", "kind": "make", "time": [2,3], "who": "s", "where": "i", "energy": [2], "cost": 0, "needs": ["light"], "only": [], "places": [],
     "en": {"title":"Sew a bag from an old T-shirt","need":"An old T-shirt, scissors, a needle and thread.","first":"Cut off the sleeves and the neckline. Turn the shirt inside out and sew the bottom edge shut."},
-    "uk": {"title":"Пошийте торбу зі старої футболки","need":"Стара футболка, ножиці, голка й нитка.","first":"Відріжте рукави й горловину. Виверніть футболку навиворіт і зшийте нижній край."}
+    "uk": {"title":"Поший торбу зі старої футболки","need":"Стара футболка, ножиці, голка й нитка.","first":"Відріж рукави й горловину. Виверни футболку навиворіт і зший нижній край."}
   },
   {
     "id": "cookies", "kind": "make", "time": [2], "who": "spgk", "where": "i", "energy": [2], "cost": 1, "needs": ["power"], "only": [], "places": [],
     "en": {"title":"Bake oat cookies","need":"100 g butter, 100 g sugar, 1 egg, 150 g flour, 100 g rolled oats and an oven.","first":"Mix the soft butter with the sugar and the egg, then stir in the flour and oats. Bake spoonfuls at 180 °C for about 12 minutes."},
-    "uk": {"title":"Спечіть вівсяне печиво","need":"100 г масла, 100 г цукру, 1 яйце, 150 г борошна, 100 г вівсяних пластівців і духовка.","first":"Розітріть м’яке масло з цукром і яйцем, потім вмішайте борошно й пластівці. Викладайте ложкою на деко й печіть при 180 °C близько 12 хвилин."}
+    "uk": {"title":"Спечи вівсяне печиво","need":"100 г масла, 100 г цукру, 1 яйце, 150 г борошна, 100 г вівсяних пластівців і духовка.","first":"Розітри м’яке масло з цукром і яйцем, потім вмішай борошно й пластівці. Викладай ложкою на деко й печи при 180 °C близько 12 хвилин."}
   },
   {
     "id": "watercolour", "kind": "make", "time": [1,2], "who": "spk", "where": "i", "energy": [1], "cost": 1, "needs": [], "only": [], "places": [],
     "en": {"title":"Paint with watercolours","need":"Any paints, a brush and thick paper.","first":"Wet the whole sheet with clean water. Touch it with one colour and watch how the paint spreads."},
-    "uk": {"title":"Помалюйте аквареллю","need":"Будь-які фарби, пензлик і цупкий папір.","first":"Змочіть увесь аркуш чистою водою. Торкніться його одним кольором і подивіться, як розтікається фарба."}
+    "uk": {"title":"Помалюй аквареллю","need":"Будь-які фарби, пензлик і цупкий папір.","first":"Змочи весь аркуш чистою водою. Торкнися його одним кольором і подивися, як розтікається фарба."}
   },
   {
     "id": "zine", "kind": "make", "time": [2], "who": "sk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Make a tiny magazine from one sheet","need":"A sheet of paper, scissors and pens.","first":"Fold the sheet in half three times and unfold it. You have eight panels. Fill them with a subject you could talk about for an hour."},
-    "uk": {"title":"Зробіть крихітний журнал з одного аркуша","need":"Аркуш паперу, ножиці й ручки.","first":"Тричі складіть аркуш навпіл і розгорніть: вийде вісім сторінок. Заповніть їх темою, про яку ви могли б говорити годину."}
+    "uk": {"title":"Зроби крихітний журнал з одного аркуша","need":"Аркуш паперу, ножиці й ручки.","first":"Тричі склади аркуш навпіл і розгорни: вийде вісім сторінок. Заповни їх темою, про яку можеш говорити годину."}
   },
   {
     "id": "sprouts", "kind": "make", "time": [1], "who": "sk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Sprout seeds in a jar","need":"Dry lentils, peas or wheat, a jar and a piece of cloth.","first":"Soak two spoonfuls in the jar overnight. From tomorrow, rinse and drain them twice a day. They are ready in three days."},
-    "uk": {"title":"Проростіть насіння в банці","need":"Сочевиця, горох або пшениця, банка й шматок тканини.","first":"Замочіть дві ложки насіння в банці на ніч. Від завтра промивайте його й зливайте воду двічі на день. За три дні паростки готові."}
+    "uk": {"title":"Прорости насіння в банці","need":"Сочевиця, горох або пшениця, банка й шматок тканини.","first":"Замочи дві ложки насіння в банці на ніч. Від завтра промивай його й зливай воду двічі на день. За три дні паростки готові."}
   },
   {
     "id": "green-onions", "kind": "make", "time": [1], "who": "sk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Grow green onions on the windowsill","need":"A few onions and jars of water.","first":"Stand each onion in the neck of a jar so that only the roots touch the water. Cut the first greens in about ten days."},
-    "uk": {"title":"Виростіть зелену цибулю на підвіконні","need":"Кілька цибулин і баночки з водою.","first":"Поставте кожну цибулину в шийку банки так, щоб води торкалися лише корінці. Перше пір’я можна зрізати днів за десять."}
+    "uk": {"title":"Вирости зелену цибулю на підвіконні","need":"Кілька цибулин і баночки з водою.","first":"Постав кожну цибулину в шийку банки так, щоб води торкалися лише корінці. Перше пір’я можна зрізати днів за десять."}
   },
   {
     "id": "paper-boat", "kind": "make", "time": [1], "who": "spk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Fold a paper boat and float it","need":"A sheet of paper and a bowl or bath of water.","first":"Fold the sheet in half and fold both top corners down to the middle. Fold the bottom strips up, one on each side: that is a hat. Open the hat and flatten it into a square, fold each bottom corner up to the top, open and flatten again, then pull the two top points apart."},
-    "uk": {"title":"Складіть паперовий кораблик і пустіть його на воду","need":"Аркуш паперу й миска або ванна з водою.","first":"Складіть аркуш навпіл і загніть обидва верхні кути до середини. Відгорніть нижні смужки вгору з обох боків: вийде шапка. Розкрийте шапку й складіть її у квадрат, загніть нижні кути до верхнього з обох боків, знову розкрийте у квадрат і розтягніть два верхні кінчики в сторони."}
+    "uk": {"title":"Склади паперовий кораблик і пусти його на воду","need":"Аркуш паперу й миска або ванна з водою.","first":"Склади аркуш навпіл і загни обидва верхні кути до середини. Відгорни нижні смужки вгору з обох боків: вийде шапка. Розкрий шапку й склади її у квадрат, загни нижні кути до верхнього з обох боків, знову розкрий у квадрат і розтягни два верхні кінчики в сторони."}
   },
   {
     "id": "shadow-puppets", "kind": "make", "time": [1], "who": "pgk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Put on a shadow puppet show","need":"A torch and a blank wall.","first":"Darken the room and shine the torch at the wall. Start with a dog: palms together, thumbs up for ears, little finger down for the jaw."},
-    "uk": {"title":"Влаштуйте театр тіней","need":"Ліхтарик і порожня стіна.","first":"Затемніть кімнату й спрямуйте ліхтарик на стіну. Почніть із собаки: долоні разом, великі пальці вгору замість вух, мізинець униз замість щелепи."}
+    "uk": {"title":"Влаштуй театр тіней","need":"Ліхтарик і порожня стіна.","first":"Затемни кімнату й спрямуй ліхтарик на стіну. Почни із собаки: долоні разом, великі пальці вгору замість вух, мізинець униз замість щелепи."}
   },
   {
     "id": "invent-game", "kind": "make", "time": [2], "who": "pgk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Invent your own board game","need":"Paper, pens, a die or a coin and buttons for pieces.","first":"Draw a winding path of 30 squares. Mark five trap squares and five bonus squares, and agree what each one does."},
-    "uk": {"title":"Вигадайте власну настільну гру","need":"Папір, ручки, кубик або монета й ґудзики замість фішок.","first":"Намалюйте звивисту доріжку з 30 клітинок. Позначте п’ять пасток і п’ять бонусів та домовтеся, що робить кожна."}
+    "uk": {"title":"Вигадай власну настільну гру","need":"Папір, ручки, кубик або монета й ґудзики замість фішок.","first":"Намалюй звивисту доріжку з 30 клітинок. Познач п’ять пасток і п’ять бонусів та домовся з іншими, що робить кожна."}
   },
   {
     "id": "time-capsule", "kind": "make", "time": [1,2], "who": "spgk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Make a time capsule","need":"A jar or box, paper and a pen.","first":"Everyone writes a note to themselves one year from now. Add one small object from today, seal it and write the opening date on the lid."},
-    "uk": {"title":"Зробіть капсулу часу","need":"Банка або коробка, папір і ручка.","first":"Кожен пише записку собі на рік уперед. Додайте одну дрібничку із сьогоднішнього дня, закрийте й напишіть на кришці дату, коли відкривати."}
+    "uk": {"title":"Зроби капсулу часу","need":"Банка або коробка, папір і ручка.","first":"Кожен пише записку собі на рік уперед. Додай одну дрібничку із сьогоднішнього дня, закрий і напиши на кришці дату, коли відкривати."}
   },
   {
     "id": "street-sketch", "kind": "make", "time": [1,2], "who": "sp", "where": "o", "energy": [1], "cost": 0, "needs": ["daylight","dry"], "only": [], "places": ["park"],
     "en": {"title":"Sketch a building from a bench","need":"A pencil and a notebook.","first":"Sit facing a building you like. Draw only its biggest shapes for the first five minutes, with no windows."},
-    "uk": {"title":"Намалюйте будинок, сидячи на лавці","need":"Олівець і блокнот.","first":"Сядьте навпроти будинку, який вам подобається. Перші п’ять хвилин малюйте лише найбільші форми, без вікон."}
+    "uk": {"title":"Намалюй будинок, сидячи на лавці","need":"Олівець і блокнот.","first":"Сядь навпроти будинку, який тобі подобається. Перші п’ять хвилин малюй лише найбільші форми, без вікон."}
   },
   {
     "id": "sock-puppets", "kind": "make", "time": [2], "who": "gk", "where": "i", "energy": [2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Stage a sock puppet show","need":"Old socks, buttons, markers and a table to hide behind.","first":"Give each sock two eyes and a name. Agree on the first line of the story and make up the rest as you go."},
-    "uk": {"title":"Поставте виставу зі шкарпеткових ляльок","need":"Старі шкарпетки, ґудзики, фломастери й стіл, за яким можна сховатися.","first":"Зробіть кожній шкарпетці двоє очей і дайте ім’я. Домовтеся про перше речення історії, а решту вигадуйте на ходу."}
+    "uk": {"title":"Постав виставу зі шкарпеткових ляльок","need":"Старі шкарпетки, ґудзики, фломастери й стіл, за яким можна сховатися.","first":"Зроби кожній шкарпетці двоє очей і дай ім’я. Домовтеся про перше речення історії, а решту вигадуйте на ходу."}
   },
   {
     "id": "snowman", "kind": "make", "time": [1,2], "who": "pgk", "where": "o", "energy": [2], "cost": 0, "needs": ["daylight"], "only": [], "places": [],
     "en": {"title":"Build a snowman","need":"Wet snow and gloves.","first":"Pack a snowball in your hands and roll it until it is too heavy to push. That is the base."},
-    "uk": {"title":"Зліпіть сніговика","need":"Мокрий сніг і рукавиці.","first":"Зліпіть у руках сніжку й котіть її, доки стане заважкою. Це основа."}
+    "uk": {"title":"Зліпи сніговика","need":"Мокрий сніг і рукавиці.","first":"Зліпи в руках сніжку й коти її, доки стане заважкою. Це основа."}
   },
   {
     "id": "brisk-walk", "kind": "move", "time": [2], "who": "sp", "where": "o", "energy": [2], "cost": 0, "needs": ["dry"], "only": [], "places": ["park"],
     "en": {"title":"Walk briskly for an hour","need":"Comfortable shoes.","first":"Walk away from home for 30 minutes at a pace that makes talking slightly hard. Then turn around."},
-    "uk": {"title":"Годину ходіть швидким кроком","need":"Зручне взуття.","first":"Ідіть від дому 30 хвилин у такому темпі, щоб розмовляти було трохи важко. Потім розверніться."}
+    "uk": {"title":"Годину ходи швидким кроком","need":"Зручне взуття.","first":"Іди від дому 30 хвилин у такому темпі, щоб розмовляти було трохи важко. Потім розвернися."}
   },
   {
     "id": "jump-rope", "kind": "move", "time": [1], "who": "sk", "where": "o", "energy": [3], "cost": 0, "needs": ["dry"], "only": [], "places": [],
     "en": {"title":"Skip rope","need":"A skipping rope.","first":"Jump for 30 seconds, rest for 30 seconds. Do ten rounds."},
-    "uk": {"title":"Пострибайте на скакалці","need":"Скакалка.","first":"Стрибайте 30 секунд, відпочивайте 30 секунд. Зробіть десять підходів."}
+    "uk": {"title":"Пострибай на скакалці","need":"Скакалка.","first":"Стрибай 30 секунд, відпочивай 30 секунд. Зроби десять підходів."}
   },
   {
     "id": "wall-sit", "kind": "move", "time": [1], "who": "spgk", "where": "i", "energy": [2,3], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Hold a wall-sit contest","need":"A wall and a watch.","first":"Sit against the wall with your knees at a right angle and time how long you last. Best of three attempts."},
-    "uk": {"title":"Влаштуйте змагання «стільчик біля стіни»","need":"Стіна й годинник.","first":"Сядьте спиною до стіни так, щоб коліна були зігнуті під прямим кутом, і засічіть, скільки протримаєтеся. Найкраща з трьох спроб."}
+    "uk": {"title":"Влаштуй змагання «стільчик біля стіни»","need":"Стіна й годинник.","first":"Сядь спиною до стіни так, щоб коліна були зігнуті під прямим кутом, і засічи, скільки протримаєшся. Найкраща з трьох спроб."}
   },
   {
     "id": "ice-skate", "kind": "move", "time": [2], "who": "spgk", "where": "o", "energy": [2,3], "cost": 1, "needs": [], "only": [], "places": ["ice_rink"],
     "en": {"title":"Go ice skating","need":"A rink. Skates can usually be rented there.","first":"Lace the skates tighter than feels necessary. Do your first lap along the barrier."},
-    "uk": {"title":"Покатайтеся на ковзанах","need":"Ковзанка. Ковзани зазвичай можна взяти напрокат на місці.","first":"Зашнуруйте ковзани тугіше, ніж здається потрібним. Перше коло проїдьте вздовж борту."}
+    "uk": {"title":"Покатайся на ковзанах","need":"Ковзанка. Ковзани зазвичай можна взяти напрокат на місці.","first":"Зашнуруй ковзани тугіше, ніж здається потрібним. Перше коло проїдь уздовж борту."}
   },
   {
     "id": "sledging", "kind": "move", "time": [2], "who": "spgk", "where": "o", "energy": [2,3], "cost": 0, "needs": ["daylight"], "only": [], "places": [],
     "en": {"title":"Go sledging","need":"Snow, a hill and a sled.","first":"Choose a slope that ends in open, flat ground, far from roads and trees. Walk it once before the first ride."},
-    "uk": {"title":"Покатайтеся на санчатах","need":"Сніг, гірка й санчата.","first":"Оберіть схил, який закінчується рівним відкритим місцем далеко від доріг і дерев. Перед першим спуском пройдіть його пішки."}
+    "uk": {"title":"Покатайся на санчатах","need":"Сніг, гірка й санчата.","first":"Обери схил, який закінчується рівним відкритим місцем далеко від доріг і дерев. Перед першим спуском пройди його пішки."}
   },
   {
     "id": "outdoor-gym", "kind": "move", "time": [1], "who": "sp", "where": "o", "energy": [3], "cost": 0, "needs": ["dry"], "only": [], "places": [],
     "en": {"title":"Train on an outdoor workout ground","need":"A sports ground with bars nearby.","first":"Hang from the bar for 20 seconds, three times. Then try one slow pull-up, or lower yourself slowly from the top."},
-    "uk": {"title":"Потренуйтеся на вуличному спортмайданчику","need":"Спортмайданчик із турніками неподалік.","first":"Тричі повисіть на турніку по 20 секунд. Потім спробуйте один повільний підтяг або повільно опустіться з верхньої точки."}
+    "uk": {"title":"Потренуйся на вуличному спортмайданчику","need":"Спортмайданчик із турніками неподалік.","first":"Тричі повиси на турніку по 20 секунд. Потім спробуй один повільний підтяг або повільно опустися з верхньої точки."}
   },
   {
     "id": "wheels", "kind": "move", "time": [1,2], "who": "spk", "where": "o", "energy": [2,3], "cost": 0, "needs": ["daylight","dry"], "only": [], "places": ["park"],
     "en": {"title":"Ride your skates, scooter or skateboard","need":"Whatever has wheels and is gathering dust at home.","first":"Find a smooth, empty stretch of path. Practise stopping before you practise speed."},
-    "uk": {"title":"Покатайтеся на роликах, самокаті або скейті","need":"Те, що має колеса й припадає пилом удома.","first":"Знайдіть рівну порожню доріжку. Спершу потренуйтеся гальмувати, а вже потім розганятися."}
+    "uk": {"title":"Покатайся на роликах, самокаті або скейті","need":"Те, що має колеса й припадає пилом удома.","first":"Знайди рівну порожню доріжку. Спершу потренуйся гальмувати, а вже потім розганятися."}
   },
   {
     "id": "desk-undo", "kind": "move", "time": [1], "who": "s", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Undo a day at the desk","need":"A doorway.","first":"Stand in the doorway with your forearms on the frame and lean forward for 30 seconds. Then do 10 slow shoulder rolls and 10 squats."},
-    "uk": {"title":"Розімніться після дня за столом","need":"Дверний отвір.","first":"Станьте в дверях, обіпріться передпліччями на одвірки й нахиліться вперед на 30 секунд. Потім зробіть 10 повільних обертів плечима й 10 присідань."}
+    "uk": {"title":"Розімнися після дня за столом","need":"Дверний отвір.","first":"Стань у дверях, обіприся передпліччями на одвірки й нахилися вперед на 30 секунд. Потім зроби 10 повільних обертів плечима й 10 присідань."}
   },
   {
     "id": "hide-seek", "kind": "move", "time": [1], "who": "gk", "where": "i", "energy": [2,3], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Play hide and seek","need":"A home with a few good hiding places.","first":"Agree which rooms are out of bounds. The seeker counts to thirty out loud."},
-    "uk": {"title":"Пограйте в хованки","need":"Дім із кількома добрими схованками.","first":"Домовтеся, у які кімнати заходити не можна. Той, хто шукає, уголос рахує до тридцяти."}
+    "uk": {"title":"Пограй у хованки","need":"Дім із кількома добрими схованками.","first":"Домовтеся, у які кімнати заходити не можна. Той, хто шукає, уголос рахує до тридцяти."}
   },
   {
     "id": "balloon", "kind": "move", "time": [1], "who": "pgk", "where": "i", "energy": [2,3], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Play balloon volleyball","need":"A balloon and a piece of string.","first":"Tie the string between two chairs as a net. Play to ten points. The balloon must not touch the floor."},
-    "uk": {"title":"Зіграйте у волейбол повітряною кулькою","need":"Повітряна кулька й мотузка.","first":"Натягніть мотузку між двома стільцями замість сітки. Грайте до десяти очок. Кулька не повинна торкатися підлоги."}
+    "uk": {"title":"Зіграй у волейбол повітряною кулькою","need":"Повітряна кулька й мотузка.","first":"Натягни мотузку між двома стільцями замість сітки. Грайте до десяти очок. Кулька не повинна торкатися підлоги."}
   },
   {
     "id": "hopscotch", "kind": "move", "time": [1], "who": "pk", "where": "o", "energy": [2], "cost": 1, "needs": ["daylight","dry"], "only": [], "places": [],
     "en": {"title":"Draw and play hopscotch","need":"A piece of chalk and a small stone.","first":"Draw eight numbered squares on the pavement. Throw the stone onto square one and hop over it."},
-    "uk": {"title":"Намалюйте класики й пострибайте","need":"Шматок крейди й камінець.","first":"Намалюйте на асфальті вісім пронумерованих клітинок. Киньте камінець на першу й перестрибніть через неї."}
+    "uk": {"title":"Намалюй класики й пострибай","need":"Шматок крейди й камінець.","first":"Намалюй на асфальті вісім пронумерованих клітинок. Кинь камінець на першу й перестрибни через неї."}
   },
   {
     "id": "kite", "kind": "move", "time": [2], "who": "spgk", "where": "o", "energy": [2], "cost": 1, "needs": ["daylight","dry"], "only": [], "places": [],
     "en": {"title":"Fly a kite","need":"A kite and a windy day.","first":"Find an open field far from power lines and trees. Stand with your back to the wind and let the line out slowly."},
-    "uk": {"title":"Запустіть повітряного змія","need":"Повітряний змій і вітряний день.","first":"Знайдіть відкрите поле далеко від ліній електропередач і дерев. Станьте спиною до вітру й повільно відпускайте мотузку."}
+    "uk": {"title":"Запусти повітряного змія","need":"Повітряний змій і вітряний день.","first":"Знайди відкрите поле далеко від ліній електропередач і дерев. Стань спиною до вітру й повільно відпускай мотузку."}
   },
   {
     "id": "rain-walk", "kind": "move", "time": [1], "who": "spk", "where": "o", "energy": [2], "cost": 0, "needs": [], "only": ["rain"], "places": [],
     "en": {"title":"Walk in the rain on purpose","need":"A waterproof jacket and boots.","first":"Dress properly, then go out with no umbrella for 20 minutes. Stay in if there is thunder."},
-    "uk": {"title":"Прогуляйтеся під дощем навмисно","need":"Непромокальна куртка й чоботи.","first":"Одягніться як слід і вийдіть на 20 хвилин без парасольки. Якщо гримить, лишайтеся вдома."}
+    "uk": {"title":"Прогуляйся під дощем навмисно","need":"Непромокальна куртка й чоботи.","first":"Одягнися як слід і вийди на 20 хвилин без парасольки. Якщо гримить, лишайся вдома."}
   },
   {
     "id": "bowling", "kind": "people", "time": [2], "who": "pgk", "where": "o", "energy": [2], "cost": 2, "needs": ["power"], "only": [], "places": ["bowling"],
     "en": {"title":"Go bowling","need":"A bowling alley.","first":"Book one lane for an hour. Whoever scores lowest in the first game chooses the snacks."},
-    "uk": {"title":"Сходіть у боулінг","need":"Боулінг-клуб.","first":"Замовте одну доріжку на годину. Хто набере найменше очок у першій грі, той обирає закуски."}
+    "uk": {"title":"Сходи в боулінг","need":"Боулінг-клуб.","first":"Замов одну доріжку на годину. Хто набере найменше очок у першій грі, той обирає закуски."}
   },
   {
     "id": "last-stop", "kind": "explore", "time": [2,3], "who": "spk", "where": "o", "energy": [1,2], "cost": 1, "needs": ["daylight"], "only": [], "places": [],
     "en": {"title":"Ride a tram or bus to its last stop","need":"The fare there and back.","first":"Board the first one that arrives. At the last stop, walk around for 20 minutes before you ride back."},
-    "uk": {"title":"Проїдьте трамваєм або автобусом до кінцевої","need":"Гроші на проїзд туди й назад.","first":"Сідайте в перший, який приїде. На кінцевій погуляйте 20 хвилин, перш ніж їхати назад."}
+    "uk": {"title":"Проїдь трамваєм або автобусом до кінцевої","need":"Гроші на проїзд туди й назад.","first":"Сідай у перший, який приїде. На кінцевій погуляй 20 хвилин, перш ніж їхати назад."}
   },
   {
     "id": "gallery", "kind": "explore", "time": [2], "who": "spg", "where": "o", "energy": [1], "cost": 1, "needs": ["power"], "only": [], "places": ["gallery","arts"],
     "en": {"title":"See an exhibition at a small gallery","need":"A gallery nearby.","first":"Walk through the whole show quickly once. Then go back to the one work that stopped you and stay with it for five minutes."},
-    "uk": {"title":"Подивіться виставку в невеликій галереї","need":"Галерея неподалік.","first":"Спершу швидко пройдіть усю виставку. Потім поверніться до тієї роботи, яка вас зупинила, і побудьте біля неї п’ять хвилин."}
+    "uk": {"title":"Подивися виставку в невеликій галереї","need":"Галерея неподалік.","first":"Спершу швидко пройди всю виставку. Потім повернися до тієї роботи, яка тебе зупинила, і побудь біля неї п’ять хвилин."}
   },
   {
     "id": "theatre", "kind": "explore", "time": [3], "who": "spg", "where": "o", "energy": [1], "cost": 2, "needs": ["power"], "only": [], "places": ["theatre"],
     "en": {"title":"Go to the theatre","need":"A theatre and the price of a ticket.","first":"Go to the box office in person and ask what is on this week. Buy a ticket for the first evening you are free."},
-    "uk": {"title":"Сходіть до театру","need":"Театр і гроші на квиток.","first":"Зайдіть до каси особисто й спитайте, що йде цього тижня. Купіть квиток на перший вільний вечір."}
+    "uk": {"title":"Сходи до театру","need":"Театр і гроші на квиток.","first":"Зайди до каси й спитай, що йде цього тижня. Купи квиток на перший вільний вечір."}
   },
   {
     "id": "botanical", "kind": "explore", "time": [2,3], "who": "spgk", "where": "o", "energy": [1,2], "cost": 1, "needs": ["daylight","dry"], "only": [], "places": ["garden"],
     "en": {"title":"Visit a botanical garden","need":"A botanical garden or a large old park.","first":"Skip the main path. Take the smallest side path you can find and read every label on the way."},
-    "uk": {"title":"Відвідайте ботанічний сад","need":"Ботанічний сад або великий старий парк.","first":"Не йдіть головною алеєю. Зверніть на найвужчу бічну стежку й читайте всі таблички дорогою."}
+    "uk": {"title":"Відвідай ботанічний сад","need":"Ботанічний сад або великий старий парк.","first":"Не йди головною алеєю. Зверни на найвужчу бічну стежку й читай усі таблички дорогою."}
   },
   {
     "id": "bookshop", "kind": "explore", "time": [1,2], "who": "spk", "where": "o", "energy": [1], "cost": 1, "needs": [], "only": [], "places": ["books"],
     "en": {"title":"Browse a bookshop without a list","need":"A bookshop.","first":"Go to the shelf you never look at. Read the first page of three books before you choose anything."},
-    "uk": {"title":"Зайдіть до книгарні без списку","need":"Книгарня.","first":"Підійдіть до полиці, на яку ніколи не дивитеся. Прочитайте першу сторінку трьох книжок, перш ніж щось обрати."}
+    "uk": {"title":"Зайди до книгарні без списку","need":"Книгарня.","first":"Підійди до полиці, на яку ніколи не дивишся. Прочитай першу сторінку трьох книжок, перш ніж щось обрати."}
   },
   {
     "id": "look-up", "kind": "explore", "time": [1,2], "who": "spg", "where": "o", "energy": [1,2], "cost": 0, "needs": ["daylight","dry"], "only": [], "places": [],
     "en": {"title":"Study one street above the ground floor","need":"A street you think you know.","first":"Walk it slowly and look only above the ground floor. Count the balconies, dates and faces on the facades."},
-    "uk": {"title":"Роздивіться одну вулицю вище першого поверху","need":"Вулиця, яку ви начебто добре знаєте.","first":"Пройдіть нею повільно й дивіться лише вище першого поверху. Порахуйте балкони, дати й обличчя на фасадах."}
+    "uk": {"title":"Роздивися одну вулицю вище першого поверху","need":"Вулиця, яку ти начебто добре знаєш.","first":"Пройди нею повільно й дивися лише вище першого поверху. Порахуй балкони, дати й обличчя на фасадах."}
   },
   {
     "id": "sunset", "kind": "calm", "time": [1], "who": "spgk", "where": "o", "energy": [1], "cost": 0, "needs": ["daylight","dry"], "only": [], "places": ["viewpoint"],
     "en": {"title":"Watch the sunset","need":"A spot with an open view to the west.","first":"Be there 20 minutes before the sun goes down. Stay until the first street lamp comes on."},
-    "uk": {"title":"Подивіться на захід сонця","need":"Місце з відкритим краєвидом на захід.","first":"Будьте на місці за 20 хвилин до заходу сонця. Залишайтеся, доки не засвітиться перший ліхтар."}
+    "uk": {"title":"Подивися на захід сонця","need":"Місце з відкритим краєвидом на захід.","first":"Будь на місці за 20 хвилин до заходу сонця. Залишайся, доки не засвітиться перший ліхтар."}
   },
   {
     "id": "zoo", "kind": "explore", "time": [3], "who": "spgk", "where": "o", "energy": [2], "cost": 2, "needs": ["daylight","dry"], "only": [], "places": ["zoo"],
     "en": {"title":"Spend half a day at the zoo","need":"A zoo and the price of a ticket.","first":"Choose three animals in advance and spend ten minutes watching each one, instead of walking past everything."},
-    "uk": {"title":"Проведіть пів дня в зоопарку","need":"Зоопарк і гроші на квиток.","first":"Заздалегідь оберіть трьох тварин і поспостерігайте за кожною по десять хвилин, замість того щоб пройти повз усіх."}
+    "uk": {"title":"Проведи пів дня в зоопарку","need":"Зоопарк і гроші на квиток.","first":"Заздалегідь обери трьох тварин і поспостерігай за кожною по десять хвилин, замість того щоб пройти повз усіх."}
   },
   {
     "id": "trees", "kind": "explore", "time": [1,2], "who": "spk", "where": "o", "energy": [1,2], "cost": 0, "needs": ["daylight","dry"], "only": [], "places": ["park"],
     "en": {"title":"Get to know five trees on your street","need":"A walk and a pocket.","first":"Collect one leaf, seed or twig from five different trees. Ask someone older to name them, or look them up in a library field guide."},
-    "uk": {"title":"Познайомтеся з п’ятьма деревами на своїй вулиці","need":"Прогулянка й кишеня.","first":"Зберіть по листку, насінині або гілочці з п’яти різних дерев. Спитайте назви в когось зі старших або знайдіть їх у визначнику в бібліотеці."}
+    "uk": {"title":"Познайомся з п’ятьма деревами на своїй вулиці","need":"Прогулянка й кишеня.","first":"Збери по листку, насінині або гілочці з п’яти різних дерев. Спитай назви в когось зі старших або знайди їх у визначнику в бібліотеці."}
   },
   {
     "id": "embankment", "kind": "explore", "time": [2,3], "who": "spg", "where": "o", "energy": [2], "cost": 0, "needs": ["daylight","dry"], "only": [], "places": [],
     "en": {"title":"Walk the whole embankment or main boulevard","need":"Comfortable shoes.","first":"Start at one end and do not turn back until it ends. Come home a different way."},
-    "uk": {"title":"Пройдіть усю набережну або головний бульвар","need":"Зручне взуття.","first":"Почніть з одного кінця й не повертайте, доки вулиця не скінчиться. Додому йдіть іншим шляхом."}
+    "uk": {"title":"Пройди всю набережну або головний бульвар","need":"Зручне взуття.","first":"Почни з одного кінця й не повертай, доки вулиця не скінчиться. Додому йди іншим шляхом."}
   },
   {
     "id": "train-trip", "kind": "explore", "time": [3], "who": "spg", "where": "o", "energy": [2], "cost": 2, "needs": ["daylight"], "only": [], "places": [],
     "en": {"title":"Take a suburban train to a town you have never seen","need":"A return ticket and a snack.","first":"Pick a station less than an hour away. Check the time of the last train back before you leave the platform."},
-    "uk": {"title":"Поїдьте електричкою до містечка, де ще не були","need":"Квиток туди й назад і перекус.","first":"Оберіть станцію менш ніж за годину їзди. Перш ніж піти з перону, подивіться, коли остання електричка назад."}
+    "uk": {"title":"Поїдь електричкою до незнайомого містечка","need":"Квиток туди й назад і перекус.","first":"Обери станцію менш ніж за годину їзди. Перш ніж піти з перону, подивися, коли остання електричка назад."}
   },
   {
     "id": "scavenger", "kind": "explore", "time": [1,2], "who": "pgk", "where": "o", "energy": [2], "cost": 0, "needs": ["daylight","dry"], "only": [], "places": ["park"],
     "en": {"title":"Run a scavenger hunt outside","need":"Paper, a pencil and a park or yard.","first":"Write a list of ten things to find: something red, something round, a feather, a stick shaped like a Y."},
-    "uk": {"title":"Влаштуйте надворі полювання за знахідками","need":"Папір, олівець і парк або двір.","first":"Складіть список із десяти речей, які треба знайти: щось червоне, щось кругле, пір’їна, гілка у формі літери Y."}
+    "uk": {"title":"Влаштуй надворі полювання за знахідками","need":"Папір, олівець і парк або двір.","first":"Склади список із десяти речей, які треба знайти: щось червоне, щось кругле, пір’їна, гілка у формі літери Y."}
   },
   {
     "id": "paper-map", "kind": "learn", "time": [2], "who": "spk", "where": "o", "energy": [2], "cost": 1, "needs": ["daylight","dry"], "only": [], "places": [],
     "en": {"title":"Find your way with a paper map","need":"A paper map of your town.","first":"Mark your home and a place two kilometres away. Walk there using only the map."},
-    "uk": {"title":"Знайдіть дорогу за паперовою мапою","need":"Паперова мапа вашого міста.","first":"Позначте свій дім і місце за два кілометри від нього. Дійдіть туди лише за мапою."}
+    "uk": {"title":"Знайди дорогу за паперовою мапою","need":"Паперова мапа твого міста.","first":"Познач свій дім і місце за два кілометри від нього. Дійди туди лише за мапою."}
   },
   {
     "id": "constellations", "kind": "learn", "time": [1,2], "who": "spk", "where": "o", "energy": [1], "cost": 0, "needs": ["dry"], "only": ["dark"], "places": [],
     "en": {"title":"Find three constellations","need":"A clear night.","first":"Find the Big Dipper. Follow the two stars at the end of its bowl upward to the North Star."},
-    "uk": {"title":"Знайдіть три сузір’я","need":"Ясна ніч.","first":"Знайдіть Великий Віз. Проведіть лінію через дві крайні зорі його ковша вгору до Полярної зорі."}
+    "uk": {"title":"Знайди три сузір’я","need":"Ясна ніч.","first":"Знайди Великий Віз. Проведи лінію через дві крайні зорі його ковша вгору до Полярної зорі."}
   },
   {
     "id": "family-recipe", "kind": "people", "time": [2,3], "who": "p", "where": "i", "energy": [1,2], "cost": 0, "needs": ["power"], "only": [], "places": [],
     "en": {"title":"Cook a family recipe with an older relative","need":"A relative, their kitchen and a notebook.","first":"Ask which dish they would be sad to see forgotten. Write it down in their words while they cook."},
-    "uk": {"title":"Приготуйте родинну страву зі старшим родичем","need":"Хтось із рідних, їхня кухня й блокнот.","first":"Спитайте, яку страву їм було б шкода втратити. Записуйте рецепт їхніми словами, поки вони готують."}
+    "uk": {"title":"Приготуй родинну страву зі старшим родичем","need":"Хтось із рідних, їхня кухня й блокнот.","first":"Спитай, яку страву їм було б шкода втратити. Записуй рецепт їхніми словами, поки вони готують."}
   },
   {
     "id": "childhood-talk", "kind": "people", "time": [1,2], "who": "pg", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Ask an older relative about their childhood","need":"Time and a cup of tea.","first":"Start with one question: what did your street look like when you were ten?"},
-    "uk": {"title":"Розпитайте старшого родича про дитинство","need":"Час і чашка чаю.","first":"Почніть з одного запитання: якою була ваша вулиця, коли вам було десять?"}
+    "uk": {"title":"Розпитай старшого родича про дитинство","need":"Час і чашка чаю.","first":"Почни з одного запитання: якою була їхня вулиця, коли їм було десять?"}
   },
   {
     "id": "book-swap", "kind": "people", "time": [1,2], "who": "sp", "where": "o", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Swap books with a friend","need":"Three books you would lend.","first":"Take the three books to a friend and come home with three of theirs."},
-    "uk": {"title":"Обміняйтеся книжками з друзями","need":"Три книжки, які вам не шкода позичити.","first":"Віднесіть ці три книжки комусь із друзів і поверніться додому з трьома чужими."}
+    "uk": {"title":"Обміняйся книжками з друзями","need":"Три книжки, які тобі не шкода позичити.","first":"Віднеси ці три книжки комусь із друзів і повернися додому з трьома чужими."}
   },
   {
     "id": "charades", "kind": "people", "time": [1,2], "who": "gk", "where": "i", "energy": [2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Play charades","need":"Paper, a pen and a bowl.","first":"Everyone writes five words on scraps of paper, folds them and mixes them in the bowl. No talking while you act."},
-    "uk": {"title":"Зіграйте в «Крокодила»","need":"Папір, ручка й миска.","first":"Кожен пише п’ять слів на клаптиках паперу, згортає й кидає в миску. Показувати треба мовчки."}
+    "uk": {"title":"Зіграй у «Крокодила»","need":"Папір, ручка й миска.","first":"Кожен пише п’ять слів на клаптиках паперу, згортає й кидає в миску. Показувати треба мовчки."}
   },
   {
     "id": "sing", "kind": "people", "time": [1], "who": "pgk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Sing together","need":"Voices. A guitar helps, but is not needed.","first":"Each person names one song that everyone knows. Start with the easiest one."},
-    "uk": {"title":"Поспівайте разом","need":"Голоси. Гітара допоможе, але без неї теж можна.","first":"Кожен називає одну пісню, яку знають усі. Почніть із найпростішої."}
+    "uk": {"title":"Поспівай із кимось разом","need":"Голоси. Гітара допоможе, але без неї теж можна.","first":"Кожен називає одну пісню, яку знають усі. Почніть із найпростішої."}
   },
   {
     "id": "games-evening", "kind": "people", "time": [3], "who": "g", "where": "i", "energy": [2], "cost": 1, "needs": [], "only": [], "places": [],
     "en": {"title":"Host a games evening","need":"A table and something to drink.","first":"Invite three people and ask each to bring one game and one snack."},
-    "uk": {"title":"Влаштуйте вечір настільних ігор","need":"Стіл і щось попити.","first":"Запросіть трьох людей і попросіть кожного принести одну гру й одну закуску."}
+    "uk": {"title":"Влаштуй вечір настільних ігор","need":"Стіл і щось попити.","first":"Запроси трьох людей і попроси кожного принести одну гру й одну закуску."}
   },
   {
     "id": "postcard", "kind": "people", "time": [1], "who": "sk", "where": "o", "energy": [1], "cost": 1, "needs": [], "only": [], "places": [],
     "en": {"title":"Send a postcard","need":"A postcard, a stamp and an address.","first":"Buy the card at a post office, write it at the counter and post it before you leave."},
-    "uk": {"title":"Надішліть листівку","need":"Листівка, марка й адреса.","first":"Купіть листівку на пошті, підпишіть її просто біля стійки й відправте, перш ніж вийти."}
+    "uk": {"title":"Надішли листівку","need":"Листівка, марка й адреса.","first":"Купи листівку на пошті, підпиши її просто біля стійки й відправ, перш ніж вийти."}
   },
   {
     "id": "errand", "kind": "people", "time": [1,2], "who": "sp", "where": "o", "energy": [2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Run an errand for a neighbour","need":"A neighbour who could use a hand.","first":"Knock on the door of an older neighbour and ask whether they need anything from the shop or anything carried."},
-    "uk": {"title":"Допоможіть сусідам із якоюсь справою","need":"Сусіди, яким не завадить допомога.","first":"Постукайте до старших сусідів і спитайте, чи не треба чогось купити або принести."}
+    "uk": {"title":"Допоможи сусідам із якоюсь справою","need":"Сусіди, яким не завадить допомога.","first":"Постукай до старших сусідів і спитай, чи не треба чогось купити або принести."}
   },
   {
     "id": "chess", "kind": "people", "time": [1,2], "who": "pk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Play chess or draughts on a real board","need":"A board and pieces.","first":"Set up the board. Whoever loses sets up the pieces for the next game."},
-    "uk": {"title":"Зіграйте в шахи або шашки на справжній дошці","need":"Дошка й фігури.","first":"Розставте фігури. Хто програв, той розставляє їх на наступну партію."}
+    "uk": {"title":"Зіграй у шахи або шашки на справжній дошці","need":"Дошка й фігури.","first":"Розстав фігури. Хто програв, той розставляє їх на наступну партію."}
   },
   {
     "id": "club", "kind": "people", "time": [2], "who": "sp", "where": "o", "energy": [2], "cost": 1, "needs": ["power"], "only": [], "places": ["community","arts","hackerspace"],
     "en": {"title":"Drop in on a club or workshop","need":"A community centre, arts centre or library nearby.","first":"Read the noticeboard. Pick the first thing that happens this week and write down the time."},
-    "uk": {"title":"Завітайте до гуртка або майстерні","need":"Будинок культури, мистецький центр або бібліотека неподалік.","first":"Прочитайте дошку оголошень. Оберіть першу подію цього тижня й запишіть час."}
+    "uk": {"title":"Завітай до гуртка або майстерні","need":"Будинок культури, мистецький центр або бібліотека неподалік.","first":"Прочитай дошку оголошень. Обери першу подію цього тижня й запиши час."}
   },
   {
     "id": "floor-picnic", "kind": "people", "time": [1,2], "who": "pgk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Have a picnic on the floor at home","need":"A blanket and whatever is in the fridge.","first":"Spread the blanket in the middle of the room. Everything is eaten with fingers and nobody sits on a chair."},
-    "uk": {"title":"Влаштуйте пікнік на підлозі вдома","need":"Ковдра й те, що є в холодильнику.","first":"Розстеліть ковдру посеред кімнати. Усе їдять руками, і ніхто не сідає на стілець."}
+    "uk": {"title":"Влаштуй пікнік на підлозі вдома","need":"Ковдра й те, що є в холодильнику.","first":"Розстели ковдру посеред кімнати. Усе їдять руками, і ніхто не сідає на стілець."}
   },
   {
     "id": "torch-stories", "kind": "people", "time": [1], "who": "pgk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Tell stories by torchlight","need":"A torch and blankets.","first":"Switch off the lights. Whoever holds the torch tells the story, then passes it on at the most exciting moment."},
-    "uk": {"title":"Розповідайте історії при ліхтарику","need":"Ліхтарик і ковдри.","first":"Вимкніть світло. Хто тримає ліхтарик, той розповідає, а на найцікавішому місці передає його далі."}
+    "uk": {"title":"Влаштуй вечір історій при ліхтарику","need":"Ліхтарик і ковдри.","first":"Вимкни світло. Хто тримає ліхтарик, той розповідає, а на найцікавішому місці передає його далі."}
   },
   {
     "id": "family-tree", "kind": "people", "time": [2], "who": "spk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Draw your family tree","need":"A large sheet of paper and a pencil.","first":"Put yourself at the bottom, then parents, then grandparents. Put a question mark by every name you are unsure of and ask a relative."},
-    "uk": {"title":"Намалюйте родинне дерево","need":"Великий аркуш паперу й олівець.","first":"Унизу напишіть себе, вище батьків, ще вище бабусь і дідусів. Біля кожного імені, у якому не певні, поставте знак питання й розпитайте рідних."}
+    "uk": {"title":"Намалюй родинне дерево","need":"Великий аркуш паперу й олівець.","first":"Унизу напиши себе, вище батьків, ще вище бабусь і дідусів. Біля кожного імені, у якому є сумнів, постав знак питання й розпитай рідних."}
   },
   {
     "id": "visit-relative", "kind": "people", "time": [3], "who": "spk", "where": "o", "energy": [1,2], "cost": 1, "needs": [], "only": [], "places": [],
     "en": {"title":"Visit a relative you have not seen for a while","need":"Something sweet to bring.","first":"Call and say you will come by today. Do not ask whether next week would be better."},
-    "uk": {"title":"Провідайте родича, якого давно не бачили","need":"Щось солодке до чаю.","first":"Зателефонуйте й скажіть, що зайдете сьогодні. Не питайте, чи не краще наступного тижня."}
+    "uk": {"title":"Провідай родича, якого давно не бачиш","need":"Щось солодке до чаю.","first":"Зателефонуй і скажи, що зайдеш сьогодні. Не питай, чи не краще наступного тижня."}
   },
   {
     "id": "read-aloud", "kind": "people", "time": [1,2], "who": "pgk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Read aloud to someone","need":"A book with short chapters.","first":"Read one chapter, then hand the book over. The listener chooses when to stop."},
-    "uk": {"title":"Почитайте комусь уголос","need":"Книжка з короткими розділами.","first":"Прочитайте один розділ і передайте книжку. Коли зупинитися, вирішує слухач."}
+    "uk": {"title":"Почитай комусь уголос","need":"Книжка з короткими розділами.","first":"Прочитай один розділ і передай книжку. Коли зупинитися, вирішує слухач."}
   },
   {
     "id": "shoes", "kind": "fix", "time": [1], "who": "s", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Clean and polish your shoes","need":"A brush, a cloth and shoe polish.","first":"Line up every pair by the door. Start with the pair you wear most."},
-    "uk": {"title":"Почистіть і наваксуйте взуття","need":"Щітка, ганчірка й крем для взуття.","first":"Виставте всі пари біля дверей. Почніть із тієї, яку носите найчастіше."}
+    "uk": {"title":"Почисть і наваксуй взуття","need":"Щітка, ганчірка й крем для взуття.","first":"Вистав усі пари біля дверей. Почни з тієї, яку носиш найчастіше."}
   },
   {
     "id": "hinges", "kind": "fix", "time": [1], "who": "s", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Silence every squeaky hinge","need":"Machine oil, or a soft pencil.","first":"Open and close every door in your home. Put one drop of oil, or rub pencil graphite, on each hinge that makes a sound."},
-    "uk": {"title":"Змастіть усі скрипучі завіси","need":"Машинна олива або м’який олівець.","first":"Відчиніть і зачиніть усі двері вдома. На кожну завісу, що скрипить, капніть оливи або натріть її грифелем олівця."}
+    "uk": {"title":"Змасти всі скрипучі завіси","need":"Машинна олива або м’який олівець.","first":"Відчини й зачини всі двері вдома. На кожну завісу, що скрипить, капни оливи або натри її грифелем олівця."}
   },
   {
     "id": "wardrobe", "kind": "fix", "time": [2], "who": "sp", "where": "i", "energy": [2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Sort your wardrobe","need":"A wardrobe and one empty bag.","first":"Take out everything you have not worn for a year. Whatever does not go back in goes into the bag to give away."},
-    "uk": {"title":"Переберіть шафу з одягом","need":"Шафа й один порожній пакет.","first":"Дістаньте все, чого не носили рік. Те, що не повернеться в шафу, складіть у пакет і віддайте."}
+    "uk": {"title":"Перебери шафу з одягом","need":"Шафа й один порожній пакет.","first":"Дістань усе, чого не вдягаєш уже рік. Те, що не повернеться в шафу, склади в пакет і віддай."}
   },
   {
     "id": "plant-leaves", "kind": "fix", "time": [1], "who": "sk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Look after your houseplants","need":"A damp cloth and a jug of water.","first":"Wipe the dust off every leaf. Push a finger into the soil of each pot and water only the dry ones."},
-    "uk": {"title":"Подбайте про кімнатні рослини","need":"Волога ганчірка й глечик води.","first":"Протріть від пилу кожен листок. Перевірте пальцем ґрунт у кожному горщику й полийте лише сухі."}
+    "uk": {"title":"Подбай про кімнатні рослини","need":"Волога ганчірка й глечик води.","first":"Протри від пилу кожен листок. Перевір пальцем ґрунт у кожному горщику й полий лише сухі."}
   },
   {
     "id": "bookshelf", "kind": "fix", "time": [1,2], "who": "sk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Rearrange a bookshelf","need":"One shelf of books.","first":"Take every book off the shelf. Put back only those you would read again or lend to a friend."},
-    "uk": {"title":"Наведіть лад на книжковій полиці","need":"Одна полиця з книжками.","first":"Зніміть із полиці всі книжки. Поставте назад лише ті, які перечитали б або дали б почитати друзям."}
+    "uk": {"title":"Наведи лад на книжковій полиці","need":"Одна полиця з книжками.","first":"Зніми з полиці всі книжки. Постав назад лише ті, які хочеш перечитати або дати почитати друзям."}
   },
   {
     "id": "draught", "kind": "fix", "time": [1,2], "who": "sp", "where": "i", "energy": [2], "cost": 1, "needs": [], "only": [], "places": [],
     "en": {"title":"Seal a draughty window","need":"Self-adhesive foam strip from a hardware shop.","first":"Move a wet hand slowly along the frame to find where the cold air comes in. Mark each spot with a pencil."},
-    "uk": {"title":"Утепліть вікно, з якого дме","need":"Самоклейний ущільнювач із господарського магазину.","first":"Повільно проведіть мокрою рукою вздовж рами, щоб знайти, звідки тягне холодом. Позначте кожне місце олівцем."}
+    "uk": {"title":"Утепли вікно, з якого дме","need":"Самоклейний ущільнювач із господарського магазину.","first":"Повільно проведи мокрою рукою вздовж рами, щоб знайти, звідки тягне холодом. Познач кожне місце олівцем."}
   },
   {
     "id": "blackout-box", "kind": "fix", "time": [1,2], "who": "spk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Pack a box for power cuts","need":"Torches, batteries, a power bank, matches and a bottle of water.","first":"Find every torch in your home and test it. Put the ones that work in one box by the door."},
-    "uk": {"title":"Зберіть коробку на випадок відключень світла","need":"Ліхтарики, батарейки, павербанк, сірники й пляшка води.","first":"Знайдіть удома всі ліхтарики й перевірте їх. Робочі складіть в одну коробку біля дверей."}
+    "uk": {"title":"Збери коробку на випадок відключень світла","need":"Ліхтарики, батарейки, павербанк, сірники й пляшка води.","first":"Знайди вдома всі ліхтарики й перевір їх. Робочі склади в одну коробку біля дверей."}
   },
   {
     "id": "yard", "kind": "fix", "time": [1,2], "who": "spgk", "where": "o", "energy": [3], "cost": 0, "needs": ["daylight"], "only": [], "places": [],
     "en": {"title":"Clear snow or leaves from the yard","need":"A shovel or a rake.","first":"Start with the path that your oldest neighbour uses."},
-    "uk": {"title":"Приберіть сніг або листя у дворі","need":"Лопата або граблі.","first":"Почніть зі стежки, якою ходять найстарші сусіди."}
+    "uk": {"title":"Прибери сніг або листя у дворі","need":"Лопата або граблі.","first":"Почни зі стежки, якою ходять найстарші сусіди."}
   },
   {
     "id": "puncture", "kind": "fix", "time": [2], "who": "sp", "where": "i", "energy": [2], "cost": 1, "needs": ["light"], "only": [], "places": [],
     "en": {"title":"Learn to fix a bike puncture","need":"Tyre levers, a patch kit and a pump.","first":"Take the wheel off and let all the air out. Lever one side of the tyre off the rim and pull out the inner tube."},
-    "uk": {"title":"Навчіться латати велосипедну камеру","need":"Монтажні лопатки, набір латок і насос.","first":"Зніміть колесо й випустіть усе повітря. Підчепіть лопатками один бік покришки, зніміть його з обода й витягніть камеру."}
+    "uk": {"title":"Навчися латати велосипедну камеру","need":"Монтажні лопатки, набір латок і насос.","first":"Зніми колесо й випусти все повітря. Підчепи лопатками один бік покришки, зніми його з обода й витягни камеру."}
   },
   {
     "id": "slow-tea", "kind": "calm", "time": [1], "who": "sp", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Brew a pot of tea slowly","need":"Loose tea, a teapot and hot water.","first":"Warm the pot with hot water first. Then do nothing else for the four minutes the tea needs."},
-    "uk": {"title":"Повільно заваріть чайник чаю","need":"Листовий чай, заварник і окріп.","first":"Спершу прогрійте заварник окропом. Поки чай чотири хвилини настоюється, не робіть більше нічого."}
+    "uk": {"title":"Повільно завари чайник чаю","need":"Листовий чай, заварник і окріп.","first":"Спершу прогрій заварник окропом. Поки чай чотири хвилини настоюється, не роби більше нічого."}
   },
   {
     "id": "window", "kind": "calm", "time": [1], "who": "sk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Watch the street from a window","need":"A window and a chair.","first":"Sit for 15 minutes. Count people, dogs and cars separately."},
-    "uk": {"title":"Поспостерігайте за вулицею з вікна","need":"Вікно й стілець.","first":"Посидьте 15 хвилин. Окремо рахуйте людей, собак і машини."}
+    "uk": {"title":"Поспостерігай за вулицею з вікна","need":"Вікно й стілець.","first":"Посидь 15 хвилин. Окремо рахуй людей, собак і машини."}
   },
   {
     "id": "nap", "kind": "calm", "time": [1], "who": "s", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Take a 20-minute nap","need":"A quiet place to lie down.","first":"Set an alarm for 25 minutes and put it out of reach. Lie down even if you do not feel sleepy."},
-    "uk": {"title":"Подрімайте 20 хвилин","need":"Тихе місце, де можна прилягти.","first":"Поставте будильник на 25 хвилин і покладіть його так, щоб не дотягтися. Ляжте, навіть якщо спати не хочеться."}
+    "uk": {"title":"Подрімай 20 хвилин","need":"Тихе місце, де можна прилягти.","first":"Постав будильник на 25 хвилин і поклади його так, щоб не дотягтися. Ляж, навіть якщо спати не хочеться."}
   },
   {
     "id": "circles", "kind": "calm", "time": [1,2], "who": "sk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Colour in a pattern of circles","need":"Paper, a cup and coloured pencils.","first":"Trace around the cup again and again until the page is full of overlapping circles. Colour every piece differently from its neighbours."},
-    "uk": {"title":"Розфарбуйте візерунок із кіл","need":"Папір, чашка й кольорові олівці.","first":"Обводьте чашку знову й знову, доки аркуш не заповниться колами, що перетинаються. Кожен шматочок фарбуйте іншим кольором, ніж сусідні."}
+    "uk": {"title":"Розфарбуй візерунок із кіл","need":"Папір, чашка й кольорові олівці.","first":"Обводь чашку знову й знову, доки аркуш не заповниться колами, що перетинаються. Кожен шматочок фарбуй іншим кольором, ніж сусідні."}
   },
   {
     "id": "solitaire", "kind": "calm", "time": [1], "who": "s", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Play solitaire with real cards","need":"A deck of cards.","first":"Deal seven piles: one card in the first, two in the second, up to seven. Turn the top card of each pile face up."},
-    "uk": {"title":"Розкладіть пасьянс справжніми картами","need":"Колода карт.","first":"Розкладіть сім стосів: одна карта в першому, дві в другому й так до семи. Верхню карту кожного стосу переверніть догори."}
+    "uk": {"title":"Розклади пасьянс справжніми картами","need":"Колода карт.","first":"Розклади сім стосів: одна карта в першому, дві в другому й так до семи. Верхню карту кожного стосу переверни догори."}
   },
   {
     "id": "by-water", "kind": "calm", "time": [1,2], "who": "sp", "where": "o", "energy": [1], "cost": 0, "needs": ["daylight","dry"], "only": [], "places": [],
     "en": {"title":"Sit by the water","need":"A river, pond or fountain within reach.","first":"Stay until you have seen three things move that are not people."},
-    "uk": {"title":"Посидьте біля води","need":"Річка, ставок або фонтан неподалік.","first":"Сидіть, доки не помітите три речі, які рухаються і при цьому не є людьми."}
+    "uk": {"title":"Посидь біля води","need":"Річка, ставок або фонтан неподалік.","first":"Сиди, доки не помітиш три речі, які рухаються і при цьому не є людьми."}
   },
   {
     "id": "sauna", "kind": "calm", "time": [2,3], "who": "spg", "where": "o", "energy": [1], "cost": 2, "needs": ["power"], "only": [], "places": ["sauna"],
     "en": {"title":"Go to a sauna or bathhouse","need":"A sauna, a towel and a bottle of water.","first":"Keep the first round short, about five minutes, and cool down slowly. Drink water between rounds."},
-    "uk": {"title":"Сходіть до сауни або лазні","need":"Сауна, рушник і пляшка води.","first":"Перший захід зробіть коротким, хвилин на п’ять, і охолоджуйтеся повільно. Між заходами пийте воду."}
+    "uk": {"title":"Сходи до сауни або лазні","need":"Сауна, рушник і пляшка води.","first":"Перший захід зроби коротким, хвилин на п’ять, і охолоджуйся повільно. Між заходами пий воду."}
   },
   {
     "id": "year-list", "kind": "calm", "time": [1], "who": "s", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"List twenty things you want to do this year","need":"Paper and a pen.","first":"Write fast and do not judge. Circle the one that could be started this week."},
-    "uk": {"title":"Запишіть двадцять справ, які хочете зробити цього року","need":"Папір і ручка.","first":"Пишіть швидко й не оцінюйте. Обведіть ту справу, яку можна почати вже цього тижня."}
+    "uk": {"title":"Запиши двадцять справ, які хочеш зробити цього року","need":"Папір і ручка.","first":"Пиши швидко й не оцінюй. Обведи ту справу, яку можна почати вже цього тижня."}
   },
   {
     "id": "childhood-book", "kind": "calm", "time": [2,3], "who": "sk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Reread a book you loved as a child","need":"The book, from your shelf or the library.","first":"Read the first chapter aloud, the way it was once read to you."},
-    "uk": {"title":"Перечитайте улюблену книжку дитинства","need":"Ця книжка з вашої полиці або з бібліотеки.","first":"Перший розділ прочитайте вголос, так, як колись читали вам."}
+    "uk": {"title":"Перечитай улюблену книжку дитинства","need":"Ця книжка з твоєї полиці або з бібліотеки.","first":"Перший розділ прочитай уголос, так, як колись читали тобі."}
   },
   {
     "id": "crossword", "kind": "calm", "time": [1], "who": "sp", "where": "i", "energy": [1], "cost": 1, "needs": [], "only": [], "places": [],
     "en": {"title":"Solve a paper crossword","need":"A newspaper or puzzle book and a pencil.","first":"Fill in every answer you are sure of first. Then work only from letters you already have."},
-    "uk": {"title":"Розв’яжіть паперовий кросворд","need":"Газета або збірка кросвордів і олівець.","first":"Спершу впишіть усі відповіді, у яких певні. Далі відштовхуйтеся лише від літер, які вже є."}
+    "uk": {"title":"Розв’яжи паперовий кросворд","need":"Газета або збірка кросвордів і олівець.","first":"Спершу впиши всі відповіді, у яких не сумніваєшся. Далі відштовхуйся лише від літер, які вже є."}
   },
   {
     "id": "card-house", "kind": "calm", "time": [1], "who": "spk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Build a house of cards","need":"A deck of cards and a steady table.","first":"Lean two cards together into a tent. Build a second tent beside it and lay a card across the two tops."},
-    "uk": {"title":"Збудуйте картковий будиночок","need":"Колода карт і стійкий стіл.","first":"Зіпріть дві карти одна на одну «наметом». Поруч поставте другий «намет» і покладіть карту зверху на обидва."}
+    "uk": {"title":"Збудуй картковий будиночок","need":"Колода карт і стійкий стіл.","first":"Зіпри дві карти одна на одну «наметом». Поруч постав другий «намет» і поклади карту зверху на обидва."}
   },
   {
     "id": "shuffle", "kind": "learn", "time": [1], "who": "sk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Learn to shuffle cards properly","need":"A deck of cards.","first":"Split the deck in two, hold the halves corner to corner and let the cards fall alternately from your thumbs."},
-    "uk": {"title":"Навчіться гарно тасувати карти","need":"Колода карт.","first":"Розділіть колоду навпіл, зведіть половинки кутиками й відпускайте карти з-під великих пальців по черзі."}
+    "uk": {"title":"Навчися гарно тасувати карти","need":"Колода карт.","first":"Розділи колоду навпіл, зведи половинки кутиками й відпускай карти з-під великих пальців по черзі."}
   },
   {
     "id": "card-trick", "kind": "learn", "time": [1,2], "who": "spk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Learn one card trick","need":"A deck of cards and someone to fool.","first":"Secretly look at the bottom card. Ask someone to pick a card, put it on top and cut the deck. Their card is now the one lying right under the card you remembered."},
-    "uk": {"title":"Вивчіть один картковий фокус","need":"Колода карт і глядач.","first":"Непомітно підгляньте нижню карту. Попросіть когось обрати карту, покласти її зверху й зняти колоду. Тепер їхня карта лежить одразу під тією, яку ви запам’ятали."}
+    "uk": {"title":"Вивчи один картковий фокус","need":"Колода карт і глядач.","first":"Непомітно підглянь нижню карту. Попроси когось обрати карту, покласти її зверху й зняти колоду. Тепер їхня карта лежить одразу під підглянутою."}
   },
   {
     "id": "poem", "kind": "learn", "time": [1,2], "who": "s", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Learn a poem by heart","need":"A book of poems.","first":"Choose one of eight to twelve lines. Copy it out by hand, then read it aloud twice and cover the last line."},
-    "uk": {"title":"Вивчіть вірш напам’ять","need":"Збірка поезій.","first":"Оберіть вірш на вісім–дванадцять рядків. Перепишіть його від руки, двічі прочитайте вголос і закрийте останній рядок."}
+    "uk": {"title":"Вивчи вірш напам’ять","need":"Збірка поезій.","first":"Обери вірш на вісім–дванадцять рядків. Перепиши його від руки, двічі прочитай уголос і закрий останній рядок."}
   },
   {
     "id": "first-aid", "kind": "learn", "time": [3], "who": "spg", "where": "o", "energy": [2], "cost": 1, "needs": [], "only": [], "places": ["community"],
     "en": {"title":"Take a first-aid class","need":"A Red Cross branch or community centre that runs courses.","first":"Go there in person and ask when the next beginners’ class is. Put your name down before you leave."},
-    "uk": {"title":"Пройдіть курс першої допомоги","need":"Осередок Червоного Хреста або громадський центр, де проводять навчання.","first":"Зайдіть туди особисто й спитайте, коли найближче заняття для початківців. Запишіться, перш ніж піти."}
+    "uk": {"title":"Пройди курс першої допомоги","need":"Осередок Червоного Хреста або громадський центр, де проводять навчання.","first":"Зайди туди й спитай, коли найближче заняття для початківців. Запишися, перш ніж піти."}
   },
   {
     "id": "labels", "kind": "learn", "time": [1], "who": "sk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Label your home in a language you are learning","need":"Sticky notes, a pen and a paper dictionary.","first":"Start with ten things you touch every day: door, kettle, mirror."},
-    "uk": {"title":"Підпишіть речі вдома мовою, яку вивчаєте","need":"Клейкі папірці, ручка й паперовий словник.","first":"Почніть із десяти речей, яких торкаєтеся щодня: двері, чайник, дзеркало."}
+    "uk": {"title":"Підпиши речі вдома мовою, яку вивчаєш","need":"Клейкі папірці, ручка й паперовий словник.","first":"Почни з десяти речей, яких торкаєшся щодня: двері, чайник, дзеркало."}
   },
   {
     "id": "onion", "kind": "learn", "time": [1], "who": "s", "where": "i", "energy": [1], "cost": 0, "needs": ["light"], "only": [], "places": [],
     "en": {"title":"Learn to dice an onion properly","need":"An onion, a sharp knife and a board.","first":"Halve the onion through the root and peel it. Slice towards the root without cutting through it, then cut across."},
-    "uk": {"title":"Навчіться правильно різати цибулю кубиками","need":"Цибулина, гострий ніж і дошка.","first":"Розріжте цибулину навпіл через корінець і почистіть. Надріжте її вздовж у напрямку корінця, не перерізаючи його, а потім наріжте впоперек."}
+    "uk": {"title":"Навчися правильно різати цибулю кубиками","need":"Цибулина, гострий ніж і дошка.","first":"Розріж цибулину навпіл через корінець і почисть. Надріж її вздовж у напрямку корінця, не перерізаючи його, а потім наріж упоперек."}
   },
   {
     "id": "compass", "kind": "learn", "time": [1], "who": "sk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Make a compass from a needle","need":"A needle, a magnet, a bowl of water and a small leaf or slice of cork.","first":"Stroke the needle with the magnet 30 times in one direction. Float it on the leaf and watch it turn to point north and south."},
-    "uk": {"title":"Зробіть компас із голки","need":"Голка, магніт, миска з водою й листочок або кружальце корка.","first":"Проведіть магнітом по голці 30 разів в одному напрямку. Покладіть її на листочок на воді й дивіться, як вона повертається з півночі на південь."}
+    "uk": {"title":"Зроби компас із голки","need":"Голка, магніт, миска з водою й листочок або кружальце корка.","first":"Проведи магнітом по голці 30 разів в одному напрямку. Поклади її на листочок на воді й дивися, як вона повертається з півночі на південь."}
   },
   {
     "id": "volcano", "kind": "learn", "time": [1], "who": "pk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [],
     "en": {"title":"Set off a kitchen volcano","need":"Baking soda, vinegar, a glass and a tray.","first":"Put two spoonfuls of soda in the glass and stand it on the tray. Pour in the vinegar and step back."},
-    "uk": {"title":"Влаштуйте вулкан на кухні","need":"Харчова сода, оцет, склянка й таця.","first":"Насипте у склянку дві ложки соди й поставте її на тацю. Влийте оцет і відступіть на крок."}
+    "uk": {"title":"Влаштуй вулкан на кухні","need":"Харчова сода, оцет, склянка й таця.","first":"Насип у склянку дві ложки соди й постав її на тацю. Влий оцет і відступи на крок."}
   },
   {
     "id": "lecture", "kind": "learn", "time": [2], "who": "spg", "where": "o", "energy": [1], "cost": 1, "needs": ["power"], "only": [], "places": ["library","community","arts"],
     "en": {"title":"Go to a public talk or lecture","need":"A library, museum or cultural centre nearby.","first":"Read the noticeboard at the nearest library. Go to the first talk on a subject you know nothing about."},
-    "uk": {"title":"Сходіть на публічну лекцію","need":"Бібліотека, музей або культурний центр неподалік.","first":"Прочитайте дошку оголошень у найближчій бібліотеці. Підіть на першу лекцію на тему, про яку нічого не знаєте."}
+    "uk": {"title":"Сходи на публічну лекцію","need":"Бібліотека, музей або культурний центр неподалік.","first":"Прочитай дошку оголошень у найближчій бібліотеці. Піди на першу лекцію на тему, про яку нічого не знаєш."}
   }
 ]

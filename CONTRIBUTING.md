@@ -12,7 +12,7 @@ Copy an existing entry and change it:
 {
   "id": "paper-planes", "kind": "make", "time": [1], "who": "spgk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [],
   "en": {"title":"Fold paper planes and race them","need":"A few sheets of paper.","first":"Fold three different designs. Throw each one three times and mark where the best one lands."},
-  "uk": {"title":"Складіть паперові літачки й влаштуйте перегони","need":"Кілька аркушів паперу.","first":"Складіть три різні моделі. Запустіть кожну тричі й позначте, де приземлилася найкраща."}
+  "uk": {"title":"Склади паперові літачки й влаштуй перегони","need":"Кілька аркушів паперу.","first":"Склади три різні моделі. Запусти кожну тричі й познач, де приземлилася найкраща."}
 }
 ```
 
@@ -40,7 +40,7 @@ Then run `npm test`.
 - **It is self-contained.** If the step needs a method, the method is in the text and it is correct. Check quantities and instructions by doing them.
 - **It is safe.** No open fire, foraging, open-water swimming or thin ice. In Ukraine, keep outdoor activities to streets, parks and marked routes.
 - **It fits anyone.** Avoid anything that needs a particular city, season-specific gear most people lack, or a lot of money.
-- **Ukrainian text** uses the polite "ви" form and the typographic apostrophe (’).
+- **Ukrainian text** speaks to one person in the informal "ти" form: «Напиши», «Візьми». Avoid wording that depends on the reader's gender, such as past-tense verbs about them («ти ходив»); rephrase instead («незнайомою вулицею»). A step that is plainly for the whole group may stay plural («Грайте до 11 очок»). Use the typographic apostrophe (’).
 
 ## Translate or fix text
 
