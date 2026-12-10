@@ -5,8 +5,15 @@ import { checkActivities, checkCoverage, checkCityConfig } from '../scripts/vali
 
 const read = async (f) => JSON.parse(await readFile(new URL('../' + f, import.meta.url), 'utf8'));
 
-test('activities are valid and complete in both languages', async () => {
+test('activities are valid and complete in Ukrainian', async () => {
   assert.deepEqual(checkActivities(await read('data/activities.json')), []);
+});
+
+test('English text is optional, but must be complete when present', () => {
+  const base = { id: 'ok', kind: 'make', time: [1], who: 's', where: 'i', energy: [1], cost: 0, needs: [], only: [], places: [], uk: { title: 'а', need: 'б', first: 'в' } };
+  assert.deepEqual(checkActivities([base]), []);
+  assert.deepEqual(checkActivities([{ ...base, en: { title: 'a' } }]), ['ok: missing en.need', 'ok: missing en.first']);
+  assert.deepEqual(checkActivities([{ ...base, uk: undefined }]).length, 3);
 });
 
 test('every company and place answer has free activities', async () => {

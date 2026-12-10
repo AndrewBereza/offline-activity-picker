@@ -2,7 +2,9 @@
 
 A small, non-profit web page that helps people decide what to do with their free time away from the screen. You answer a few questions and get **one** activity, with what you need and a first step small enough to start right now.
 
-Available in English and Ukrainian. City places cover Ukrainian cities.
+The site is in Ukrainian, and city places cover Ukrainian cities.
+
+English is switched off for now. The English interface text and the English activity texts are still in the repository, so it can come back with a one-line change: add `'en'` to `LANGS` in `src/index.html`, and the language switch reappears. New activities need Ukrainian text only.
 
 ## What it does
 
@@ -26,7 +28,7 @@ There is no back-end. Nothing about the visitor is sent anywhere.
 
 | Path | What it is |
 | --- | --- |
-| `data/activities.json` | Every activity, in both languages. This is the file to edit. |
+| `data/activities.json` | Every activity. This is the file to edit. |
 | `data/cities.config.json` | The cities to build packs for: name, centre and radius. |
 | `data/cities/*.json` | City packs, generated from OpenStreetMap by CI and committed here. |
 | `src/index.html` | The page: markup, styles, script and interface text. |

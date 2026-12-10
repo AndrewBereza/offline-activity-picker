@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Offline activity picker</title>
-<meta name="claude:search" content="A picker that suggests one thing to do away from the screen. You answer a few questions about time, company, place, energy, budget and mood, and get a single activity with what you need and a first step. You can pick a Ukrainian city to see real places, and send an invite link. It looks like a green exit sign and a paper ticket. Ratings are kept only in the browser. Also known as a hobby finder, boredom cure or what-to-do-tonight generator. Available in English and Ukrainian.">
+<title>Шо робить</title>
+<meta name="claude:search" content="A picker that suggests one thing to do away from the screen. You answer a few questions about time, company, place, energy, budget and mood, and get a single activity with what you need and a first step. You can pick a Ukrainian city to see real places, and send an invite link. It looks like a green exit sign and a paper ticket. Ratings are kept only in the browser. Also known as a hobby finder, boredom cure or what-to-do-tonight generator. The page is in Ukrainian.">
 <meta name="theme-color" content="#0b7a4b">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
@@ -48,12 +48,12 @@ h1{margin:0;font:600 clamp(2.5rem,7vw,4.6rem)/.95 var(--display);text-transform:
   <div class="top">
   <div class="sign" aria-hidden="true">
     <svg viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M1 9h22M16 2l7 7-7 7"/></svg>
-    Way out
+    Вихід
   </div>
-  <div class="lang" role="group" aria-label="Language"><button type="button" id="lang-en" aria-pressed="true">English</button><button type="button" id="lang-uk" aria-pressed="false" lang="uk">Українська</button></div>
+  <div class="lang" role="group" aria-label="Мова" hidden><button type="button" id="lang-en" aria-pressed="true">English</button><button type="button" id="lang-uk" aria-pressed="false" lang="uk">Українська</button></div>
   </div>
-  <h1>Something to do away from the screen</h1>
-  <p class="lede">Answer a few questions. You get one thing to do, with a first step small enough to start right now.</p>
+  <h1>Чим зайнятися подалі від екрана</h1>
+  <p class="lede">Дайте відповідь на кілька запитань і отримайте одне заняття з першим кроком, який можна зробити просто зараз.</p>
 </header>
 
 <style>
@@ -78,73 +78,73 @@ select{width:100%;max-width:320px;padding:9px 12px;border:1.5px solid var(--line
 .hint:empty{display:none}
 </style>
 <main class="board">
-  <form class="asks" id="asks" aria-label="Your situation">
+  <form class="asks" id="asks" aria-label="Ваша ситуація">
     <fieldset>
-      <legend><b>1</b>How much time do you have?</legend>
+      <legend><b>1</b>Скільки у вас часу?</legend>
       <div class="chips">
-        <label><input type="radio" name="time" id="time-1" value="1"><span>About 30 minutes</span></label>
-        <label><input type="radio" name="time" id="time-2" value="2" checked><span>1 to 2 hours</span></label>
-        <label><input type="radio" name="time" id="time-3" value="3"><span>Half a day</span></label>
+        <label><input type="radio" name="time" id="time-1" value="1"><span>Близько 30 хвилин</span></label>
+        <label><input type="radio" name="time" id="time-2" value="2" checked><span>1–2 години</span></label>
+        <label><input type="radio" name="time" id="time-3" value="3"><span>Пів дня</span></label>
       </div>
     </fieldset>
     <fieldset>
-      <legend><b>2</b>Who is with you?</legend>
+      <legend><b>2</b>Хто з вами?</legend>
       <div class="chips">
-        <label><input type="radio" name="who" id="who-s" value="s" checked><span>Just me</span></label>
-        <label><input type="radio" name="who" id="who-p" value="p"><span>One other person</span></label>
-        <label><input type="radio" name="who" id="who-g" value="g"><span>A group</span></label>
-        <label><input type="radio" name="who" id="who-k" value="k"><span>Kids</span></label>
+        <label><input type="radio" name="who" id="who-s" value="s" checked><span>Нікого</span></label>
+        <label><input type="radio" name="who" id="who-p" value="p"><span>Ще одна людина</span></label>
+        <label><input type="radio" name="who" id="who-g" value="g"><span>Компанія</span></label>
+        <label><input type="radio" name="who" id="who-k" value="k"><span>Діти</span></label>
       </div>
     </fieldset>
     <fieldset>
-      <legend><b>3</b>Where?</legend>
+      <legend><b>3</b>Де?</legend>
       <div class="chips">
-        <label><input type="radio" name="where" id="where-i" value="i"><span>At home</span></label>
-        <label><input type="radio" name="where" id="where-o" value="o"><span>Outside</span></label>
-        <label><input type="radio" name="where" id="where-any" value="any" checked><span>Either</span></label>
+        <label><input type="radio" name="where" id="where-i" value="i"><span>Удома</span></label>
+        <label><input type="radio" name="where" id="where-o" value="o"><span>Надворі</span></label>
+        <label><input type="radio" name="where" id="where-any" value="any" checked><span>Байдуже</span></label>
       </div>
     </fieldset>
     <fieldset>
-      <legend><b>4</b>How much energy do you have?</legend>
+      <legend><b>4</b>Скільки у вас сил?</legend>
       <div class="chips">
-        <label><input type="radio" name="energy" id="energy-1" value="1"><span>Low</span></label>
-        <label><input type="radio" name="energy" id="energy-2" value="2" checked><span>Medium</span></label>
-        <label><input type="radio" name="energy" id="energy-3" value="3"><span>High</span></label>
+        <label><input type="radio" name="energy" id="energy-1" value="1"><span>Мало</span></label>
+        <label><input type="radio" name="energy" id="energy-2" value="2" checked><span>Середньо</span></label>
+        <label><input type="radio" name="energy" id="energy-3" value="3"><span>Багато</span></label>
       </div>
     </fieldset>
     <fieldset>
-      <legend><b>5</b>Can you spend money?</legend>
+      <legend><b>5</b>Чи готові ви витрачати гроші?</legend>
       <div class="chips">
-        <label><input type="radio" name="budget" id="budget-0" value="0"><span>No, free only</span></label>
-        <label><input type="radio" name="budget" id="budget-1" value="1" checked><span>A little</span></label>
-        <label><input type="radio" name="budget" id="budget-2" value="2"><span>Yes</span></label>
+        <label><input type="radio" name="budget" id="budget-0" value="0"><span>Ні, лише безкоштовно</span></label>
+        <label><input type="radio" name="budget" id="budget-1" value="1" checked><span>Трохи</span></label>
+        <label><input type="radio" name="budget" id="budget-2" value="2"><span>Так</span></label>
       </div>
     </fieldset>
     <fieldset>
-      <legend><b>6</b>What do you feel like?</legend>
+      <legend><b>6</b>Чого вам зараз хочеться?</legend>
       <div class="chips">
-        <label><input type="radio" name="mood" id="mood-any" value="any" checked><span>Anything</span></label>
-        <label><input type="radio" name="mood" id="mood-make" value="make"><span>Make something</span></label>
-        <label><input type="radio" name="mood" id="mood-move" value="move"><span>Move</span></label>
-        <label><input type="radio" name="mood" id="mood-explore" value="explore"><span>See something new</span></label>
-        <label><input type="radio" name="mood" id="mood-people" value="people"><span>Be with people</span></label>
-        <label><input type="radio" name="mood" id="mood-rest" value="rest"><span>Rest</span></label>
-        <label><input type="radio" name="mood" id="mood-learn" value="learn"><span>Learn something</span></label>
+        <label><input type="radio" name="mood" id="mood-any" value="any" checked><span>Будь-чого</span></label>
+        <label><input type="radio" name="mood" id="mood-make" value="make"><span>Щось зробити руками</span></label>
+        <label><input type="radio" name="mood" id="mood-move" value="move"><span>Порухатися</span></label>
+        <label><input type="radio" name="mood" id="mood-explore" value="explore"><span>Побачити нове</span></label>
+        <label><input type="radio" name="mood" id="mood-people" value="people"><span>Побути з людьми</span></label>
+        <label><input type="radio" name="mood" id="mood-rest" value="rest"><span>Відпочити</span></label>
+        <label><input type="radio" name="mood" id="mood-learn" value="learn"><span>Чогось навчитися</span></label>
       </div>
     </fieldset>
     <fieldset class="now">
-      <legend>Right now</legend>
+      <legend>Просто зараз</legend>
       <div class="chips">
-        <label><input type="checkbox" id="cond-dark"><span>It is dark outside</span></label>
-        <label><input type="checkbox" id="cond-rain"><span>The weather is bad</span></label>
-        <label><input type="checkbox" id="cond-out"><span>The power is out</span></label>
+        <label><input type="checkbox" id="cond-dark"><span>Надворі темно</span></label>
+        <label><input type="checkbox" id="cond-rain"><span>Погана погода</span></label>
+        <label><input type="checkbox" id="cond-out"><span>Немає світла</span></label>
       </div>
     </fieldset>
     <fieldset class="now" id="city-box" hidden>
-      <legend>Your city (optional)</legend>
-      <label for="city" class="vh" id="city-label" hidden>City</label>
-      <select id="city" aria-labelledby="city-label"><option value="">No city</option></select>
-      <p class="hint" id="city-hint">Adds real places to activities that need one. Choosing a city downloads its public list of places from this same site.</p>
+      <legend>Ваше місто (необов’язково)</legend>
+      <label for="city" class="vh" id="city-label" hidden>Місто</label>
+      <select id="city" aria-labelledby="city-label"><option value="">Без міста</option></select>
+      <p class="hint" id="city-hint">Додає справжні місця до занять, яким вони потрібні. Коли ви обираєте місто, сторінка завантажує його загальнодоступний список місць із цього ж сайту.</p>
       <p class="hint err" id="city-msg" role="status"></p>
     </fieldset>
   </form>
@@ -187,48 +187,48 @@ select{width:100%;max-width:320px;padding:9px 12px;border:1.5px solid var(--line
 .ticket.going .gone{display:flex}
 </style>
   <div class="side">
-    <div class="back" id="invite"><p id="invite-text">Someone invited you to do this with them.</p></div>
+    <div class="back" id="invite"><p id="invite-text">Вас запросили зробити це разом.</p></div>
     <div class="back" id="back">
-      <p>Last time you picked “<strong id="back-name"></strong>”. How was it?</p>
+      <p>Минулого разу ви обрали «<strong id="back-name"></strong>». Як усе пройшло?</p>
       <div class="chips" style="gap:10px">
-        <button class="btn" type="button" id="back-good">Good, more like this</button>
-        <button class="btn" type="button" id="back-meh">Not my thing</button>
-        <button class="btn quiet" type="button" id="back-skip">I didn't do it</button>
+        <button class="btn" type="button" id="back-good">Добре, хочу ще такого</button>
+        <button class="btn" type="button" id="back-meh">Не моє</button>
+        <button class="btn quiet" type="button" id="back-skip">Не вийшло спробувати</button>
       </div>
     </div>
 
-    <section class="ticket" id="ticket" aria-live="polite" aria-label="Your activity">
-      <div class="t-top"><span id="t-kind">Explore</span><span aria-hidden="true">One way &rarr;</span></div>
+    <section class="ticket" id="ticket" aria-live="polite" aria-label="Ваше заняття">
+      <div class="t-top"><span id="t-kind">Відкрити</span><span aria-hidden="true">В один бік &rarr;</span></div>
       <div class="t-body">
-        <h2 class="t-title" id="t-title">Walk a street you have never walked</h2>
-        <ul class="facts" id="t-facts"><li>1 to 2 hours</li><li>Free</li><li>Outside</li></ul>
+        <h2 class="t-title" id="t-title">Пройдіться вулицею, якою ще не ходили</h2>
+        <ul class="facts" id="t-facts"><li>1–2 години</li><li>Безкоштовно</li><li>Надворі</li></ul>
         <dl>
-          <div><dt>You need</dt><dd id="t-need">Shoes.</dd></div>
-          <div><dt>First step</dt><dd id="t-first">Leave the building. At the first corner, turn the way you normally don't.</dd></div>
+          <div><dt>Що потрібно</dt><dd id="t-need">Взуття.</dd></div>
+          <div><dt>Перший крок</dt><dd id="t-first">Вийдіть із дому. На першому ж розі поверніть туди, куди зазвичай не повертаєте.</dd></div>
         </dl>
         <div class="places" id="places" hidden>
           <h3 id="places-h"></h3>
           <ul id="places-list"></ul>
-          <div class="p-foot"><button class="btn quiet" type="button" id="places-more" style="padding:0">Other places</button><span id="places-src"></span></div>
+          <div class="p-foot"><button class="btn quiet" type="button" id="places-more" style="padding:0">Інші місця</button><span id="places-src"></span></div>
         </div>
         <p class="note" id="t-note"></p>
       </div>
       <div class="tear"></div>
       <div class="t-act">
-        <button class="btn go" type="button" id="b-go">I'm doing this</button>
-        <button class="btn" type="button" id="b-next">Show another</button>
-        <button class="btn quiet" type="button" id="b-invite">Invite someone</button>
-        <button class="btn quiet" type="button" id="b-no">Not for me</button>
+        <button class="btn go" type="button" id="b-go">Беруся</button>
+        <button class="btn" type="button" id="b-next">Показати інше</button>
+        <button class="btn quiet" type="button" id="b-invite">Запросити когось</button>
+        <button class="btn quiet" type="button" id="b-no">Не для мене</button>
         <p class="msg" id="invite-msg" role="status"></p>
       </div>
       <div class="gone">
-        <h2>Go.</h2>
-        <p>You can close this tab now. Your first step: <strong id="g-first"></strong></p>
-        <p>When you are back, tell this page how it went and the next picks will fit you better.</p>
+        <h2>Уперед.</h2>
+        <p>Цю вкладку можна закрити. Ваш перший крок: <strong id="g-first"></strong></p>
+        <p>Коли повернетеся, позначте тут, як усе пройшло, і наступні пропозиції пасуватимуть вам краще.</p>
         <div class="row">
-          <button class="btn" type="button" id="g-good">Done. It was good</button>
-          <button class="btn" type="button" id="g-meh">Done. Not my thing</button>
-          <button class="btn quiet" type="button" id="g-back">Pick something else</button>
+          <button class="btn" type="button" id="g-good">Зроблено. Сподобалося</button>
+          <button class="btn" type="button" id="g-meh">Зроблено. Не моє</button>
+          <button class="btn quiet" type="button" id="g-back">Обрати щось інше</button>
         </div>
       </div>
     </section>
@@ -239,8 +239,8 @@ select{width:100%;max-width:320px;padding:9px 12px;border:1.5px solid var(--line
 .learn .btn{padding:2px 4px;font-weight:400}
 </style>
     <div class="learn">
-      <p id="learned">No preferences learned yet. Rate what you try and the picks adapt.</p>
-      <button class="btn quiet" type="button" id="forget">Forget everything</button>
+      <p id="learned">Уподобань поки немає. Оцінюйте те, що спробували, і добірка підлаштується.</p>
+      <button class="btn quiet" type="button" id="forget">Забути все</button>
     </div>
   </div>
 </main>
@@ -252,12 +252,12 @@ select{width:100%;max-width:320px;padding:9px 12px;border:1.5px solid var(--line
 </style>
 <footer class="foot">
   <div>
-    <h3>Private by design</h3>
-    <p>This page sends nothing about you anywhere. Your answers and ratings are stored only in this browser, and "Forget everything" deletes them. There are no accounts, cookies or analytics. The only download is the public list of places for a city, and only if you choose one.</p>
+    <h3>Приватність</h3>
+    <p>Ця сторінка нікуди не надсилає жодних даних про вас. Ваші відповіді й оцінки зберігаються лише в цьому браузері, а кнопка «Забути все» їх видаляє. Жодних облікових записів, cookie чи аналітики. Єдине, що завантажується, це загальнодоступний список місць для міста, і лише якщо ви його оберете.</p>
   </div>
   <div>
-    <h3>How it picks</h3>
-    <p>Hand-written activities are filtered by your answers. Activities you rate well make similar ones more likely. "Not for me" hides that activity for good.</p>
+    <h3>Як це працює</h3>
+    <p>Заняття відбирають за вашими відповідями. Якщо заняття сподобалося, схожі траплятимуться частіше. «Не для мене» ховає заняття назавжди.</p>
   </div>
 </footer>
 
@@ -267,6 +267,8 @@ select{width:100%;max-width:320px;padding:9px 12px;border:1.5px solid var(--line
 'use strict';
 var A=/*__ACTIVITIES__*/[];
 var CITIES=/*__CITIES__*/[];
+// Languages offered on the page. Add 'en' to bring back the English version and the language switch.
+var LANGS=['uk'];
 var MOOD={any:null,make:['make','fix'],move:['move'],explore:['explore'],people:['people'],rest:['calm'],learn:['learn']};
 var L10N={
 en:{kind:{make:'Make',move:'Move',explore:'Explore',people:'People',fix:'Fix',calm:'Slow down',learn:'Learn'},
@@ -375,7 +377,7 @@ function pick(){
 }
 function render(c){ticket.classList.remove('going');lastC=c;paint();}
 function paint(){
-  var a=current,c=lastC,t=L(),x=a[lang]||a.en;
+  var a=current,c=lastC,t=L(),x=a[lang]||a.uk||a.en;
   $('t-kind').textContent=t.kind[a.kind];
   $('t-title').textContent=x.title;
   var tier=has(a.time,sel.time)?sel.time:a.time[0];
@@ -474,7 +476,7 @@ function writeForm(s){
 function showBack(){
   var a=mem.pending&&byId(mem.pending);
   if(!a){$('back').classList.remove('on');return;}
-  $('back-name').textContent=(a[lang]||a.en).title;
+  $('back-name').textContent=(a[lang]||a.uk||a.en).title;
   $('back').classList.add('on');
 }
 
@@ -495,7 +497,7 @@ function showInvite(id){
 }
 function onHash(){
   var h=parseHash(),changed=false;
-  if(h.lang&&h.lang!==lang){lang=h.lang;changed=true;}
+  if(h.lang&&has(LANGS,h.lang)&&h.lang!==lang){lang=h.lang;changed=true;}
   if(h.act&&h.act!==invited)showInvite(h.act);
   if(changed)applyLang();
 }
@@ -507,6 +509,7 @@ function setText(q,i,v,node){
 function applyLang(){
   var t=L(),i;
   document.documentElement.lang=lang;
+  document.querySelector('.lang').hidden=LANGS.length<2;
   $('lang-en').setAttribute('aria-pressed',String(lang==='en'));
   $('lang-uk').setAttribute('aria-pressed',String(lang==='uk'));
   setText('.sign',0,' '+t.sign,'last');
@@ -527,7 +530,7 @@ function applyLang(){
   setText('.foot h3',1,t.howH);setText('.foot p',1,t.how.replace('{n}',A.length));
   form.setAttribute('aria-label',t.formLabel);ticket.setAttribute('aria-label',t.ticketLabel);
   learned();showBack();
-  if(current){paint();$('g-first').textContent=(current[lang]||current.en).first;}
+  if(current){paint();$('g-first').textContent=(current[lang]||current.uk||current.en).first;}
 }
 
 form.addEventListener('submit',function(e){e.preventDefault();});
@@ -542,7 +545,7 @@ $('b-no').addEventListener('click',function(){
 });
 $('b-go').addEventListener('click',function(){
   mem.pending=current.id;save();$('back').classList.remove('on');$('invite').classList.remove('on');
-  $('g-first').textContent=(current[lang]||current.en).first;
+  $('g-first').textContent=(current[lang]||current.uk||current.en).first;
   ticket.classList.add('going');
 });
 $('b-invite').addEventListener('click',function(){
@@ -584,7 +587,7 @@ function start(data){
   $('cond-dark').checked=!!c.dark;$('cond-rain').checked=!!c.rain;$('cond-out').checked=!!c.out;
   readForm();
   var h=parseHash(),nav=(navigator.languages&&navigator.languages[0])||navigator.language||'en';
-  lang=h.lang||(L10N[data.lang]&&data.lang)||(L10N[mem.lang]&&mem.lang)||(/^uk/i.test(nav)?'uk':'en');
+  lang=[h.lang,data.lang,mem.lang,/^uk/i.test(nav)?'uk':'en'].filter(function(x){return has(LANGS,x);})[0]||LANGS[0];
   if(h.act)showInvite(h.act);else pick();
   applyLang();
   if(mem.city&&cityMeta(mem.city)){$('city').value=mem.city;loadCity(mem.city);}

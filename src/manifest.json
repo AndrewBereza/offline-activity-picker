@@ -1,7 +1,8 @@
 {
-  "name": "Way out: something to do away from the screen",
-  "short_name": "Way out",
-  "description": "Answer a few questions and get one thing to do offline.",
+  "name": "Шо робить: чим зайнятися подалі від екрана",
+  "short_name": "Шо робить",
+  "description": "Дайте відповідь на кілька запитань і отримайте одне заняття без екрана.",
+  "lang": "uk",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",

@@ -9,7 +9,8 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const KINDS = ['make', 'move', 'explore', 'people', 'fix', 'calm', 'learn'];
 const NEEDS = ['daylight', 'dry', 'power', 'light'];
 const ONLY = ['dark', 'rain'];
-const LANGS = ['en', 'uk'];
+const LANGS = ['uk', 'en'];
+const REQUIRED_LANG = 'uk';
 const subset = (list, of) => Array.isArray(list) && list.every((x) => of.includes(x));
 
 export function checkActivities(list) {
@@ -30,9 +31,14 @@ export function checkActivities(list) {
     if (!subset(a.needs, NEEDS)) at(`needs must be from ${NEEDS.join(', ')}`);
     if (!subset(a.only, ONLY)) at(`only must be from ${ONLY.join(', ')}`);
     if (!subset(a.places, CATEGORIES)) at(`places must be from ${CATEGORIES.join(', ')}`);
-    for (const lang of LANGS) for (const f of ['title', 'need', 'first']) {
-      const v = a[lang] && a[lang][f];
-      if (typeof v !== 'string' || !v.trim()) at(`missing ${lang}.${f}`);
+    // Ukrainian is required. English is not shown on the site for now, so it is optional,
+    // but when present it must be complete.
+    for (const lang of LANGS) {
+      if (lang !== REQUIRED_LANG && a[lang] === undefined) continue;
+      for (const f of ['title', 'need', 'first']) {
+        const v = a[lang] && a[lang][f];
+        if (typeof v !== 'string' || !v.trim()) at(`missing ${lang}.${f}`);
+      }
     }
   }
   return errors;
