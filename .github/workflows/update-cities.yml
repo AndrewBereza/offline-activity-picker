@@ -42,5 +42,7 @@ jobs:
             echo "No changes."
           else
             git commit -m "Update city packs from OpenStreetMap"
+            # Other commits may have landed while the queries ran, so replay this one on top of them.
+            git pull --rebase origin "${GITHUB_REF_NAME}"
             git push
           fi
