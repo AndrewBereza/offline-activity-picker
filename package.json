@@ -2,6 +2,7 @@
   "name": "offline-activity-picker",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Answer a few questions and get one thing to do away from the screen.",
   "type": "module",
   "scripts": {

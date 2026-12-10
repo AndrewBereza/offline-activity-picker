@@ -2,6 +2,8 @@
 
 The most useful contribution is a good activity. Everything lives in `data/activities.json`.
 
+Contributions are licensed like the part they change: MIT for code, CC BY 4.0 for activity texts and translations. See [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
+
 ## Add an activity
 
 Copy an existing entry and change it:

@@ -77,6 +77,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add or translate an activity.
 
 ## Credits and licences
 
+- Code: [MIT License](LICENSE).
+- Activity texts, translations and documentation: [CC BY 4.0](LICENSE-CONTENT.md). Reuse them freely, with credit.
 - Places: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, under the Open Database License. The page shows this credit next to the places.
 - Font: Sofia Sans Condensed, under the SIL Open Font License (`src/fonts/OFL.txt`).
-- The code and the activity texts do not have a licence yet. The repository owner should choose one before inviting contributions.
+
+[LICENSE-CONTENT.md](LICENSE-CONTENT.md) lists which licence covers which files.
