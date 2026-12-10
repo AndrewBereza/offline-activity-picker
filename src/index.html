@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline activity picker</title>
+<meta name="claude:search" content="A picker that suggests one thing to do away from the screen. You answer a few questions about time, company, place, energy, budget and mood, and get a single activity with what you need and a first step. You can pick a Ukrainian city to see real places, and send an invite link. It looks like a green exit sign and a paper ticket. Ratings are kept only in the browser. Also known as a hobby finder, boredom cure or what-to-do-tonight generator. Available in English and Ukrainian.">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+/* Plan: an exit sign and a paper ticket. Questions on the left, one ticket on the right. Sign green is the only loud colour. */
+@font-face{font-family:"Sofia Sans Condensed";font-weight:600;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,__FONT_LATIN__) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:"Sofia Sans Condensed";font-weight:600;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,__FONT_CYRILLIC__) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root{--paper:#eaf0ec;--card:#fbfdfb;--ink:#10211a;--muted:#52645b;--line:#c4d1c9;--sign:#0b7a4b;--sign-ink:#fff;--warn:#a2470f;
+--display:"Sofia Sans Condensed","Arial Narrow","Roboto Condensed",Impact,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#0d1613;--card:#15221d;--ink:#e4eee8;--muted:#93a69c;--line:#2a3d34;--sign:#35b87e;--sign-ink:#04130c;--warn:#f0a26b}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#0d1613;--card:#15221d;--ink:#e4eee8;--muted:#93a69c;--line:#2a3d34;--sign:#35b87e;--sign-ink:#04130c;--warn:#f0a26b}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--body)}
+.wrap{max-width:1060px;margin:0 auto;padding:28px 20px 40px;display:flex;flex-direction:column;gap:28px}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sign);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.hero{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;align-self:stretch}
+.sign{display:inline-flex;align-items:center;gap:10px;background:var(--sign);color:var(--sign-ink);font:600 1.15rem/1 var(--display);letter-spacing:.14em;text-transform:uppercase;padding:9px 14px 9px 12px;border-radius:4px}
+.sign svg{width:26px;height:18px;flex:none}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.lang button{border:0;background:transparent;padding:6px 13px;font-size:.9rem;line-height:1.3}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:600}
+.lang button:focus-visible{outline-offset:-3px}
+h1{margin:0;font:600 clamp(2.5rem,7vw,4.6rem)/.95 var(--display);text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance;max-width:14ch}
+.lede{margin:0;max-width:52ch;color:var(--muted);font-size:1.06rem}
+</style>
+<header class="hero">
+  <div class="top">
+  <div class="sign" aria-hidden="true">
+    <svg viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M1 9h22M16 2l7 7-7 7"/></svg>
+    Way out
+  </div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" id="lang-en" aria-pressed="true">English</button><button type="button" id="lang-uk" aria-pressed="false" lang="uk">Українська</button></div>
+  </div>
+  <h1>Something to do away from the screen</h1>
+  <p class="lede">Answer a few questions. You get one thing to do, with a first step small enough to start right now.</p>
+</header>
+
+<style>
+.board{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start}
+@media (max-width:820px){.board{grid-template-columns:minmax(0,1fr)}}
+.asks{display:flex;flex-direction:column;gap:18px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;margin-bottom:8px;font:600 1.25rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.04em}
+legend b{color:var(--sign);font-weight:600;margin-right:8px;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:block;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);font-size:.95rem;line-height:1.2;transition:background .12s,border-color .12s,color .12s}
+.chips label:hover span{border-color:var(--sign)}
+.chips input:checked+span{background:var(--sign);border-color:var(--sign);color:var(--sign-ink);font-weight:600}
+.chips input:focus-visible+span{outline:3px solid var(--sign);outline-offset:2px}
+.now{border-top:1.5px solid var(--line);padding-top:16px}
+.now .chips input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+select{width:100%;max-width:320px;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card)}
+.hint{margin:8px 0 0;color:var(--muted);font-size:.88rem;max-width:46ch}
+.hint.err{color:var(--warn)}
+.hint:empty{display:none}
+</style>
+<main class="board">
+  <form class="asks" id="asks" aria-label="Your situation">
+    <fieldset>
+      <legend><b>1</b>How much time do you have?</legend>
+      <div class="chips">
+        <label><input type="radio" name="time" id="time-1" value="1"><span>About 30 minutes</span></label>
+        <label><input type="radio" name="time" id="time-2" value="2" checked><span>1 to 2 hours</span></label>
+        <label><input type="radio" name="time" id="time-3" value="3"><span>Half a day</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend><b>2</b>Who is with you?</legend>
+      <div class="chips">
+        <label><input type="radio" name="who" id="who-s" value="s" checked><span>Just me</span></label>
+        <label><input type="radio" name="who" id="who-p" value="p"><span>One other person</span></label>
+        <label><input type="radio" name="who" id="who-g" value="g"><span>A group</span></label>
+        <label><input type="radio" name="who" id="who-k" value="k"><span>Kids</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend><b>3</b>Where?</legend>
+      <div class="chips">
+        <label><input type="radio" name="where" id="where-i" value="i"><span>At home</span></label>
+        <label><input type="radio" name="where" id="where-o" value="o"><span>Outside</span></label>
+        <label><input type="radio" name="where" id="where-any" value="any" checked><span>Either</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend><b>4</b>How much energy do you have?</legend>
+      <div class="chips">
+        <label><input type="radio" name="energy" id="energy-1" value="1"><span>Low</span></label>
+        <label><input type="radio" name="energy" id="energy-2" value="2" checked><span>Medium</span></label>
+        <label><input type="radio" name="energy" id="energy-3" value="3"><span>High</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend><b>5</b>Can you spend money?</legend>
+      <div class="chips">
+        <label><input type="radio" name="budget" id="budget-0" value="0"><span>No, free only</span></label>
+        <label><input type="radio" name="budget" id="budget-1" value="1" checked><span>A little</span></label>
+        <label><input type="radio" name="budget" id="budget-2" value="2"><span>Yes</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend><b>6</b>What do you feel like?</legend>
+      <div class="chips">
+        <label><input type="radio" name="mood" id="mood-any" value="any" checked><span>Anything</span></label>
+        <label><input type="radio" name="mood" id="mood-make" value="make"><span>Make something</span></label>
+        <label><input type="radio" name="mood" id="mood-move" value="move"><span>Move</span></label>
+        <label><input type="radio" name="mood" id="mood-explore" value="explore"><span>See something new</span></label>
+        <label><input type="radio" name="mood" id="mood-people" value="people"><span>Be with people</span></label>
+        <label><input type="radio" name="mood" id="mood-rest" value="rest"><span>Rest</span></label>
+        <label><input type="radio" name="mood" id="mood-learn" value="learn"><span>Learn something</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="now">
+      <legend>Right now</legend>
+      <div class="chips">
+        <label><input type="checkbox" id="cond-dark"><span>It is dark outside</span></label>
+        <label><input type="checkbox" id="cond-rain"><span>The weather is bad</span></label>
+        <label><input type="checkbox" id="cond-out"><span>The power is out</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="now" id="city-box" hidden>
+      <legend>Your city (optional)</legend>
+      <label for="city" class="vh" id="city-label" hidden>City</label>
+      <select id="city" aria-labelledby="city-label"><option value="">No city</option></select>
+      <p class="hint" id="city-hint">Adds real places to activities that need one. Choosing a city downloads its public list of places from this same site.</p>
+      <p class="hint err" id="city-msg" role="status"></p>
+    </fieldset>
+  </form>
+
+<style>
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.back{display:none;flex-direction:column;gap:10px;padding:14px 16px;border:1.5px dashed var(--sign);border-radius:10px}
+.back.on{display:flex}
+.back p{margin:0}
+.ticket{background:var(--card);border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:6px 6px 0 var(--line)}
+.t-top{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--sign);color:var(--sign-ink);padding:9px 18px;font:600 1.05rem/1 var(--display);letter-spacing:.14em;text-transform:uppercase}
+.t-body{padding:20px 18px 18px;display:flex;flex-direction:column;gap:14px}
+.t-title{margin:0;font:600 clamp(1.9rem,4.4vw,2.7rem)/1 var(--display);text-transform:uppercase;text-wrap:balance}
+.facts{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0;padding:0;list-style:none}
+.facts li{border:1.5px solid var(--line);border-radius:4px;padding:2px 8px;font-size:.85rem;color:var(--muted)}
+.t-body dl{margin:0;display:flex;flex-direction:column;gap:12px}
+.t-body dt,.places h3{font:600 .95rem/1.1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--sign);margin:0 0 3px}
+.t-body dd{margin:0;max-width:58ch}
+.places ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.places li{border-left:3px solid var(--line);padding-left:10px;overflow-wrap:anywhere}
+.places small{display:block;color:var(--muted);font-size:.86rem}
+.places .p-foot{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:8px;color:var(--muted);font-size:.82rem}
+.note{margin:0;color:var(--warn);font-size:.9rem}
+.note:empty,.msg:empty{display:none}
+.tear{height:0;border-top:2px dashed var(--line);margin:0 18px}
+.t-act{padding:14px 18px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.msg{flex-basis:100%;margin:0;color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+.btn{border:1.5px solid var(--ink);background:transparent;border-radius:8px;padding:10px 16px;font-weight:600;line-height:1.2}
+.btn:hover{background:var(--paper)}
+.btn.go{background:var(--sign);border-color:var(--sign);color:var(--sign-ink);font:600 1.3rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:12px 20px}
+.btn.go:hover{filter:brightness(1.08)}
+.btn.quiet{border-color:transparent;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding-inline:6px}
+.gone{display:none;background:var(--sign);color:var(--sign-ink);padding:26px 20px;flex-direction:column;gap:14px}
+.gone h2{margin:0;font:600 clamp(2.6rem,8vw,4.4rem)/.9 var(--display);text-transform:uppercase}
+.gone p{margin:0;max-width:46ch}
+.gone .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.gone .btn{border-color:var(--sign-ink);color:var(--sign-ink)}
+.gone .btn:hover{background:transparent;text-decoration:underline}
+.ticket.going .t-body,.ticket.going .tear,.ticket.going .t-act{display:none}
+.ticket.going .gone{display:flex}
+</style>
+  <div class="side">
+    <div class="back" id="invite"><p id="invite-text">Someone invited you to do this with them.</p></div>
+    <div class="back" id="back">
+      <p>Last time you picked “<strong id="back-name"></strong>”. How was it?</p>
+      <div class="chips" style="gap:10px">
+        <button class="btn" type="button" id="back-good">Good, more like this</button>
+        <button class="btn" type="button" id="back-meh">Not my thing</button>
+        <button class="btn quiet" type="button" id="back-skip">I didn't do it</button>
+      </div>
+    </div>
+
+    <section class="ticket" id="ticket" aria-live="polite" aria-label="Your activity">
+      <div class="t-top"><span id="t-kind">Explore</span><span aria-hidden="true">One way &rarr;</span></div>
+      <div class="t-body">
+        <h2 class="t-title" id="t-title">Walk a street you have never walked</h2>
+        <ul class="facts" id="t-facts"><li>1 to 2 hours</li><li>Free</li><li>Outside</li></ul>
+        <dl>
+          <div><dt>You need</dt><dd id="t-need">Shoes.</dd></div>
+          <div><dt>First step</dt><dd id="t-first">Leave the building. At the first corner, turn the way you normally don't.</dd></div>
+        </dl>
+        <div class="places" id="places" hidden>
+          <h3 id="places-h"></h3>
+          <ul id="places-list"></ul>
+          <div class="p-foot"><button class="btn quiet" type="button" id="places-more" style="padding:0">Other places</button><span id="places-src"></span></div>
+        </div>
+        <p class="note" id="t-note"></p>
+      </div>
+      <div class="tear"></div>
+      <div class="t-act">
+        <button class="btn go" type="button" id="b-go">I'm doing this</button>
+        <button class="btn" type="button" id="b-next">Show another</button>
+        <button class="btn quiet" type="button" id="b-invite">Invite someone</button>
+        <button class="btn quiet" type="button" id="b-no">Not for me</button>
+        <p class="msg" id="invite-msg" role="status"></p>
+      </div>
+      <div class="gone">
+        <h2>Go.</h2>
+        <p>You can close this tab now. Your first step: <strong id="g-first"></strong></p>
+        <p>When you are back, tell this page how it went and the next picks will fit you better.</p>
+        <div class="row">
+          <button class="btn" type="button" id="g-good">Done. It was good</button>
+          <button class="btn" type="button" id="g-meh">Done. Not my thing</button>
+          <button class="btn quiet" type="button" id="g-back">Pick something else</button>
+        </div>
+      </div>
+    </section>
+
+<style>
+.learn{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;color:var(--muted);font-size:.92rem}
+.learn p{margin:0}
+.learn .btn{padding:2px 4px;font-weight:400}
+</style>
+    <div class="learn">
+      <p id="learned">No preferences learned yet. Rate what you try and the picks adapt.</p>
+      <button class="btn quiet" type="button" id="forget">Forget everything</button>
+    </div>
+  </div>
+</main>
+
+<style>
+.foot{border-top:1.5px solid var(--line);padding-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 32px;color:var(--muted);font-size:.92rem}
+.foot h3{margin:0 0 4px;font:600 1rem/1.1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.foot p{margin:0;max-width:60ch}
+</style>
+<footer class="foot">
+  <div>
+    <h3>Private by design</h3>
+    <p>This page sends nothing about you anywhere. Your answers and ratings are stored only in this browser, and "Forget everything" deletes them. There are no accounts, cookies or analytics. The only download is the public list of places for a city, and only if you choose one.</p>
+  </div>
+  <div>
+    <h3>How it picks</h3>
+    <p>Hand-written activities are filtered by your answers. Activities you rate well make similar ones more likely. "Not for me" hides that activity for good.</p>
+  </div>
+</footer>
+
+</div>
+<script>
+(function(){
+'use strict';
+var A=/*__ACTIVITIES__*/[];
+var CITIES=/*__CITIES__*/[];
+var MOOD={any:null,make:['make','fix'],move:['move'],explore:['explore'],people:['people'],rest:['calm'],learn:['learn']};
+var L10N={
+en:{kind:{make:'Make',move:'Move',explore:'Explore',people:'People',fix:'Fix',calm:'Slow down',learn:'Learn'},
+likes:{make:'making things',move:'moving',explore:'exploring',people:'time with people',fix:'fixing things',calm:'slowing down',learn:'learning skills'},
+time:{1:'About 30 minutes',2:'1 to 2 hours',3:'Half a day'},cost:['Free','Small spend','Costs money'],place:{i:'At home',o:'Outside'},
+sign:'Way out',h1:'Something to do away from the screen',lede:'Answer a few questions. You get one thing to do, with a first step small enough to start right now.',
+q:['How much time do you have?','Who is with you?','Where?','How much energy do you have?','Can you spend money?','What do you feel like?','Right now','Your city (optional)'],
+opts:['About 30 minutes','1 to 2 hours','Half a day','Just me','One other person','A group','Kids','At home','Outside','Either','Low','Medium','High','No, free only','A little','Yes','Anything','Make something','Move','See something new','Be with people','Rest','Learn something','It is dark outside','The weather is bad','The power is out'],
+cityNone:'No city',cityHint:'Adds real places to activities that need one. Choosing a city downloads its public list of places from this same site.',cityFail:'The list for this city could not be loaded.',
+placesH:'Where in {city}',morePlaces:'Other places',site:'Website',map:'Map',osm:'Places from OpenStreetMap, updated {date}.',
+unnamed:{viewpoint:'Viewpoint',table_tennis:'Table tennis table',park:'Park'},
+oneway:'One way →',need:'You need',first:'First step',go:"I'm doing this",next:'Show another',no:'Not for me',
+invite:'Invite someone',invited:'Someone invited you to do this with them.',inviteCopied:'Link copied. Send it to the person you want to go with.',inviteFramed:'The link to this page now opens this activity. Copy it from the address bar or the Share menu.',inviteManual:'Copy this link:',
+goneH:'Go.',gone1:'You can close this tab now. Your first step: ',gone2:'When you are back, tell this page how it went and the next picks will fit you better.',
+gGood:'Done. It was good',gMeh:'Done. Not my thing',gBack:'Pick something else',
+backPre:'Last time you picked “',backPost:'”. How was it?',backGood:'Good, more like this',backMeh:'Not my thing',backSkip:"I didn't do it",
+none:'No preferences learned yet. Rate what you try and the picks adapt.',lean:'Leaning toward {x}.',and:' and ',
+forget:'Forget everything',forget2:'Click again to delete everything',
+privH:'Private by design',priv:'This page sends nothing about you anywhere. Your answers and ratings are stored only in this browser, and "Forget everything" deletes them. There are no accounts, cookies or analytics. The only download is the public list of places for a city, and only if you choose one.',
+howH:'How it picks',how:'{n} hand-written activities are filtered by your answers. Activities you rate well make similar ones more likely. "Not for me" hides that activity for good.',
+nRest:'Nothing matches these answers, so this pick ignores some of them.',nMood:'Nothing matches exactly, so this pick ignores what you feel like, your time and your energy.',nTime:'Nothing matches exactly, so this pick ignores your time and energy answers.',nEnergy:'Nothing matches exactly, so this pick ignores your energy answer.',nAll:'You have hidden everything that fits, so hidden activities are back in.',
+formLabel:'Your situation',ticketLabel:'Your activity',cityLabel:'City'},
+uk:{kind:{make:'Створити',move:'Рух',explore:'Відкрити',people:'Люди',fix:'Полагодити',calm:'Сповільнитися',learn:'Навчитися'},
+likes:{make:'творчість і майстрування',move:'рух',explore:'відкриття нового',people:'час із людьми',fix:'лагодження й лад',calm:'спокійний відпочинок',learn:'нові навички'},
+time:{1:'Близько 30 хвилин',2:'1–2 години',3:'Пів дня'},cost:['Безкоштовно','Невеликі витрати','Потрібні гроші'],place:{i:'Удома',o:'Надворі'},
+sign:'Вихід',h1:'Чим зайнятися подалі від екрана',lede:'Дайте відповідь на кілька запитань і отримайте одне заняття з першим кроком, який можна зробити просто зараз.',
+q:['Скільки у вас часу?','Хто з вами?','Де?','Скільки у вас сил?','Чи готові ви витрачати гроші?','Чого вам зараз хочеться?','Просто зараз','Ваше місто (необов’язково)'],
+opts:['Близько 30 хвилин','1–2 години','Пів дня','Нікого','Ще одна людина','Компанія','Діти','Удома','Надворі','Байдуже','Мало','Середньо','Багато','Ні, лише безкоштовно','Трохи','Так','Будь-чого','Щось зробити руками','Порухатися','Побачити нове','Побути з людьми','Відпочити','Чогось навчитися','Надворі темно','Погана погода','Немає світла'],
+cityNone:'Без міста',cityHint:'Додає справжні місця до занять, яким вони потрібні. Коли ви обираєте місто, сторінка завантажує його загальнодоступний список місць із цього ж сайту.',cityFail:'Не вдалося завантажити список для цього міста.',
+placesH:'Куди піти: {city}',morePlaces:'Інші місця',site:'Сайт',map:'Мапа',osm:'Місця з OpenStreetMap, оновлено {date}.',
+unnamed:{viewpoint:'Оглядовий майданчик',table_tennis:'Стіл для настільного тенісу',park:'Парк'},
+oneway:'В один бік →',need:'Що потрібно',first:'Перший крок',go:'Беруся',next:'Показати інше',no:'Не для мене',
+invite:'Запросити когось',invited:'Вас запросили зробити це разом.',inviteCopied:'Посилання скопійовано. Надішліть його тому, з ким хочете піти.',inviteFramed:'Посилання на цю сторінку тепер відкриває саме це заняття. Скопіюйте його з адресного рядка або з меню «Поділитися».',inviteManual:'Скопіюйте це посилання:',
+goneH:'Уперед.',gone1:'Цю вкладку можна закрити. Ваш перший крок: ',gone2:'Коли повернетеся, позначте тут, як усе пройшло, і наступні пропозиції пасуватимуть вам краще.',
+gGood:'Зроблено. Сподобалося',gMeh:'Зроблено. Не моє',gBack:'Обрати щось інше',
+backPre:'Минулого разу ви обрали «',backPost:'». Як усе пройшло?',backGood:'Добре, хочу ще такого',backMeh:'Не моє',backSkip:'Не вийшло спробувати',
+none:'Уподобань поки немає. Оцінюйте те, що спробували, і добірка підлаштується.',lean:'Вам більше до душі: {x}.',and:' та ',
+forget:'Забути все',forget2:'Натисніть ще раз, щоб видалити все',
+privH:'Приватність',priv:'Ця сторінка нікуди не надсилає жодних даних про вас. Ваші відповіді й оцінки зберігаються лише в цьому браузері, а кнопка «Забути все» їх видаляє. Жодних облікових записів, cookie чи аналітики. Єдине, що завантажується, це загальнодоступний список місць для міста, і лише якщо ви його оберете.',
+howH:'Як це працює',how:'Занять у добірці: {n}. Їх відбирають за вашими відповідями. Якщо заняття сподобалося, схожі траплятимуться частіше. «Не для мене» ховає заняття назавжди.',
+nRest:'За цими відповідями нічого не знайшлося, тож частину з них не враховано.',nMood:'Точного збігу немає, тож цю пропозицію підібрано без урахування бажання, часу й сил.',nTime:'Точного збігу немає, тож цю пропозицію підібрано без урахування часу й сил.',nEnergy:'Точного збігу немає, тож цю пропозицію підібрано без урахування сил.',nAll:'Ви сховали все, що підходить, тому сховані заняття знову в добірці.',
+formLabel:'Ваша ситуація',ticketLabel:'Ваше заняття',cityLabel:'Місто'}
+};
+
+var KEY='offline-picker-v1';
+function blank(){return{v:1,sel:null,kinds:{},hidden:[],done:[],pending:null,lang:null,city:null};}
+var mem=blank();
+try{var raw=localStorage.getItem(KEY);if(raw){var m=JSON.parse(raw);if(m&&m.v===1){mem.sel=m.sel||null;mem.kinds=m.kinds||{};mem.hidden=m.hidden||[];mem.done=m.done||[];mem.pending=m.pending||null;mem.lang=m.lang||null;mem.city=m.city||null;}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(mem));}catch(e){}}
+
+var $=function(id){return document.getElementById(id);};
+var form=$('asks'),ticket=$('ticket');
+var sel={time:2,who:'s',where:'any',energy:2,budget:1,mood:'any'};
+var cond={dark:false,rain:false,out:false};
+var seen=[],current=null,lastC={relax:{}},lang='en',invited=null;
+var pack=null,placeList=[],placeKey='',placeAt=0;
+var framed=false;try{framed=window.top!==window;}catch(e){framed=true;}
+
+function L(){return L10N[lang];}
+function byId(id){for(var i=0;i<A.length;i++)if(A[i].id===id)return A[i];return null;}
+function has(list,x){return list.indexOf(x)>=0;}
+
+// What cannot be done right now is never suggested, whatever else is relaxed.
+function okNow(a){
+  if(cond.dark&&has(a.needs,'daylight'))return false;
+  if(cond.rain&&has(a.needs,'dry'))return false;
+  if(cond.out&&has(a.needs,'power'))return false;
+  if(cond.dark&&cond.out&&has(a.needs,'light'))return false;
+  if(has(a.only,'dark')&&!cond.dark)return false;
+  if(has(a.only,'rain')&&!cond.rain)return false;
+  return true;
+}
+function fits(a,s,r){
+  if(!okNow(a))return false;
+  if(!r.rest){
+    if(a.who.indexOf(s.who)<0)return false;
+    if(s.where!=='any'&&a.where!==s.where)return false;
+    if(a.cost>s.budget)return false;
+  }
+  if(!r.mood&&MOOD[s.mood]&&!has(MOOD[s.mood],a.kind))return false;
+  if(!r.time&&!has(a.time,s.time))return false;
+  if(!r.energy&&!has(a.energy,s.energy))return false;
+  return true;
+}
+function candidates(s){
+  var steps=[{},{energy:1},{energy:1,time:1},{energy:1,time:1,mood:1},{energy:1,time:1,mood:1,rest:1}],i,c;
+  for(i=0;i<steps.length;i++){c=A.filter(function(a){return !has(mem.hidden,a.id)&&fits(a,s,steps[i]);});if(c.length)return{list:c,relax:steps[i]};}
+  for(i=0;i<steps.length;i++){c=A.filter(function(a){return fits(a,s,steps[i]);});if(c.length)return{list:c,relax:steps[i],all:1};}
+  return{list:A,relax:{energy:1,time:1,mood:1,rest:1}};
+}
+function weight(a){
+  var k=Math.max(-4,Math.min(6,mem.kinds[a.kind]||0));
+  return Math.exp(0.35*k)*(has(mem.done,a.id)?0.25:1);
+}
+function pick(){
+  var c=candidates(sel),left=function(a){return !has(seen,a.id);},list=c.list.filter(left);
+  if(!list.length){seen=current?[current.id]:[];list=c.list.filter(left);if(!list.length)list=c.list;}
+  var total=0,i;for(i=0;i<list.length;i++)total+=weight(list[i]);
+  var r=Math.random()*total;
+  for(i=0;i<list.length;i++){r-=weight(list[i]);if(r<=0)break;}
+  current=list[Math.min(i,list.length-1)];
+  seen.push(current.id);
+  invited=null;$('invite').classList.remove('on');$('invite-msg').textContent='';
+  syncHash();
+  render(c);
+}
+function render(c){ticket.classList.remove('going');lastC=c;paint();}
+function paint(){
+  var a=current,c=lastC,t=L(),x=a[lang]||a.en;
+  $('t-kind').textContent=t.kind[a.kind];
+  $('t-title').textContent=x.title;
+  var tier=has(a.time,sel.time)?sel.time:a.time[0];
+  var facts=[t.time[tier],t.cost[a.cost],t.place[a.where]];
+  $('t-facts').textContent='';
+  facts.forEach(function(f){var li=document.createElement('li');li.textContent=f;$('t-facts').appendChild(li);});
+  $('t-need').textContent=x.need;
+  $('t-first').textContent=x.first;
+  var note='';
+  if(c.relax.rest)note=t.nRest;
+  else if(c.relax.mood)note=t.nMood;
+  else if(c.relax.time)note=t.nTime;
+  else if(c.relax.energy)note=t.nEnergy;
+  if(c.all&&!note)note=t.nAll;
+  $('t-note').textContent=note;
+  paintPlaces();
+}
+
+// City places: shown only when a city is chosen and the activity names a kind of place.
+function cityMeta(id){for(var i=0;i<CITIES.length;i++)if(CITIES[i].id===id)return CITIES[i];return null;}
+function link(href,text){var a=document.createElement('a');a.href=href;a.textContent=text;a.target='_blank';a.rel='noopener noreferrer';a.referrerPolicy='no-referrer';return a;}
+function paintPlaces(){
+  var box=$('places'),a=current,t=L();
+  if(!pack||!a||!a.places.length){box.hidden=true;return;}
+  var key=a.id+'|'+pack.id;
+  if(key!==placeKey){
+    placeKey=key;placeAt=0;placeList=[];
+    a.places.forEach(function(c){(pack.places[c]||[]).forEach(function(p){placeList.push({p:p,c:c});});});
+    for(var i=placeList.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),tmp=placeList[i];placeList[i]=placeList[j];placeList[j]=tmp;}
+  }
+  if(!placeList.length){box.hidden=true;return;}
+  var meta=cityMeta(pack.id)||{};
+  $('places-h').textContent=t.placesH.replace('{city}',meta[lang]||meta.en||pack.id);
+  var ul=$('places-list');ul.textContent='';
+  for(var n=0;n<Math.min(3,placeList.length);n++){
+    var it=placeList[(placeAt+n)%placeList.length],p=it.p,li=document.createElement('li');
+    var name=document.createElement('strong');name.textContent=(lang==='en'&&p.e)||p.n||t.unnamed[it.c]||'';li.appendChild(name);
+    var sm=document.createElement('small'),bits=[];
+    if(p.a)bits.push(p.a);if(p.h)bits.push(p.h);
+    sm.appendChild(document.createTextNode(bits.join(' · ')+(bits.length?' · ':'')));
+    if(p.w&&/^https?:\/\//i.test(p.w)){sm.appendChild(link(p.w,t.site));sm.appendChild(document.createTextNode(' · '));}
+    sm.appendChild(link('https://www.openstreetmap.org/?mlat='+p.lat+'&mlon='+p.lon+'#map=17/'+p.lat+'/'+p.lon,t.map));
+    li.appendChild(sm);ul.appendChild(li);
+  }
+  $('places-more').hidden=placeList.length<=3;
+  $('places-more').textContent=t.morePlaces;
+  var src=$('places-src');src.textContent='';
+  src.appendChild(link('https://www.openstreetmap.org/copyright',t.osm.replace('{date}',pack.updated||'')));
+  box.hidden=false;
+}
+function buildCities(){
+  var box=$('city-box'),s=$('city'),keep=s.value,t=L();
+  if(!CITIES.length){box.hidden=true;return;}
+  box.hidden=false;s.textContent='';
+  var o=document.createElement('option');o.value='';o.textContent=t.cityNone;s.appendChild(o);
+  CITIES.slice().sort(function(x,y){return (x[lang]||x.en).localeCompare(y[lang]||y.en,lang);}).forEach(function(c){
+    var op=document.createElement('option');op.value=c.id;op.textContent=c[lang]||c.en;s.appendChild(op);
+  });
+  s.value=keep;
+}
+function loadCity(id){
+  $('city-msg').textContent='';
+  if(!id||!cityMeta(id)){pack=null;placeKey='';mem.city=null;save();paintPlaces();return;}
+  fetch('cities/'+id+'.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
+    if($('city').value!==id)return;
+    pack=d;pack.id=id;placeKey='';mem.city=id;save();paintPlaces();
+  }).catch(function(){
+    if($('city').value!==id)return;
+    pack=null;placeKey='';$('city-msg').textContent=L().cityFail;paintPlaces();
+  });
+}
+
+function learned(){
+  var t=L();
+  var ks=Object.keys(mem.kinds).filter(function(k){return mem.kinds[k]>=2&&t.likes[k];}).sort(function(x,y){return mem.kinds[y]-mem.kinds[x];}).slice(0,3).map(function(k){return t.likes[k];});
+  var s=t.none;
+  if(ks.length)s=t.lean.replace('{x}',ks.length===1?ks[0]:ks.slice(0,-1).join(', ')+t.and+ks[ks.length-1]);
+  $('learned').textContent=s;
+}
+function bump(kind,n){mem.kinds[kind]=(mem.kinds[kind]||0)+n;}
+function rate(a,good){
+  if(!a)return;
+  bump(a.kind,good?2:-1);
+  if(!has(mem.done,a.id))mem.done.push(a.id);
+  if(!good&&!has(mem.hidden,a.id))mem.hidden.push(a.id);
+  mem.pending=null;save();learned();
+}
+function readForm(){
+  var d=new FormData(form);
+  sel={time:+d.get('time'),who:d.get('who'),where:d.get('where'),energy:+d.get('energy'),budget:+d.get('budget'),mood:d.get('mood')||'any'};
+  cond={dark:$('cond-dark').checked,rain:$('cond-rain').checked,out:$('cond-out').checked};
+}
+function writeForm(s){
+  ['time','who','where','energy','budget','mood'].forEach(function(n){var el=$(n+'-'+s[n]);if(el)el.checked=true;});
+}
+function showBack(){
+  var a=mem.pending&&byId(mem.pending);
+  if(!a){$('back').classList.remove('on');return;}
+  $('back-name').textContent=(a[lang]||a.en).title;
+  $('back').classList.add('on');
+}
+
+// Invite links: #a-<id>, optionally with a language in front: #uk-a-<id>. Plain #uk and #en set the language.
+function parseHash(){
+  var m=/^#?(?:(uk|en)(?:-|$))?(?:a-([a-z0-9-]+))?$/.exec(location.hash);
+  if(!m)return{};
+  return{lang:m[1]||null,act:m[2]&&byId(m[2])?m[2]:null};
+}
+function syncHash(){
+  var want=invited?lang+'-a-'+invited:(location.hash.length>1?lang:'');
+  if(want&&location.hash!=='#'+want){try{location.hash=want;}catch(e){}}
+}
+function showInvite(id){
+  current=byId(id);invited=id;seen=[id];
+  $('invite').classList.add('on');$('invite-msg').textContent='';
+  render({relax:{}});
+}
+function onHash(){
+  var h=parseHash(),changed=false;
+  if(h.lang&&h.lang!==lang){lang=h.lang;changed=true;}
+  if(h.act&&h.act!==invited)showInvite(h.act);
+  if(changed)applyLang();
+}
+
+function setText(q,i,v,node){
+  var el=document.querySelectorAll(q)[i];if(!el)return;
+  if(node==='first')el.firstChild.nodeValue=v;else if(node==='last')el.lastChild.nodeValue=v;else el.textContent=v;
+}
+function applyLang(){
+  var t=L(),i;
+  document.documentElement.lang=lang;
+  $('lang-en').setAttribute('aria-pressed',String(lang==='en'));
+  $('lang-uk').setAttribute('aria-pressed',String(lang==='uk'));
+  setText('.sign',0,' '+t.sign,'last');
+  setText('h1',0,t.h1);setText('.lede',0,t.lede);
+  for(i=0;i<t.q.length;i++)setText('.asks legend',i,t.q[i],'last');
+  for(i=0;i<t.opts.length;i++)setText('.asks .chips span',i,t.opts[i]);
+  $('city-hint').textContent=t.cityHint;$('city-label').textContent=t.cityLabel;
+  if($('city-msg').textContent)$('city-msg').textContent=t.cityFail;
+  buildCities();
+  setText('.t-top span',1,t.oneway);
+  setText('.t-body dt',0,t.need);setText('.t-body dt',1,t.first);
+  setText('.gone h2',0,t.goneH);setText('.gone p',0,t.gone1,'first');setText('.gone p',1,t.gone2);
+  setText('#back p',0,t.backPre,'first');setText('#back p',0,t.backPost,'last');
+  $('invite-text').textContent=t.invited;$('invite-msg').textContent='';
+  var ids={'b-go':'go','b-next':'next','b-no':'no','b-invite':'invite','g-good':'gGood','g-meh':'gMeh','g-back':'gBack','back-good':'backGood','back-meh':'backMeh','back-skip':'backSkip','forget':'forget'};
+  for(var k in ids)$(k).textContent=t[ids[k]];
+  setText('.foot h3',0,t.privH);setText('.foot p',0,t.priv);
+  setText('.foot h3',1,t.howH);setText('.foot p',1,t.how.replace('{n}',A.length));
+  form.setAttribute('aria-label',t.formLabel);ticket.setAttribute('aria-label',t.ticketLabel);
+  learned();showBack();
+  if(current){paint();$('g-first').textContent=(current[lang]||current.en).first;}
+}
+
+form.addEventListener('submit',function(e){e.preventDefault();});
+form.addEventListener('change',function(e){
+  if(e.target.id==='city'){loadCity(e.target.value);return;}
+  readForm();mem.sel=sel;save();seen=[];pick();
+});
+$('b-next').addEventListener('click',pick);
+$('b-no').addEventListener('click',function(){
+  if(!has(mem.hidden,current.id))mem.hidden.push(current.id);
+  bump(current.kind,-1);save();learned();pick();
+});
+$('b-go').addEventListener('click',function(){
+  mem.pending=current.id;save();$('back').classList.remove('on');$('invite').classList.remove('on');
+  $('g-first').textContent=(current[lang]||current.en).first;
+  ticket.classList.add('going');
+});
+$('b-invite').addEventListener('click',function(){
+  var msg=$('invite-msg'),t=L();
+  invited=current.id;syncHash();
+  if(framed){msg.textContent=t.inviteFramed;return;}
+  var url=location.href;
+  var manual=function(){msg.textContent=t.inviteManual+' '+url;};
+  try{navigator.clipboard.writeText(url).then(function(){msg.textContent=t.inviteCopied;},manual);}catch(e){manual();}
+});
+$('places-more').addEventListener('click',function(){placeAt=(placeAt+3)%placeList.length;paintPlaces();});
+$('g-good').addEventListener('click',function(){rate(current,true);pick();});
+$('g-meh').addEventListener('click',function(){rate(current,false);pick();});
+$('g-back').addEventListener('click',function(){mem.pending=null;save();pick();});
+$('back-good').addEventListener('click',function(){rate(byId(mem.pending),true);showBack();});
+$('back-meh').addEventListener('click',function(){rate(byId(mem.pending),false);showBack();});
+$('back-skip').addEventListener('click',function(){mem.pending=null;save();showBack();});
+var armed=0;
+$('forget').addEventListener('click',function(){
+  var b=this;
+  if(!armed){armed=1;b.textContent=L().forget2;setTimeout(function(){armed=0;b.textContent=L().forget;},4000);return;}
+  armed=0;b.textContent=L().forget;
+  try{localStorage.removeItem(KEY);}catch(e){}
+  mem=blank();seen=[];pack=null;placeKey='';$('city').value='';$('city-msg').textContent='';
+  learned();showBack();pick();
+});
+['en','uk'].forEach(function(code){$('lang-'+code).addEventListener('click',function(){lang=code;mem.lang=code;save();syncHash();applyLang();});});
+window.addEventListener('hashchange',onHash);
+
+// A first guess for "dark outside" from the device clock, for latitudes around 50° north. The person can change it.
+var SUN=[[8,16.3],[7.3,17.2],[6.3,18],[6.2,19.8],[5.3,20.6],[4.8,21.2],[5.1,21],[5.8,20.2],[6.5,19.1],[7.3,18],[7.1,16.3],[7.8,16]];
+function guessDark(d){var h=d.getHours()+d.getMinutes()/60,s=SUN[d.getMonth()];return h<s[0]||h>s[1];}
+
+function start(data){
+  data=data||{};
+  var s=data.sel||mem.sel;
+  if(s&&L10N.en.time[s.time]){sel=s;if(!MOOD.hasOwnProperty(sel.mood))sel.mood='any';writeForm(sel);}
+  var c=data.cond||{dark:guessDark(new Date()),rain:false,out:false};
+  $('cond-dark').checked=!!c.dark;$('cond-rain').checked=!!c.rain;$('cond-out').checked=!!c.out;
+  readForm();
+  var h=parseHash(),nav=(navigator.languages&&navigator.languages[0])||navigator.language||'en';
+  lang=h.lang||(L10N[data.lang]&&data.lang)||(L10N[mem.lang]&&mem.lang)||(/^uk/i.test(nav)?'uk':'en');
+  if(h.act)showInvite(h.act);else pick();
+  applyLang();
+  if(mem.city&&cityMeta(mem.city)){$('city').value=mem.city;loadCity(mem.city);}
+  // Offline support: only on a real site of its own, never inside another page's frame.
+  if('serviceWorker' in navigator&&!framed&&/^https?:$/.test(location.protocol)){try{navigator.serviceWorker.register('sw.js').catch(function(){});}catch(e){}}
+}
+var hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(function(){return{sel:sel,lang:lang,cond:cond};});
+if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
+})();
+</script>
+</body>
+</html>
