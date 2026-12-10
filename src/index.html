@@ -42,7 +42,6 @@ a{color:inherit}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:600}
 .lang button:focus-visible{outline-offset:-3px}
 h1{margin:0;font:600 clamp(2.5rem,7vw,4.6rem)/.95 var(--display);text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance;max-width:14ch}
-.lede{margin:0;max-width:52ch;color:var(--muted);font-size:1.06rem}
 </style>
 <header class="hero">
   <div class="top">
@@ -52,8 +51,7 @@ h1{margin:0;font:600 clamp(2.5rem,7vw,4.6rem)/.95 var(--display);text-transform:
   </div>
   <div class="lang" role="group" aria-label="Мова" hidden><button type="button" id="lang-en" aria-pressed="true">English</button><button type="button" id="lang-uk" aria-pressed="false" lang="uk">Українська</button></div>
   </div>
-  <h1>Чим зайнятися подалі від екрана</h1>
-  <p class="lede">Дайте відповідь на кілька запитань і отримайте одне заняття з першим кроком, який можна зробити просто зараз.</p>
+  <h1>Шо робить?</h1>
 </header>
 
 <style>
@@ -274,7 +272,7 @@ var L10N={
 en:{kind:{make:'Make',move:'Move',explore:'Explore',people:'People',fix:'Fix',calm:'Slow down',learn:'Learn'},
 likes:{make:'making things',move:'moving',explore:'exploring',people:'time with people',fix:'fixing things',calm:'slowing down',learn:'learning skills'},
 time:{1:'About 30 minutes',2:'1 to 2 hours',3:'Half a day'},cost:['Free','Small spend','Costs money'],place:{i:'At home',o:'Outside'},
-sign:'Way out',h1:'Something to do away from the screen',lede:'Answer a few questions. You get one thing to do, with a first step small enough to start right now.',
+sign:'Way out',h1:'Something to do away from the screen',
 q:['How much time do you have?','Who is with you?','Where?','How much energy do you have?','Can you spend money?','What do you feel like?','Right now','Your city (optional)'],
 opts:['About 30 minutes','1 to 2 hours','Half a day','Just me','One other person','A group','Kids','At home','Outside','Either','Low','Medium','High','No, free only','A little','Yes','Anything','Make something','Move','See something new','Be with people','Rest','Learn something','It is dark outside','The weather is bad','The power is out'],
 cityNone:'No city',cityHint:'Adds real places to activities that need one. Choosing a city downloads its public list of places from this same site.',cityFail:'The list for this city could not be loaded.',
@@ -294,7 +292,7 @@ formLabel:'Your situation',ticketLabel:'Your activity',cityLabel:'City'},
 uk:{kind:{make:'Створити',move:'Рух',explore:'Відкрити',people:'Люди',fix:'Полагодити',calm:'Сповільнитися',learn:'Навчитися'},
 likes:{make:'творчість і майстрування',move:'рух',explore:'відкриття нового',people:'час із людьми',fix:'лагодження й лад',calm:'спокійний відпочинок',learn:'нові навички'},
 time:{1:'Близько 30 хвилин',2:'1–2 години',3:'Пів дня'},cost:['Безкоштовно','Невеликі витрати','Потрібні гроші'],place:{i:'Удома',o:'Надворі'},
-sign:'Вихід',h1:'Чим зайнятися подалі від екрана',lede:'Дайте відповідь на кілька запитань і отримайте одне заняття з першим кроком, який можна зробити просто зараз.',
+sign:'Вихід',h1:'Шо робить?',
 q:['Скільки у вас часу?','Хто з вами?','Де?','Скільки у вас сил?','Чи готові ви витрачати гроші?','Чого вам зараз хочеться?','Просто зараз','Ваше місто (необов’язково)'],
 opts:['Близько 30 хвилин','1–2 години','Пів дня','Нікого','Ще одна людина','Компанія','Діти','Удома','Надворі','Байдуже','Мало','Середньо','Багато','Ні, лише безкоштовно','Трохи','Так','Будь-чого','Щось зробити руками','Порухатися','Побачити нове','Побути з людьми','Відпочити','Чогось навчитися','Надворі темно','Погана погода','Немає світла'],
 cityNone:'Без міста',cityHint:'Додає справжні місця до занять, яким вони потрібні. Коли ви обираєте місто, сторінка завантажує його загальнодоступний список місць із цього ж сайту.',cityFail:'Не вдалося завантажити список для цього міста.',
@@ -513,7 +511,7 @@ function applyLang(){
   $('lang-en').setAttribute('aria-pressed',String(lang==='en'));
   $('lang-uk').setAttribute('aria-pressed',String(lang==='uk'));
   setText('.sign',0,' '+t.sign,'last');
-  setText('h1',0,t.h1);setText('.lede',0,t.lede);
+  setText('h1',0,t.h1);
   for(i=0;i<t.q.length;i++)setText('.asks legend',i,t.q[i],'last');
   for(i=0;i<t.opts.length;i++)setText('.asks .chips span',i,t.opts[i]);
   $('city-hint').textContent=t.cityHint;$('city-label').textContent=t.cityLabel;
