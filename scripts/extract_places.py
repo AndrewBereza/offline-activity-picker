@@ -171,6 +171,7 @@ def choose_towns(found, regions, policy):
     minimum = policy.get("min_population", 10000)
     skip_regions = set(policy.get("skip_regions", []))
     skip_towns = set(policy.get("skip_towns", []))
+    keep_towns = set(policy.get("keep_towns", []))
     buffer_km = policy.get("buffer_km", 0)
     country = policy.get("country_prefix", "UA-")
     closed = [r for r in regions if r.code in skip_regions]
@@ -193,7 +194,7 @@ def choose_towns(found, regions, policy):
             skip("in a region the policy leaves out", town)
         elif town["uk"] in skip_towns:
             skip("named in skip_towns", town)
-        elif buffer_km and any(r.within(town["lat"], town["lon"], buffer_km) for r in closed):
+        elif buffer_km and town["uk"] not in keep_towns and any(r.within(town["lat"], town["lon"], buffer_km) for r in closed):
             skip(f"within {buffer_km} km of such a region", town)
         else:
             region = next(r for r in home if r.code)

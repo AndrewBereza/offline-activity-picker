@@ -7,5 +7,7 @@
   "buffer_km": 40,
   "buffer_about": "Towns in other regions are also left out when they are closer than this to one of the regions above.",
   "skip_towns": ["Глухів", "Шостка", "Білопілля", "Путивль", "Ворожба", "Середина-Буда", "Новгород-Сіверський", "Семенівка", "Сновськ", "Городня"],
-  "skip_towns_about": "Towns close to the border with Russia, by their Ukrainian name."
+  "skip_towns_about": "Towns close to the border with Russia, by their Ukrainian name.",
+  "keep_towns": ["Південне"],
+  "keep_towns_about": "Towns the distance rule would leave out by mistake. Region borders run far out to sea, so Pivdenne near Odesa measures as close to the Kherson region."
 }
