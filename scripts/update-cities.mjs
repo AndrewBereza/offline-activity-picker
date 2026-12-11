@@ -4,29 +4,47 @@
 //   node scripts/update-cities.mjs               all cities
 //   node scripts/update-cities.mjs lviv kyiv     only these
 //   node scripts/update-cities.mjs --force       write even if a pack shrinks a lot
+//
+// The public Overpass servers are shared and often busy, so this script asks for little
+// (one small query per city), waits between requests, and comes back later to cities that failed.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const ENDPOINTS = (process.env.OVERPASS_URL || 'https://overpass-api.de/api/interpreter,https://overpass.kumi.systems/api/interpreter').split(',');
+// Tried in this order for every city. Override with OVERPASS_URL (comma-separated).
+const ENDPOINTS = (process.env.OVERPASS_URL || 'https://overpass-api.de/api/interpreter,https://overpass.private.coffee/api/interpreter,https://overpass.osm.jp/api/interpreter').split(',').map((s) => s.trim()).filter(Boolean);
 const USER_AGENT = 'offline-activity-picker city packs (https://github.com/AndrewBereza/offline-activity-picker)';
+const REQUEST_TIMEOUT_MS = 75000;
+// After the first pass, failed cities are tried again after these pauses.
+const RETRY_PAUSES_MS = [120000, 300000];
 export const MAX_PER_CATEGORY = 40;
 export const CATEGORIES = ['library', 'museum', 'gallery', 'theatre', 'arts', 'community', 'market', 'shelter', 'zoo', 'viewpoint', 'ice_rink', 'hackerspace', 'bowling', 'sauna', 'climbing', 'pool', 'table_tennis', 'garden', 'park', 'second_hand', 'books'];
 const NAME_OPTIONAL = new Set(['viewpoint', 'table_tennis']);
 
+const km = (a, b) => {
+  const r = Math.PI / 180, x = (b.lon - a.lon) * r * Math.cos(((a.lat + b.lat) / 2) * r), y = (b.lat - a.lat) * r;
+  return Math.sqrt(x * x + y * y) * 6371;
+};
+
+// The square around the city: south, west, north, east. Places outside the radius are dropped later.
+export function bbox(city) {
+  const dLat = city.radius_km / 111.32, dLon = city.radius_km / (111.32 * Math.cos((city.lat * Math.PI) / 180));
+  return [city.lat - dLat, city.lon - dLon, city.lat + dLat, city.lon + dLon].map((n) => +n.toFixed(4));
+}
+
+// A bounding box, a short timeout and a small memory limit make the query cheap for the server to accept.
 export function query(city) {
-  const a = `(around:${Math.round(city.radius_km * 1000)},${city.lat},${city.lon})`;
-  return `[out:json][timeout:180];
+  return `[out:json][timeout:60][maxsize:134217728][bbox:${bbox(city).join(',')}];
 (
-  nwr${a}[amenity~"^(library|theatre|arts_centre|community_centre|marketplace|animal_shelter)$"];
-  nwr${a}[tourism~"^(museum|gallery|viewpoint|zoo)$"];
-  nwr${a}[leisure~"^(ice_rink|hackerspace|bowling_alley|sauna)$"];
-  nwr${a}[leisure~"^(sports_centre|sports_hall|fitness_centre|swimming_pool)$"][sport~"swimming|climbing"];
-  nwr${a}[sport~"table_tennis"];
-  wr${a}[leisure=park][name];
-  nwr${a}[leisure=garden]["garden:type"=botanical];
-  nwr${a}[shop~"^(second_hand|charity|books)$"];
+  nwr[amenity~"^(library|theatre|arts_centre|community_centre|marketplace|animal_shelter)$"];
+  nwr[tourism~"^(museum|gallery|viewpoint|zoo)$"];
+  nwr[leisure~"^(ice_rink|hackerspace|bowling_alley|sauna)$"];
+  nwr[leisure~"^(sports_centre|sports_hall|fitness_centre|swimming_pool)$"][sport~"swimming|climbing"];
+  nwr[sport~"table_tennis"];
+  wr[leisure=park][name];
+  nwr[leisure=garden]["garden:type"=botanical];
+  nwr[shop~"^(second_hand|charity|books)$"];
 );
 out center tags qt;`;
 }
@@ -67,10 +85,6 @@ function website(t) {
   if (!/^https?:\/\//i.test(w)) w = 'https://' + w;
   try { return new URL(w).href; } catch { return ''; }
 }
-const km = (a, b) => {
-  const r = Math.PI / 180, x = (b.lon - a.lon) * r * Math.cos(((a.lat + b.lat) / 2) * r), y = (b.lat - a.lat) * r;
-  return Math.sqrt(x * x + y * y) * 6371;
-};
 
 // Turns raw Overpass elements into { category: [place, ...] }, nearest to the centre first.
 export function buildPlaces(city, elements, max = MAX_PER_CATEGORY) {
@@ -80,6 +94,7 @@ export function buildPlaces(city, elements, max = MAX_PER_CATEGORY) {
     if (!cat) continue;
     const lat = el.lat ?? el.center?.lat, lon = el.lon ?? el.center?.lon;
     if (typeof lat !== 'number' || typeof lon !== 'number') continue;
+    if (city.radius_km && km(city, { lat, lon }) > city.radius_km) continue;
     const n = clean(t['name:uk'] || t.name, 120);
     if (!n && !NAME_OPTIONAL.has(cat)) continue;
     const key = `${cat}|${n.toLowerCase()}|${lat.toFixed(3)}|${lon.toFixed(3)}`;
@@ -114,53 +129,97 @@ export function serialize(pack) {
   return `{\n  "id": ${JSON.stringify(pack.id)},\n  "updated": ${JSON.stringify(pack.updated)},\n  "source": ${JSON.stringify(pack.source)},\n  "places": {\n${cats.join(',\n')}\n  }\n}\n`;
 }
 
+// Reads an Overpass answer. A busy or broken server answers with an HTML or XML page, sometimes
+// with status 200, so anything that is not the expected JSON becomes a readable error.
+export function parseAnswer(status, text) {
+  let json = null;
+  try { json = JSON.parse(text); } catch {}
+  if (status >= 200 && status < 300 && json && Array.isArray(json.elements)) {
+    if (json.remark && /error|timed out/i.test(json.remark)) throw new Error(json.remark);
+    return json.elements;
+  }
+  const plain = String(text || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  const found = /(runtime error|rate_limited|too busy|error)\b.{0,180}/i.exec(plain);
+  throw new Error(`HTTP ${status}: ${(found ? found[0] : plain).slice(0, 200) || 'empty answer'}`);
+}
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// One attempt per server, in order. The caller decides when to come back to a city that failed.
 async function overpass(q) {
-  let last;
-  for (let attempt = 0; attempt < 4; attempt++) {
-    const url = ENDPOINTS[attempt % ENDPOINTS.length];
+  let last = new Error('no Overpass servers configured');
+  for (const url of ENDPOINTS) {
+    const host = new URL(url).host;
     try {
-      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': USER_AGENT }, body: 'data=' + encodeURIComponent(q) });
-      if (!res.ok) throw new Error(`HTTP ${res.status} from ${url}`);
-      const json = await res.json();
-      if (json.remark && /error|timed out/i.test(json.remark)) throw new Error(json.remark);
-      return json.elements || [];
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': USER_AGENT, Accept: 'application/json' },
+        body: 'data=' + encodeURIComponent(q),
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
+      });
+      const elements = parseAnswer(res.status, await res.text());
+      return { elements, host };
     } catch (err) {
       last = err;
-      console.warn(`  attempt ${attempt + 1} failed: ${err.message}`);
-      await sleep(15000 * (attempt + 1));
+      console.warn(`  ${host}: ${err.name === 'TimeoutError' ? 'no answer in time' : err.message}`);
+      await sleep(3000);
     }
   }
   throw last;
 }
 
-async function main() {
-  const args = process.argv.slice(2), force = args.includes('--force'), only = args.filter((a) => !a.startsWith('--'));
-  const cities = JSON.parse(await readFile(path.join(ROOT, 'data/cities.config.json'), 'utf8')).filter((c) => !only.length || only.includes(c.id));
-  if (!cities.length) throw new Error('No matching cities in data/cities.config.json');
-  await mkdir(path.join(ROOT, 'data/cities'), { recursive: true });
-  const today = new Date().toISOString().slice(0, 10);
-  let failed = 0;
-  for (const [i, city] of cities.entries()) {
-    if (i) await sleep(5000);
-    console.log(`${city.id}: querying OpenStreetMap`);
-    const file = path.join(ROOT, 'data/cities', city.id + '.json');
-    let old = null;
-    try { old = JSON.parse(await readFile(file, 'utf8')); } catch {}
-    try {
-      const places = buildPlaces(city, await overpass(query(city)));
-      const n = count(places), before = count(old?.places);
-      if (!n) throw new Error('no places returned');
-      if (!force && before > 20 && n < before / 2) throw new Error(`only ${n} places, was ${before}; kept the old pack (use --force to accept)`);
-      if (old && JSON.stringify(old.places) === JSON.stringify(places)) { console.log(`  unchanged, ${n} places`); continue; }
-      await writeFile(file, serialize({ id: city.id, updated: today, source: '© OpenStreetMap contributors, ODbL 1.0', places }));
-      console.log(`  wrote ${n} places (was ${before})`);
-    } catch (err) {
-      failed++;
-      console.warn(`  skipped: ${err.message}`);
-    }
+// Returns true when the city's pack is up to date afterwards.
+async function updateCity(city, { force, today }) {
+  const file = path.join(ROOT, 'data/cities', city.id + '.json');
+  let old = null;
+  try { old = JSON.parse(await readFile(file, 'utf8')); } catch {}
+  try {
+    const { elements, host } = await overpass(query(city));
+    const places = buildPlaces(city, elements);
+    const n = count(places), before = count(old?.places);
+    if (!n) throw new Error('no places returned');
+    if (!force && before > 20 && n < before / 2) throw new Error(`only ${n} places, was ${before}; kept the old pack (use --force to accept)`);
+    if (old && JSON.stringify(old.places) === JSON.stringify(places)) { console.log(`  unchanged, ${n} places (${host})`); return true; }
+    await writeFile(file, serialize({ id: city.id, updated: today, source: '© OpenStreetMap contributors, ODbL 1.0', places }));
+    console.log(`  wrote ${n} places, was ${before} (${host})`);
+    return true;
+  } catch (err) {
+    console.warn(`  failed: ${err.message}`);
+    return false;
   }
-  if (failed === cities.length) { console.error('Every city failed.'); process.exit(1); }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main().catch((e) => { console.error(e); process.exit(1); });
+async function main() {
+  const args = process.argv.slice(2), force = args.includes('--force'), only = args.filter((a) => !a.startsWith('--'));
+  const all = JSON.parse(await readFile(path.join(ROOT, 'data/cities.config.json'), 'utf8'));
+  const unknown = only.filter((id) => !all.some((c) => c.id === id));
+  if (unknown.length) throw new Error(`Not in data/cities.config.json: ${unknown.join(', ')}`);
+  const cities = all.filter((c) => !only.length || only.includes(c.id));
+  await mkdir(path.join(ROOT, 'data/cities'), { recursive: true });
+  const today = new Date().toISOString().slice(0, 10);
+
+  let todo = cities;
+  for (let pass = 0; todo.length; pass++) {
+    const failed = [];
+    for (const [i, city] of todo.entries()) {
+      if (i) await sleep(5000);
+      console.log(`${city.id}: querying OpenStreetMap`);
+      if (!(await updateCity(city, { force, today }))) failed.push(city);
+    }
+    todo = failed;
+    if (!todo.length || pass >= RETRY_PAUSES_MS.length) break;
+    console.log(`\n${todo.length} of ${cities.length} failed. Waiting ${RETRY_PAUSES_MS[pass] / 60000} minutes before trying them again.\n`);
+    await sleep(RETRY_PAUSES_MS[pass]);
+  }
+
+  if (todo.length) {
+    const names = todo.map((c) => c.id).join(' ');
+    // Shows up as a warning on the workflow run page.
+    console.log(`::warning title=City packs not updated::${names}. The OpenStreetMap servers did not answer. Run the workflow again later with these city ids.`);
+    console.log(`\nNot updated: ${names}`);
+  }
+  console.log(`Updated or confirmed: ${cities.length - todo.length} of ${cities.length}`);
+  if (todo.length === cities.length) process.exit(1);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main().catch((e) => { console.error(e.message || e); process.exit(1); });

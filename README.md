@@ -63,6 +63,8 @@ A city appears in the page only once its pack exists, so run **Update city packs
 
 The generator keeps the old pack if OpenStreetMap returns nothing or less than half of what was there, so a bad response cannot empty a city.
 
+The data comes from the public Overpass servers, which are shared and often busy. The generator sends one small query per city, tries three servers in turn, and comes back to failed cities after two and then five minutes. Cities that still fail are listed in a warning on the run page; run the workflow again later with those city ids. The servers can be changed with the `OVERPASS_URL` environment variable.
+
 Any other static host works too: publish the contents of `dist/`.
 
 ## City packs
