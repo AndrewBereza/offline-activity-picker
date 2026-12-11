@@ -13,7 +13,7 @@ on:
   # Adding or changing a city builds its pack straight away.
   push:
     branches: [main]
-    paths: ["data/cities.config.json", "data/cities.policy.json"]
+    paths: ["data/cities.config.json", "data/cities.policy.json", "scripts/extract_places.py"]
   workflow_dispatch:
     inputs:
       cities:
@@ -45,13 +45,34 @@ jobs:
         with:
           node-version: 22
 
-      - name: Download the OpenStreetMap extract for Ukraine
+      # The extract is about 850 MB and changes once a day, so it is downloaded at most once a day
+      # and kept in the Actions cache for later runs. The download servers refuse callers that
+      # fetch the same file again and again.
+      - name: Today's date
+        id: day
+        run: echo "day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - name: Reuse today's extract if it is already here
+        id: extract
         if: inputs.source != 'overpass'
+        uses: actions/cache@v4
+        with:
+          path: .osm/ukraine.osm.pbf
+          key: ukraine-extract-${{ steps.day.outputs.day }}
+      - name: Download the OpenStreetMap extract for Ukraine
+        if: inputs.source != 'overpass' && steps.extract.outputs.cache-hit != 'true'
         run: |
-          url=$(node scripts/geofabrik-url.mjs ukraine)
-          echo "Downloading $url"
-          curl -fL --retry 3 --retry-delay 30 --no-progress-meter -o "$RUNNER_TEMP/ukraine.osm.pbf" "$url"
-          ls -lh "$RUNNER_TEMP/ukraine.osm.pbf"
+          mkdir -p .osm
+          ok=""
+          for url in "$(node scripts/geofabrik-url.mjs ukraine)" "https://download.openstreetmap.fr/extracts/europe/ukraine-latest.osm.pbf"; do
+            echo "Downloading $url"
+            if curl -fL --retry 4 --retry-delay 45 --retry-all-errors --connect-timeout 30 --no-progress-meter -o .osm/ukraine.osm.pbf "$url"; then
+              ok=yes
+              break
+            fi
+            rm -f .osm/ukraine.osm.pbf
+          done
+          test -n "$ok"
+          ls -lh .osm/ukraine.osm.pbf
 
       - name: Pick the places out of the extract
         if: inputs.source != 'overpass'
@@ -63,7 +84,7 @@ jobs:
             export PIP_BREAK_SYSTEM_PACKAGES=1
           fi
           "$PY" -m pip install --quiet osmium
-          "$PY" scripts/extract_places.py "$RUNNER_TEMP/ukraine.osm.pbf" "$RUNNER_TEMP/places.jsonl" "$RUNNER_TEMP/towns.jsonl"
+          "$PY" scripts/extract_places.py .osm/ukraine.osm.pbf "$RUNNER_TEMP/places.jsonl" "$RUNNER_TEMP/towns.jsonl"
 
       - name: Build the city packs
         env:

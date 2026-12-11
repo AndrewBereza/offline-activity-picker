@@ -84,12 +84,6 @@ def population(text):
     return int(digits) if digits else None
 
 
-def km(lat1, lon1, lat2, lon2):
-    x = math.radians(lon2 - lon1) * math.cos(math.radians((lat1 + lat2) / 2))
-    y = math.radians(lat2 - lat1)
-    return math.hypot(x, y) * 6371
-
-
 def segment_km(lat, lon, a, b):
     """Distance from a point to the line between two border points, on a flat local map."""
     kx, ky = 111.32 * math.cos(math.radians(lat)), 110.57

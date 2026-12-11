@@ -4,3 +4,4 @@ node_modules/
 *.osm.pbf
 places.jsonl
 __pycache__/
+.osm/

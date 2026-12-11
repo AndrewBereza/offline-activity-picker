@@ -16,9 +16,11 @@ permissions:
   pages: write
   id-token: write
 
+# Deployments wait for each other instead of cancelling: a run that turns out to have nothing to do
+# (after a failed city update) must not stop a deployment that is under way.
 concurrency:
   group: pages-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
