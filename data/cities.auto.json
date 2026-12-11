@@ -111,6 +111,7 @@
   { "id": "pervomaisk", "en": "Pervomaisk", "uk": "Первомайськ", "lat": 48.0457, "lon": 30.8476, "radius_km": 5 },
   { "id": "piatykhatky", "en": "Piatykhatky", "uk": "П’ятихатки", "lat": 48.4125, "lon": 33.7057, "radius_km": 3 },
   { "id": "pidhorodne", "en": "Pidhorodne", "uk": "Підгороднє", "lat": 48.5682, "lon": 35.1013, "radius_km": 3 },
+  { "id": "pivdenne", "en": "Pivdenne", "uk": "Південне", "lat": 46.6225, "lon": 31.0995, "radius_km": 4 },
   { "id": "pivdennoukrainsk", "en": "Pivdennoukrainsk", "uk": "Південноукраїнськ", "lat": 47.8243, "lon": 31.1787, "radius_km": 4 },
   { "id": "podilsk", "en": "Podilsk", "uk": "Подільськ", "lat": 47.7497, "lon": 29.5305, "radius_km": 4 },
   { "id": "pohrebyshche", "en": "Pohrebyshche", "uk": "Погребище", "lat": 49.4848, "lon": 29.2579, "radius_km": 3 },
