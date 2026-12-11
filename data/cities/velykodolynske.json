@@ -1,0 +1,13 @@
+{
+  "id": "velykodolynske",
+  "updated": "2026-12-11",
+  "source": "© OpenStreetMap contributors, ODbL 1.0",
+  "places": {
+    "community": [
+      {"n":"Клуб","a":"Паркова вулиця, 31","lat":46.32914,"lon":30.55042}
+    ],
+    "park": [
+      {"n":"Етно-парк \"Нью-Васюки\"","e":"Park \"New-Vasyuky\"","a":"Великодолинська дорога, 11","h":"09:00-20:00","w":"https://new-vasyuki.com.ua/","lat":46.34378,"lon":30.60358}
+    ]
+  }
+}

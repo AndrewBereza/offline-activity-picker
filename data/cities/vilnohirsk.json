@@ -1,0 +1,16 @@
+{
+  "id": "vilnohirsk",
+  "updated": "2026-12-11",
+  "source": "© OpenStreetMap contributors, ODbL 1.0",
+  "places": {
+    "community": [
+      {"n":"Палац культури і спорту Металург","lat":48.47789,"lon":34.01093}
+    ],
+    "market": [
+      {"n":"Новий ринок","lat":48.47413,"lon":34.01012}
+    ],
+    "viewpoint": [
+      {"n":"","lat":48.49762,"lon":34.04132}
+    ]
+  }
+}

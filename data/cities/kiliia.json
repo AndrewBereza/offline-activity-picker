@@ -1,0 +1,11 @@
+{
+  "id": "kiliia",
+  "updated": "2026-12-11",
+  "source": "© OpenStreetMap contributors, ODbL 1.0",
+  "places": {
+    "park": [
+      {"n":"Міський парк відпочинку","lat":45.43561,"lon":29.26759},
+      {"n":"Сквер Богдана Хмельницького","e":"Bohdana Khmelnytskoho Square","lat":45.45956,"lon":29.27603}
+    ]
+  }
+}

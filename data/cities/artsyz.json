@@ -1,0 +1,13 @@
+{
+  "id": "artsyz",
+  "updated": "2026-12-11",
+  "source": "© OpenStreetMap contributors, ODbL 1.0",
+  "places": {
+    "museum": [
+      {"n":"Арцизький історико-краєзнавчий музей","lat":45.98609,"lon":29.43268}
+    ],
+    "market": [
+      {"n":"Ринок","lat":45.9893,"lon":29.42733}
+    ]
+  }
+}

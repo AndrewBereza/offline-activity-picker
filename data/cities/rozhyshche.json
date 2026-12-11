@@ -1,0 +1,10 @@
+{
+  "id": "rozhyshche",
+  "updated": "2026-12-11",
+  "source": "© OpenStreetMap contributors, ODbL 1.0",
+  "places": {
+    "market": [
+      {"n":"Ринок","lat":50.91741,"lon":25.27242}
+    ]
+  }
+}

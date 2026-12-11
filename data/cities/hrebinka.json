@@ -1,0 +1,13 @@
+{
+  "id": "hrebinka",
+  "updated": "2026-12-11",
+  "source": "© OpenStreetMap contributors, ODbL 1.0",
+  "places": {
+    "museum": [
+      {"n":"Церква","lat":50.1111,"lon":32.42037}
+    ],
+    "market": [
+      {"n":"Центральний ринок","lat":50.11956,"lon":32.43835}
+    ]
+  }
+}

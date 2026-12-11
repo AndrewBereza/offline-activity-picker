@@ -1,0 +1,13 @@
+{
+  "id": "nova-odesa",
+  "updated": "2026-12-11",
+  "source": "© OpenStreetMap contributors, ODbL 1.0",
+  "places": {
+    "library": [
+      {"n":"Центральна районна бібліотека","a":"Центральна вулиця, 181","h":"Mo-Fr 08:00-18:00;Sa,Su off","lat":47.30905,"lon":31.7752}
+    ],
+    "community": [
+      {"n":"Палац культури","lat":47.31155,"lon":31.7694}
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "borodianka",
+  "updated": "2026-12-11",
+  "source": "© OpenStreetMap contributors, ODbL 1.0",
+  "places": {
+    "library": [
+      {"n":"Бородянська центральна бібліотека","a":"Паркова вулиця, 1-А","w":"http://www.borodianka-biblioteka.edukit.kiev.ua/","lat":50.6443,"lon":29.93316}
+    ],
+    "community": [
+      {"n":"Бородянський районний палац культури ім. Т.Г. Шевченка","e":"Taras Shevchenko Palace of Culture","a":"Паркова вулиця, 1-А","lat":50.64436,"lon":29.93267}
+    ],
+    "second_hand": [
+      {"n":"Секондхенд","lat":50.64313,"lon":29.93062},
+      {"n":"Євро СЕКОНХЕНД","lat":50.6444,"lon":29.93689},
+      {"n":"Секондхенд","lat":50.64561,"lon":29.93934},
+      {"n":"Б.У. Магазин","lat":50.64508,"lon":29.94012}
+    ]
+  }
+}

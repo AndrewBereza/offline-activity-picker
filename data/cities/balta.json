@@ -1,0 +1,13 @@
+{
+  "id": "balta",
+  "updated": "2026-12-11",
+  "source": "© OpenStreetMap contributors, ODbL 1.0",
+  "places": {
+    "library": [
+      {"n":"Балтська публічна бібліотека","lat":47.93712,"lon":29.61865}
+    ],
+    "market": [
+      {"n":"Балтський ринок","h":"tu-su 06:00-14:00","lat":47.93469,"lon":29.62521}
+    ]
+  }
+}

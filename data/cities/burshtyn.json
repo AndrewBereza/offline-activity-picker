@@ -1,0 +1,13 @@
+{
+  "id": "burshtyn",
+  "updated": "2026-12-11",
+  "source": "© OpenStreetMap contributors, ODbL 1.0",
+  "places": {
+    "library": [
+      {"n":"Міська бібліотека для дорослих","lat":49.2557,"lon":24.63242}
+    ],
+    "books": [
+      {"n":"Канцелярія","lat":49.25113,"lon":24.6281}
+    ]
+  }
+}

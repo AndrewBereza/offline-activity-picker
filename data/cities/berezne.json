@@ -1,0 +1,14 @@
+{
+  "id": "berezne",
+  "updated": "2026-12-11",
+  "source": "© OpenStreetMap contributors, ODbL 1.0",
+  "places": {
+    "community": [
+      {"n":"Будинок культури","a":"Київська вулиця, 10","lat":51.00278,"lon":26.75264}
+    ],
+    "park": [
+      {"n":"Міський парк","lat":51.00758,"lon":26.74821},
+      {"n":"Березнівський дендропарк","e":"Bereznivs'kyj Park","lat":51.00943,"lon":26.74207}
+    ]
+  }
+}

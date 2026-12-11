@@ -1,0 +1,10 @@
+{
+  "id": "rokytne",
+  "updated": "2026-12-11",
+  "source": "© OpenStreetMap contributors, ODbL 1.0",
+  "places": {
+    "market": [
+      {"n":"Ринок","lat":49.68788,"lon":30.47036}
+    ]
+  }
+}

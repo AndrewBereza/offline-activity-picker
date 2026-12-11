@@ -1,0 +1,19 @@
+{
+  "id": "letychiv",
+  "updated": "2026-12-11",
+  "source": "© OpenStreetMap contributors, ODbL 1.0",
+  "places": {
+    "library": [
+      {"n":"Летичівська центральна районна бібліотека","w":"https://lettur.jimdo.com/","lat":49.3803,"lon":27.61812},
+      {"n":"Летичівська районна бібліотека для дітей","w":"https://lettur.jimdo.com/","lat":49.3802,"lon":27.61755}
+    ],
+    "community": [
+      {"n":"Районний будинок культури","e":"District House of Culture","lat":49.38242,"lon":27.62151},
+      {"n":"Центр творчості дітей та юнацтва","e":"Center for creativity children and youth","a":"вулиця Івана Франка, 31","lat":49.38475,"lon":27.62017}
+    ],
+    "market": [
+      {"n":"Letychiv Fish","h":"24/7","lat":49.3858,"lon":27.58989},
+      {"n":"Жива риба","e":"Live fish","lat":49.3859,"lon":27.58919}
+    ]
+  }
+}

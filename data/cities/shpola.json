@@ -1,0 +1,17 @@
+{
+  "id": "shpola",
+  "updated": "2026-12-11",
+  "source": "© OpenStreetMap contributors, ODbL 1.0",
+  "places": {
+    "library": [
+      {"n":"Центральна районна бібліотека","w":"http://www.shpola-cbs.edukit.ck.ua/","lat":49.01346,"lon":31.39284}
+    ],
+    "museum": [
+      {"n":"Музей КСП \"Маяк\"","lat":48.99037,"lon":31.37564}
+    ],
+    "park": [
+      {"n":"Дитячий парк","lat":49.01193,"lon":31.39586},
+      {"n":"Парк Слави","lat":49.00995,"lon":31.38981}
+    ]
+  }
+}

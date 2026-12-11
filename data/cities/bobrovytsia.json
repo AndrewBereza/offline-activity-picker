@@ -1,0 +1,13 @@
+{
+  "id": "bobrovytsia",
+  "updated": "2026-12-11",
+  "source": "© OpenStreetMap contributors, ODbL 1.0",
+  "places": {
+    "museum": [
+      {"n":"Бобровицький музей","lat":50.74168,"lon":31.38743}
+    ],
+    "community": [
+      {"n":"Дім культури","lat":50.74129,"lon":31.38492}
+    ]
+  }
+}

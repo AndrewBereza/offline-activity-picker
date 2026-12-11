@@ -1,0 +1,13 @@
+{
+  "id": "perehinske",
+  "updated": "2026-12-11",
+  "source": "© OpenStreetMap contributors, ODbL 1.0",
+  "places": {
+    "library": [
+      {"n":"Перегінська бібліотека","lat":48.81126,"lon":24.19335}
+    ],
+    "market": [
+      {"n":"Ринок","lat":48.81388,"lon":24.20252}
+    ]
+  }
+}
