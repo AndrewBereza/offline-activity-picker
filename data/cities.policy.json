@@ -1,0 +1,11 @@
+{
+  "about": "Which towns get a city pack automatically. Cities listed by hand in cities.config.json are always kept, whatever this file says.",
+  "min_population": 10000,
+  "country_prefix": "UA-",
+  "skip_regions": ["UA-43", "UA-40", "UA-14", "UA-09", "UA-23", "UA-65", "UA-63"],
+  "skip_regions_about": "ISO 3166-2 codes: Crimea, Sevastopol, Donetsk, Luhansk, Zaporizhzhia, Kherson and Kharkiv regions. Occupied or close to the front line.",
+  "buffer_km": 40,
+  "buffer_about": "Towns in other regions are also left out when they are closer than this to one of the regions above.",
+  "skip_towns": ["Глухів", "Шостка", "Білопілля", "Путивль", "Ворожба", "Середина-Буда", "Новгород-Сіверський", "Семенівка", "Сновськ", "Городня"],
+  "skip_towns_about": "Towns close to the border with Russia, by their Ukrainian name."
+}

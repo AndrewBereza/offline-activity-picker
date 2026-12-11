@@ -4,13 +4,16 @@
 //   node scripts/update-cities.mjs               all cities
 //   node scripts/update-cities.mjs lviv kyiv     only these
 //   node scripts/update-cities.mjs --force       write even if a pack shrinks a lot
-//   node scripts/update-cities.mjs --from places.jsonl [cities]
+//   node scripts/update-cities.mjs --from places.jsonl [--towns towns.jsonl] [cities]
 //
 // There are two sources. CI uses --from: a file made by scripts/extract_places.py from a downloaded
 // OpenStreetMap extract, which does not depend on any query server. Without --from the script asks
 // the public Overpass servers. They are shared and often busy, so it asks for little (one small
 // query per city), waits between requests, and comes back later to cities that failed.
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+//
+// Cities come from two lists: data/cities.config.json is written by hand, and data/cities.auto.json
+// is rebuilt from --towns, a file of towns that scripts/extract_places.py chose by population.
+import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
@@ -29,6 +32,65 @@ const km = (a, b) => {
   const r = Math.PI / 180, x = (b.lon - a.lon) * r * Math.cos(((a.lat + b.lat) / 2) * r), y = (b.lat - a.lat) * r;
   return Math.sqrt(x * x + y * y) * 6371;
 };
+
+// ---- the list of cities ------------------------------------------------------------------------
+
+// Ukrainian to Latin letters by the official 2010 rules.
+const LATIN = { а: 'a', б: 'b', в: 'v', г: 'h', ґ: 'g', д: 'd', е: 'e', є: 'ie', ж: 'zh', з: 'z', и: 'y', і: 'i', ї: 'i', й: 'i', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ю: 'iu', я: 'ia', ь: '' };
+const FIRST = { є: 'ye', ї: 'yi', й: 'y', ю: 'yu', я: 'ya' };
+export function translit(text) {
+  return String(text || '').split(/(\s+|-)/).map((word) => {
+    let out = '';
+    const lower = word.toLowerCase().replace(/[’'ʼ`]/g, '').replace(/зг/g, 'z\u0000');
+    for (let i = 0; i < lower.length; i++) {
+      const ch = lower[i];
+      if (ch === '\u0000') out += 'gh';
+      else if (i === 0 && FIRST[ch]) out += FIRST[ch];
+      else out += LATIN[ch] ?? ch;
+    }
+    return out ? out[0].toUpperCase() + out.slice(1) : out;
+  }).join('');
+}
+export const slug = (text) => String(text || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+export const radiusFor = (population) => (population >= 250000 ? 9 : population >= 100000 ? 7 : population >= 50000 ? 5 : population >= 20000 ? 4 : population ? 3 : 5);
+
+// Turns the chosen towns into city entries. Towns the hand-written list already covers are left
+// out, and towns that share a name get their region added to tell them apart.
+export function autoCities(manual, towns) {
+  const taken = new Set(manual.map((c) => c.id));
+  const fresh = towns.filter((t) => !manual.some((c) => km(c, t) < 3));
+  const base = (t) => slug(t.en || translit(t.uk));
+  const shared = {};
+  for (const t of fresh) shared[base(t)] = (shared[base(t)] || 0) + 1;
+  const out = [], seen = new Set();
+  for (const t of fresh) {
+    let id = base(t), uk = t.uk, en = t.en || translit(t.uk);
+    if (!id) continue;
+    if (taken.has(id) || shared[id] > 1) {
+      const region = t.region_en || translit(t.region_uk);
+      id = `${id}-${slug(region.replace(/\s*oblast$/i, ''))}`;
+      uk = `${uk} (${t.region_uk})`;
+      en = `${en} (${region})`;
+    }
+    if (taken.has(id) || seen.has(id)) continue;
+    seen.add(id);
+    out.push({ id, en, uk, lat: +t.lat.toFixed(4), lon: +t.lon.toFixed(4), radius_km: radiusFor(t.population) });
+  }
+  return out.sort((a, b) => a.id.localeCompare(b.id));
+}
+
+const cityLine = (c) => `  { "id": ${JSON.stringify(c.id)}, "en": ${JSON.stringify(c.en)}, "uk": ${JSON.stringify(c.uk)}, "lat": ${c.lat}, "lon": ${c.lon}, "radius_km": ${c.radius_km} }`;
+export const serializeCities = (list) => `[\n${list.map(cityLine).join(',\n')}\n]\n`;
+
+// Hand-written cities first, then the automatic ones.
+export async function readCities(root = ROOT) {
+  const manual = JSON.parse(await readFile(path.join(root, 'data/cities.config.json'), 'utf8'));
+  let auto = [];
+  try { auto = JSON.parse(await readFile(path.join(root, 'data/cities.auto.json'), 'utf8')); } catch {}
+  return { manual, auto, all: [...manual, ...auto.filter((a) => !manual.some((m) => m.id === a.id))] };
+}
+
+// ---- places ------------------------------------------------------------------------------------
 
 // The square around the city: south, west, north, east. Places outside the radius are dropped later.
 export function bbox(city) {
@@ -190,6 +252,7 @@ async function updateCity(city, { force, today, extract }) {
     const { elements, host } = extract ? { elements: inBox(extract, city), host: 'extract' } : await overpass(query(city));
     const places = buildPlaces(city, elements);
     const n = count(places), before = count(old?.places);
+    if (!n && extract && !old) { console.log('  no places in OpenStreetMap, so no pack'); return true; }
     if (!n) throw new Error('no places returned');
     if (!force && before > 20 && n < before / 2) throw new Error(`only ${n} places, was ${before}; kept the old pack (use --force to accept)`);
     if (old && JSON.stringify(old.places) === JSON.stringify(places)) { console.log(`  unchanged, ${n} places (${host})`); return true; }
@@ -203,13 +266,26 @@ async function updateCity(city, { force, today, extract }) {
 }
 
 async function main() {
-  const args = process.argv.slice(2), force = args.includes('--force'), fromAt = args.indexOf('--from');
-  const from = fromAt >= 0 ? args[fromAt + 1] : null;
-  if (fromAt >= 0 && (!from || from.startsWith('--'))) throw new Error('--from needs a file made by scripts/extract_places.py');
-  const only = args.filter((a, i) => !a.startsWith('--') && (fromAt < 0 || i !== fromAt + 1));
-  const all = JSON.parse(await readFile(path.join(ROOT, 'data/cities.config.json'), 'utf8'));
+  const args = process.argv.slice(2), force = args.includes('--force'), values = new Set();
+  const option = (name) => {
+    const at = args.indexOf(name);
+    if (at < 0) return null;
+    if (!args[at + 1] || args[at + 1].startsWith('--')) throw new Error(`${name} needs a file made by scripts/extract_places.py`);
+    values.add(at + 1);
+    return args[at + 1];
+  };
+  const from = option('--from'), townsFile = option('--towns');
+  const only = args.filter((a, i) => !a.startsWith('--') && !values.has(i));
+
+  let { manual, auto, all } = await readCities();
+  if (townsFile) {
+    auto = autoCities(manual, parseExtract(await readFile(townsFile, 'utf8')));
+    await writeFile(path.join(ROOT, 'data/cities.auto.json'), serializeCities(auto));
+    all = [...manual, ...auto];
+    console.log(`Cities: ${manual.length} written by hand, ${auto.length} chosen automatically`);
+  }
   const unknown = only.filter((id) => !all.some((c) => c.id === id));
-  if (unknown.length) throw new Error(`Not in data/cities.config.json: ${unknown.join(', ')}`);
+  if (unknown.length) throw new Error(`Not in the city lists: ${unknown.join(', ')}`);
   const cities = all.filter((c) => !only.length || only.includes(c.id));
   await mkdir(path.join(ROOT, 'data/cities'), { recursive: true });
   const today = new Date().toISOString().slice(0, 10);
@@ -237,6 +313,14 @@ async function main() {
     console.log(`\nNot updated: ${names}`);
   }
   console.log(`Updated or confirmed: ${cities.length - todo.length} of ${cities.length}`);
+
+  // A town that dropped off the automatic list takes its pack with it.
+  if (townsFile) {
+    const known = new Set(all.map((c) => c.id + '.json'));
+    for (const f of await readdir(path.join(ROOT, 'data/cities'))) {
+      if (f.endsWith('.json') && !known.has(f)) { await unlink(path.join(ROOT, 'data/cities', f)); console.log(`Removed ${f}: no longer in the city list`); }
+    }
+  }
   if (todo.length === cities.length) process.exit(1);
 }
 

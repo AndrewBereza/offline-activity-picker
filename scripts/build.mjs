@@ -3,6 +3,7 @@
 // the service worker, the manifest and the icons. No dependencies.
 import { readFile, writeFile, mkdir, readdir, copyFile, rm } from 'node:fs/promises';
 import path from 'node:path';
+import { readCities } from './update-cities.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const at = (...p) => path.join(ROOT, ...p);
@@ -15,7 +16,7 @@ await mkdir(at('dist/cities'), { recursive: true });
 await mkdir(at('dist/icons'), { recursive: true });
 
 const activities = await json('data/activities.json');
-const config = await json('data/cities.config.json');
+const config = (await readCities()).all;
 const cities = [];
 for (const c of config) {
   let pack;

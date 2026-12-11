@@ -1,7 +1,7 @@
 // The elements below are invented test input in the shape Overpass returns. They are not real places.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { classify, buildPlaces, serialize, count, query, bbox, parseAnswer, parseExtract, inBox } from '../scripts/update-cities.mjs';
+import { classify, buildPlaces, serialize, count, query, bbox, parseAnswer, parseExtract, inBox, translit, slug, radiusFor, autoCities, serializeCities } from '../scripts/update-cities.mjs';
 
 const city = { id: 'testville', lat: 50, lon: 30, radius_km: 5 };
 const elements = [
@@ -68,6 +68,31 @@ test('a park mapped as a single point is left out', () => {
   const park = (type) => [{ type, lat: 50.001, lon: 30.001, tags: { leisure: 'park', name: 'Тестовий сквер' } }];
   assert.equal(count(buildPlaces(city, park('node'))), 0);
   assert.equal(count(buildPlaces(city, park('way'))), 1);
+});
+
+test('Ukrainian names become Latin ids', () => {
+  assert.equal(translit('Золотоноша'), 'Zolotonosha');
+  assert.equal(translit('Згурівка'), 'Zghurivka');
+  assert.equal(translit('Яготин'), 'Yahotyn');
+  assert.equal(translit('Кам’янець-Подільський'), 'Kamianets-Podilskyi');
+  assert.equal(slug(translit('Біла Церква')), 'bila-tserkva');
+  assert.deepEqual([15000, 27000, 60000, 150000, 300000].map(radiusFor), [3, 4, 5, 7, 9]);
+});
+
+test('automatic cities skip hand-written ones and tell namesakes apart', () => {
+  const manual = [{ id: 'mykolaiv', lat: 46.975, lon: 31.9946 }, { id: 'kyiv', lat: 50.4501, lon: 30.5234 }];
+  const town = (uk, en, lat, lon, region_uk, region_en) => ({ uk, en, lat, lon, population: 15000, region_uk, region_en });
+  const auto = autoCities(manual, [
+    town('Київ', 'Kyiv', 50.45, 30.5241, 'Київ', 'Kyiv'),
+    town('Миколаїв', 'Mykolaiv', 49.52, 23.98, 'Львівська область', 'Lviv Oblast'),
+    town('Тестоград', '', 49.78, 23.64, 'Львівська область', 'Lviv Oblast'),
+    town('Тестоград', '', 49.16, 26.57, 'Хмельницька область', ''),
+    town('Золотоноша', '', 49.6681, 32.0403, 'Черкаська область', 'Cherkasy Oblast')
+  ]);
+  assert.deepEqual(auto.map((c) => c.id), ['mykolaiv-lviv', 'testohrad-khmelnytska', 'testohrad-lviv', 'zolotonosha']);
+  assert.equal(auto[0].uk, 'Миколаїв (Львівська область)');
+  assert.deepEqual(auto[3], { id: 'zolotonosha', en: 'Zolotonosha', uk: 'Золотоноша', lat: 49.6681, lon: 32.0403, radius_km: 3 });
+  assert.deepEqual(JSON.parse(serializeCities(auto)), auto);
 });
 
 test('serialize round-trips', () => {

@@ -3,7 +3,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
-import { CATEGORIES } from './update-cities.mjs';
+import { CATEGORIES, readCities } from './update-cities.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const KINDS = ['make', 'move', 'explore', 'people', 'fix', 'calm', 'learn'];
@@ -85,11 +85,11 @@ export function checkPack(pack, name) {
 
 async function main() {
   const read = async (f) => JSON.parse(await readFile(path.join(ROOT, f), 'utf8'));
-  const acts = await read('data/activities.json'), cfg = await read('data/cities.config.json');
+  const acts = await read('data/activities.json'), cfg = (await readCities()).all;
   const errors = [...checkActivities(acts), ...checkCoverage(acts), ...checkCityConfig(cfg)];
   const files = (await readdir(path.join(ROOT, 'data/cities')).catch(() => [])).filter((f) => f.endsWith('.json'));
   for (const f of files) {
-    if (!cfg.some((c) => c.id + '.json' === f)) errors.push(`data/cities/${f}: no such city in cities.config.json`);
+    if (!cfg.some((c) => c.id + '.json' === f)) errors.push(`data/cities/${f}: no such city in cities.config.json or cities.auto.json`);
     errors.push(...checkPack(await read('data/cities/' + f), f));
   }
   if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
