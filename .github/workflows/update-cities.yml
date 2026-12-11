@@ -2,6 +2,10 @@ name: Update city packs
 
 # Rebuilds data/cities/*.json from OpenStreetMap and commits whatever changed, so the packs live in
 # the repository. Runs every Monday night and on demand from the Actions tab.
+#
+# By default it downloads the Ukraine extract from download.geofabrik.de and picks the places out
+# of it, which does not depend on any query server. The "overpass" source asks the public Overpass
+# servers instead; they are often too busy to answer.
 on:
   schedule:
     - cron: "17 3 * * 1"
@@ -11,6 +15,13 @@ on:
         description: "City ids separated by spaces. Leave empty for all."
         required: false
         default: ""
+      source:
+        description: "Where the data comes from"
+        type: choice
+        options:
+          - extract
+          - overpass
+        default: extract
 
 permissions:
   contents: write
@@ -28,10 +39,38 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - name: Query OpenStreetMap
+
+      - name: Download the OpenStreetMap extract for Ukraine
+        if: inputs.source != 'overpass'
+        run: |
+          url=$(node scripts/geofabrik-url.mjs ukraine)
+          echo "Downloading $url"
+          curl -fL --retry 3 --retry-delay 30 --no-progress-meter -o "$RUNNER_TEMP/ukraine.osm.pbf" "$url"
+          ls -lh "$RUNNER_TEMP/ukraine.osm.pbf"
+
+      - name: Pick the places out of the extract
+        if: inputs.source != 'overpass'
+        run: |
+          if python3 -m venv "$RUNNER_TEMP/venv" 2>/dev/null; then
+            PY="$RUNNER_TEMP/venv/bin/python"
+          else
+            PY=python3
+            export PIP_BREAK_SYSTEM_PACKAGES=1
+          fi
+          "$PY" -m pip install --quiet osmium
+          "$PY" scripts/extract_places.py "$RUNNER_TEMP/ukraine.osm.pbf" "$RUNNER_TEMP/places.jsonl"
+
+      - name: Build the city packs
         env:
           CITIES: ${{ inputs.cities }}
-        run: node scripts/update-cities.mjs $CITIES
+          SOURCE: ${{ inputs.source }}
+        run: |
+          if [ "$SOURCE" = "overpass" ]; then
+            node scripts/update-cities.mjs $CITIES
+          else
+            node scripts/update-cities.mjs --from "$RUNNER_TEMP/places.jsonl" $CITIES
+          fi
+
       - run: npm test
       - name: Commit changed packs
         run: |
@@ -42,7 +81,7 @@ jobs:
             echo "No changes."
           else
             git commit -m "Update city packs from OpenStreetMap"
-            # Other commits may have landed while the queries ran, so replay this one on top of them.
+            # Other commits may have landed while this ran, so replay this one on top of them.
             git pull --rebase origin "${GITHUB_REF_NAME}"
             git push
           fi

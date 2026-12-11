@@ -1,7 +1,7 @@
 // The elements below are invented test input in the shape Overpass returns. They are not real places.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { classify, buildPlaces, serialize, count, query, bbox, parseAnswer } from '../scripts/update-cities.mjs';
+import { classify, buildPlaces, serialize, count, query, bbox, parseAnswer, parseExtract, inBox } from '../scripts/update-cities.mjs';
 
 const city = { id: 'testville', lat: 50, lon: 30, radius_km: 5 };
 const elements = [
@@ -53,6 +53,21 @@ test('the query asks for a box around the city', () => {
   assert.ok(east - west > north - south, 'a degree of longitude is shorter than a degree of latitude at 50° north');
   assert.ok(query(city).includes(`[bbox:${south},${west},${north},${east}]`));
   assert.ok(query(city).startsWith('[out:json][timeout:60]'));
+});
+
+test('an extract file is read line by line and cut to the city box', () => {
+  const text = elements.map((el) => JSON.stringify({ type: el.type, lat: el.lat ?? el.center.lat, lon: el.lon ?? el.center.lon, tags: el.tags })).join('\n') + '\n\n';
+  const all = parseExtract(text);
+  assert.equal(all.length, elements.length);
+  const near = inBox(all, city);
+  assert.equal(near.length, elements.length - 1, 'the far library is outside the box');
+  assert.deepEqual(buildPlaces(city, near), buildPlaces(city, elements));
+});
+
+test('a park mapped as a single point is left out', () => {
+  const park = (type) => [{ type, lat: 50.001, lon: 30.001, tags: { leisure: 'park', name: 'Тестовий сквер' } }];
+  assert.equal(count(buildPlaces(city, park('node'))), 0);
+  assert.equal(count(buildPlaces(city, park('way'))), 1);
 });
 
 test('serialize round-trips', () => {

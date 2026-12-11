@@ -34,7 +34,9 @@ There is no back-end. Nothing about the visitor is sent anywhere.
 | `src/index.html` | The page: markup, styles, script and interface text. |
 | `src/sw.js`, `src/manifest.json`, `src/icons/` | Offline support and install metadata. |
 | `scripts/build.mjs` | Builds `dist/` with activities and fonts inlined into one `index.html`. |
-| `scripts/update-cities.mjs` | Queries OpenStreetMap and rewrites the city packs. |
+| `scripts/update-cities.mjs` | Rewrites the city packs, from an extract file or from the Overpass servers. |
+| `scripts/extract_places.py` | Picks the places out of a downloaded OpenStreetMap extract (needs `pip install osmium`). |
+| `scripts/geofabrik-url.mjs` | Finds the download address of the latest extract. |
 | `scripts/validate.mjs` | Checks the data files. |
 | `tests/` | Tests for the data and the city pack generator. |
 
@@ -63,7 +65,21 @@ A city appears in the page only once its pack exists, so run **Update city packs
 
 The generator keeps the old pack if OpenStreetMap returns nothing or less than half of what was there, so a bad response cannot empty a city.
 
-The data comes from the public Overpass servers, which are shared and often busy. The generator sends one small query per city, tries three servers in turn, and comes back to failed cities after two and then five minutes. Cities that still fail are listed in a warning on the run page; run the workflow again later with those city ids. The servers can be changed with the `OVERPASS_URL` environment variable.
+The workflow has two sources, chosen when you start it by hand:
+
+- **extract** (the default, and what the weekly run uses). It downloads the Ukraine extract from [download.geofabrik.de](https://download.geofabrik.de), picks the places out of it with `scripts/extract_places.py`, and builds every pack from that one file. It does not depend on any query server.
+- **overpass**. It asks the public Overpass servers, one small query per city. They are shared and often too busy to answer, so this is a fallback. Failed cities are retried after two and five minutes and then listed in a warning on the run page.
+
+To do the same on your own computer:
+
+```sh
+pip install osmium
+curl -L -o ukraine.osm.pbf "$(node scripts/geofabrik-url.mjs ukraine)"
+python scripts/extract_places.py ukraine.osm.pbf places.jsonl
+node scripts/update-cities.mjs --from places.jsonl
+```
+
+`npm run cities` without `--from` uses Overpass and needs nothing installed.
 
 Any other static host works too: publish the contents of `dist/`.
 

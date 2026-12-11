@@ -4,9 +4,12 @@
 //   node scripts/update-cities.mjs               all cities
 //   node scripts/update-cities.mjs lviv kyiv     only these
 //   node scripts/update-cities.mjs --force       write even if a pack shrinks a lot
+//   node scripts/update-cities.mjs --from places.jsonl [cities]
 //
-// The public Overpass servers are shared and often busy, so this script asks for little
-// (one small query per city), waits between requests, and comes back later to cities that failed.
+// There are two sources. CI uses --from: a file made by scripts/extract_places.py from a downloaded
+// OpenStreetMap extract, which does not depend on any query server. Without --from the script asks
+// the public Overpass servers. They are shared and often busy, so it asks for little (one small
+// query per city), waits between requests, and comes back later to cities that failed.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
@@ -92,6 +95,7 @@ export function buildPlaces(city, elements, max = MAX_PER_CATEGORY) {
   for (const el of elements || []) {
     const t = el.tags || {}, cat = classify(t);
     if (!cat) continue;
+    if (cat === 'park' && el.type === 'node') continue; // a park is an area; a lone point is usually a mapping leftover
     const lat = el.lat ?? el.center?.lat, lon = el.lon ?? el.center?.lon;
     if (typeof lat !== 'number' || typeof lon !== 'number') continue;
     if (city.radius_km && km(city, { lat, lon }) > city.radius_km) continue;
@@ -145,6 +149,15 @@ export function parseAnswer(status, text) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// For --from: every place in the extract, and the ones inside a city's box.
+export function parseExtract(text) {
+  return text.split('\n').filter((line) => line.trim()).map((line) => JSON.parse(line));
+}
+export function inBox(elements, city) {
+  const [south, west, north, east] = bbox(city);
+  return elements.filter((el) => el.lat >= south && el.lat <= north && el.lon >= west && el.lon <= east);
+}
+
 // One attempt per server, in order. The caller decides when to come back to a city that failed.
 async function overpass(q) {
   let last = new Error('no Overpass servers configured');
@@ -169,12 +182,12 @@ async function overpass(q) {
 }
 
 // Returns true when the city's pack is up to date afterwards.
-async function updateCity(city, { force, today }) {
+async function updateCity(city, { force, today, extract }) {
   const file = path.join(ROOT, 'data/cities', city.id + '.json');
   let old = null;
   try { old = JSON.parse(await readFile(file, 'utf8')); } catch {}
   try {
-    const { elements, host } = await overpass(query(city));
+    const { elements, host } = extract ? { elements: inBox(extract, city), host: 'extract' } : await overpass(query(city));
     const places = buildPlaces(city, elements);
     const n = count(places), before = count(old?.places);
     if (!n) throw new Error('no places returned');
@@ -190,24 +203,29 @@ async function updateCity(city, { force, today }) {
 }
 
 async function main() {
-  const args = process.argv.slice(2), force = args.includes('--force'), only = args.filter((a) => !a.startsWith('--'));
+  const args = process.argv.slice(2), force = args.includes('--force'), fromAt = args.indexOf('--from');
+  const from = fromAt >= 0 ? args[fromAt + 1] : null;
+  if (fromAt >= 0 && (!from || from.startsWith('--'))) throw new Error('--from needs a file made by scripts/extract_places.py');
+  const only = args.filter((a, i) => !a.startsWith('--') && (fromAt < 0 || i !== fromAt + 1));
   const all = JSON.parse(await readFile(path.join(ROOT, 'data/cities.config.json'), 'utf8'));
   const unknown = only.filter((id) => !all.some((c) => c.id === id));
   if (unknown.length) throw new Error(`Not in data/cities.config.json: ${unknown.join(', ')}`);
   const cities = all.filter((c) => !only.length || only.includes(c.id));
   await mkdir(path.join(ROOT, 'data/cities'), { recursive: true });
   const today = new Date().toISOString().slice(0, 10);
+  const extract = from ? parseExtract(await readFile(from, 'utf8')) : null;
+  if (extract) console.log(`Extract: ${extract.length} places in ${from}`);
 
   let todo = cities;
   for (let pass = 0; todo.length; pass++) {
     const failed = [];
     for (const [i, city] of todo.entries()) {
-      if (i) await sleep(5000);
-      console.log(`${city.id}: querying OpenStreetMap`);
-      if (!(await updateCity(city, { force, today }))) failed.push(city);
+      if (i && !extract) await sleep(5000);
+      console.log(`${city.id}: ${extract ? 'reading the extract' : 'querying OpenStreetMap'}`);
+      if (!(await updateCity(city, { force, today, extract }))) failed.push(city);
     }
     todo = failed;
-    if (!todo.length || pass >= RETRY_PAUSES_MS.length) break;
+    if (!todo.length || extract || pass >= RETRY_PAUSES_MS.length) break;
     console.log(`\n${todo.length} of ${cities.length} failed. Waiting ${RETRY_PAUSES_MS[pass] / 60000} minutes before trying them again.\n`);
     await sleep(RETRY_PAUSES_MS[pass]);
   }
@@ -215,7 +233,7 @@ async function main() {
   if (todo.length) {
     const names = todo.map((c) => c.id).join(' ');
     // Shows up as a warning on the workflow run page.
-    console.log(`::warning title=City packs not updated::${names}. The OpenStreetMap servers did not answer. Run the workflow again later with these city ids.`);
+    console.log(`::warning title=City packs not updated::${names}. ${extract ? 'See the log for the reason.' : 'The OpenStreetMap servers did not answer. Run the workflow again later with these city ids.'}`);
     console.log(`\nNot updated: ${names}`);
   }
   console.log(`Updated or confirmed: ${cities.length - todo.length} of ${cities.length}`);

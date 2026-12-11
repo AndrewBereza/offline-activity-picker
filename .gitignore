@@ -1,3 +1,6 @@
 dist/
 node_modules/
 .DS_Store
+*.osm.pbf
+places.jsonl
+__pycache__/
