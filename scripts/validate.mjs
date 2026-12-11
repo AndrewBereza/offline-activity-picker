@@ -56,6 +56,22 @@ export function checkCoverage(list) {
   return errors;
 }
 
+// A hobby is a path of at least three existing activities.
+export function checkHobbies(list, activities) {
+  const errors = [], ids = new Set(), known = new Set(activities.map((a) => a.id));
+  if (!Array.isArray(list)) return ['hobbies.json must be an array'];
+  for (const h of list) {
+    if (!h || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(h.id || '')) { errors.push('hobby id must be lowercase letters, digits and hyphens'); continue; }
+    if (ids.has(h.id)) errors.push(`${h.id}: duplicate hobby`);
+    ids.add(h.id);
+    if (!h.uk || typeof h.uk.title !== 'string' || !h.uk.title.trim()) errors.push(`${h.id}: missing uk.title`);
+    if (!Array.isArray(h.steps) || h.steps.length < 3) { errors.push(`${h.id}: needs at least three steps`); continue; }
+    if (new Set(h.steps).size !== h.steps.length) errors.push(`${h.id}: a step is listed twice`);
+    for (const step of h.steps) if (!known.has(step)) errors.push(`${h.id}: no activity called ${step}`);
+  }
+  return errors;
+}
+
 export function checkCityConfig(list) {
   const errors = [], ids = new Set();
   if (!Array.isArray(list)) return ['cities.config.json must be an array'];
@@ -86,14 +102,15 @@ export function checkPack(pack, name) {
 async function main() {
   const read = async (f) => JSON.parse(await readFile(path.join(ROOT, f), 'utf8'));
   const acts = await read('data/activities.json'), cfg = (await readCities()).all;
-  const errors = [...checkActivities(acts), ...checkCoverage(acts), ...checkCityConfig(cfg)];
+  const hobbies = await read('data/hobbies.json');
+  const errors = [...checkActivities(acts), ...checkCoverage(acts), ...checkHobbies(hobbies, acts), ...checkCityConfig(cfg)];
   const files = (await readdir(path.join(ROOT, 'data/cities')).catch(() => [])).filter((f) => f.endsWith('.json'));
   for (const f of files) {
     if (!cfg.some((c) => c.id + '.json' === f)) errors.push(`data/cities/${f}: no such city in cities.config.json or cities.auto.json`);
     errors.push(...checkPack(await read('data/cities/' + f), f));
   }
   if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-  console.log(`OK: ${acts.length} activities, ${cfg.length} cities configured, ${files.length} city packs`);
+  console.log(`OK: ${acts.length} activities, ${hobbies.length} hobbies, ${cfg.length} cities configured, ${files.length} city packs`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main().catch((e) => { console.error(e); process.exit(1); });

@@ -43,6 +43,19 @@ Then run `npm test`.
 - **It fits anyone.** Avoid anything that needs a particular city, season-specific gear most people lack, or a lot of money.
 - **Ukrainian text** speaks to one person in the informal "ти" form: «Напиши», «Візьми». Avoid wording that depends on the reader's gender, such as past-tense verbs about them («ти ходив»); rephrase instead («незнайомою вулицею»). A step that is plainly for the whole group may stay plural («Грайте до 11 очок»). Use the typographic apostrophe (’).
 
+## Add a hobby
+
+A hobby in `data/hobbies.json` is a title and an ordered list of activity ids:
+
+```json
+{ "id": "drawing", "uk": {"title": "Малювання"}, "en": {"title": "Drawing"}, "steps": ["draw-object", "street-sketch", "watercolour", "plein-air", "gallery"] }
+```
+
+- Use at least three steps, and put the easiest first: something that needs nothing bought and takes half an hour.
+- Each later step should ask a little more: more time, a tool, leaving the house, other people.
+- An activity may belong to more than one hobby.
+- Never remove or reorder steps lightly: visitors' progress is counted from the activities they have done.
+
 ## Translate or fix text
 
 Interface text is in the `L10N` object near the end of `src/index.html`. Activity text is in `data/activities.json`. Fix it in place and open a pull request.

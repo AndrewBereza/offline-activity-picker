@@ -37,6 +37,7 @@ put('__FONT_LATIN__', await font('sofia-sans-condensed-latin-700-normal.woff2'))
 put('__FONT_CYRILLIC__', await font('sofia-sans-condensed-cyrillic-700-normal.woff2'));
 put('/*__ACTIVITIES__*/[]', inline(activities));
 put('/*__CITIES__*/[]', inline(cities));
+put('/*__HOBBIES__*/[]', inline(await json('data/hobbies.json')));
 await writeFile(at('dist/index.html'), html);
 
 // The service worker gets a version made from the build, so a new deploy replaces the old cache.

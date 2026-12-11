@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { checkActivities, checkCoverage, checkCityConfig } from '../scripts/validate.mjs';
+import { checkActivities, checkCoverage, checkCityConfig, checkHobbies } from '../scripts/validate.mjs';
 
 const read = async (f) => JSON.parse(await readFile(new URL('../' + f, import.meta.url), 'utf8'));
 
@@ -27,4 +27,12 @@ test('city config is valid', async () => {
 test('the checker catches a broken activity', () => {
   const errors = checkActivities([{ id: 'Bad Id' }, { id: 'ok', kind: 'nope', time: [], who: 'x', where: 'z', energy: [9], cost: 5, needs: ['sun'], only: [], places: ['pub'], en: {}, uk: {} }]);
   assert.ok(errors.length > 8);
+});
+
+test('hobbies are paths through existing activities', async () => {
+  assert.deepEqual(checkHobbies(await read('data/hobbies.json'), await read('data/activities.json')), []);
+  const acts = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
+  assert.deepEqual(checkHobbies([{ id: 'ok', uk: { title: 'Тест' }, steps: ['a', 'b', 'c'] }], acts), []);
+  assert.deepEqual(checkHobbies([{ id: 'short', uk: { title: 'Тест' }, steps: ['a', 'b'] }], acts), ['short: needs at least three steps']);
+  assert.deepEqual(checkHobbies([{ id: 'ghost', uk: { title: 'Тест' }, steps: ['a', 'b', 'zzz'] }], acts), ['ghost: no activity called zzz']);
 });
