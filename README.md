@@ -8,7 +8,7 @@ English is switched off for now. The English interface text and the English acti
 
 ## What it does
 
-- **Six questions**: time, company, place, energy, budget, and what you feel like.
+- **Six questions**: time, company, place, energy, budget, and what you feel like, including «Згадати дитинство» for nostalgic activities. The audience is adults of thirty and over.
 - **Right now**: three switches for "dark outside", "bad weather" and "the power is out". Activities that cannot be done in those conditions are never suggested.
 - **Learns locally**: rating an activity makes similar ones more or less likely.
 - **Invite link**: a link that opens one specific activity, to send to the person you want to do it with.

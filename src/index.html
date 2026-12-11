@@ -128,6 +128,7 @@ select{width:100%;max-width:320px;padding:9px 12px;border:1.5px solid var(--line
         <label><input type="radio" name="mood" id="mood-people" value="people"><span>Побути з людьми</span></label>
         <label><input type="radio" name="mood" id="mood-rest" value="rest"><span>Відпочити</span></label>
         <label><input type="radio" name="mood" id="mood-learn" value="learn"><span>Чогось навчитися</span></label>
+        <label><input type="radio" name="mood" id="mood-nostalgia" value="nostalgia"><span>Згадати дитинство</span></label>
       </div>
     </fieldset>
     <fieldset class="now">
@@ -267,14 +268,16 @@ var A=/*__ACTIVITIES__*/[];
 var CITIES=/*__CITIES__*/[];
 // Languages offered on the page. Add 'en' to bring back the English version and the language switch.
 var LANGS=['uk'];
-var MOOD={any:null,make:['make','fix'],move:['move'],explore:['explore'],people:['people'],rest:['calm'],learn:['learn']};
+// A mood is either a list of kinds or, for 'tag', the activities that carry a tag with the mood's own name.
+var MOOD={any:null,make:['make','fix'],move:['move'],explore:['explore'],people:['people'],rest:['calm'],learn:['learn'],nostalgia:'tag'};
+function moodFits(a,m){var k=MOOD[m];if(!k)return true;if(k==='tag')return !!a.tags&&a.tags.indexOf(m)>=0;return k.indexOf(a.kind)>=0;}
 var L10N={
 en:{kind:{make:'Make',move:'Move',explore:'Explore',people:'People',fix:'Fix',calm:'Slow down',learn:'Learn'},
 likes:{make:'making things',move:'moving',explore:'exploring',people:'time with people',fix:'fixing things',calm:'slowing down',learn:'learning skills'},
 time:{1:'About 30 minutes',2:'1 to 2 hours',3:'Half a day'},cost:['Free','Small spend','Costs money'],place:{i:'At home',o:'Outside'},
 sign:'Way out',h1:'Something to do away from the screen',
 q:['How much time do you have?','Who is with you?','Where?','How much energy do you have?','Can you spend money?','What do you feel like?','Right now','Your city (optional)'],
-opts:['About 30 minutes','1 to 2 hours','Half a day','Just me','One other person','A group','Kids','At home','Outside','Either','Low','Medium','High','No, free only','A little','Yes','Anything','Make something','Move','See something new','Be with people','Rest','Learn something','It is dark outside','The weather is bad','The power is out'],
+opts:['About 30 minutes','1 to 2 hours','Half a day','Just me','One other person','A group','Kids','At home','Outside','Either','Low','Medium','High','No, free only','A little','Yes','Anything','Make something','Move','See something new','Be with people','Rest','Learn something','Remember childhood','It is dark outside','The weather is bad','The power is out'],
 cityNone:'No city',cityHint:'Adds real places to activities that need one. Choosing a city downloads its public list of places from this same site.',cityFail:'The list for this city could not be loaded.',
 placesH:'Where in {city}',morePlaces:'Other places',site:'Website',map:'Map',osm:'Places from OpenStreetMap, updated {date}.',
 unnamed:{viewpoint:'Viewpoint',table_tennis:'Table tennis table',park:'Park'},
@@ -294,7 +297,7 @@ likes:{make:'творчість і майстрування',move:'рух',explo
 time:{1:'Близько 30 хвилин',2:'1–2 години',3:'Пів дня'},cost:['Безкоштовно','Невеликі витрати','Потрібні гроші'],place:{i:'Удома',o:'Надворі'},
 sign:'Вихід',h1:'Шо робить?',
 q:['Скільки в тебе часу?','Хто з тобою?','Де?','Скільки в тебе сил?','Можеш витратити гроші?','Чого тобі зараз хочеться?','Просто зараз','Твоє місто (необов’язково)'],
-opts:['Близько 30 хвилин','1–2 години','Пів дня','Нікого','Ще одна людина','Компанія','Діти','Удома','Надворі','Байдуже','Мало','Середньо','Багато','Ні, лише безкоштовно','Трохи','Так','Будь-чого','Щось зробити руками','Порухатися','Побачити нове','Побути з людьми','Відпочити','Чогось навчитися','Надворі темно','Погана погода','Немає світла'],
+opts:['Близько 30 хвилин','1–2 години','Пів дня','Нікого','Ще одна людина','Компанія','Діти','Удома','Надворі','Байдуже','Мало','Середньо','Багато','Ні, лише безкоштовно','Трохи','Так','Будь-чого','Щось зробити руками','Порухатися','Побачити нове','Побути з людьми','Відпочити','Чогось навчитися','Згадати дитинство','Надворі темно','Погана погода','Немає світла'],
 cityNone:'Без міста',cityHint:'Додає справжні місця до занять, яким вони потрібні. Коли ти обираєш місто, сторінка завантажує його загальнодоступний список місць із цього ж сайту.',cityFail:'Не вдалося завантажити список для цього міста.',
 placesH:'Куди піти: {city}',morePlaces:'Інші місця',site:'Сайт',map:'Мапа',osm:'Місця з OpenStreetMap, оновлено {date}.',
 unnamed:{viewpoint:'Оглядовий майданчик',table_tennis:'Стіл для настільного тенісу',park:'Парк'},
@@ -346,7 +349,7 @@ function fits(a,s,r){
     if(s.where!=='any'&&a.where!==s.where)return false;
     if(a.cost>s.budget)return false;
   }
-  if(!r.mood&&MOOD[s.mood]&&!has(MOOD[s.mood],a.kind))return false;
+  if(!r.mood&&!moodFits(a,s.mood))return false;
   if(!r.time&&!has(a.time,s.time))return false;
   if(!r.energy&&!has(a.energy,s.energy))return false;
   return true;

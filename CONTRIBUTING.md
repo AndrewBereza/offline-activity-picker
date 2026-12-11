@@ -28,6 +28,7 @@ Copy an existing entry and change it:
 | `needs` | Any of `daylight`, `dry` (fair weather), `power` (mains electricity), `light` (good light, for sharp tools and fine work). |
 | `only` | `dark` or `rain`, for activities that make sense only then. Usually empty. |
 | `places` | City place categories to show, such as `library` or `park`. See the README for the list. |
+| `tags` | Optional. `["nostalgia"]` for things people remember from childhood; these appear under «Згадати дитинство». |
 | `uk` | `title`, `need` (what you need) and `first` (the first step). Required. |
 | `en` | The same three fields in English. Optional: the site is Ukrainian-only for now. |
 

@@ -15,7 +15,7 @@
     "uk": {"title":"Спечи хлібину","need":"Борошно, сухі дріжджі, сіль, вода й духовка.","first":"Змішай у мисці 500 г борошна, 350 мл теплої води, 7 г сухих дріжджів і 10 г солі. Накрий і залиш на годину."}
   },
   {
-    "id": "letter", "kind": "people", "time": [1,2], "who": "s", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "letter", "kind": "people", "time": [1,2], "who": "s", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Write a letter by hand","need":"Paper, a pen and an envelope.","first":"Write the name of someone you have not spoken to this year at the top of the page."},
     "uk": {"title":"Напиши листа від руки","need":"Папір, ручка й конверт.","first":"Угорі сторінки напиши ім’я людини, з якою цього року ще не було розмови."}
   },
@@ -25,7 +25,7 @@
     "uk": {"title":"Полагодь те, що зламане вже кілька місяців","need":"Інструменти, які в тебе вже є.","first":"Пройдися домом і зупинися біля першої речі, яка скрипить, хитається або протікає."}
   },
   {
-    "id": "table-game", "kind": "people", "time": [1,2,3], "who": "pgk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "table-game", "kind": "people", "time": [1,2,3], "who": "pgk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Play a board or card game","need":"A deck of cards or any game from the shelf.","first":"Set the game out on the table before you ask anyone. A game that is already set up is hard to refuse."},
     "uk": {"title":"Зіграй у настільну гру або в карти","need":"Колода карт або будь-яка гра з полиці.","first":"Розклади гру на столі ще до того, як когось кликати. Від уже розкладеної гри важко відмовитися."}
   },
@@ -85,7 +85,7 @@
     "uk": {"title":"Зроби колове тренування з власною вагою","need":"Два квадратні метри підлоги.","first":"5 присідань, 5 віджимань (можна з колін), планка на 20 секунд. Хвилина відпочинку. Повтори чотири рази."}
   },
   {
-    "id": "paper-planes", "kind": "make", "time": [1], "who": "spgk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "paper-planes", "kind": "make", "time": [1], "who": "spgk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Fold paper planes and race them","need":"A few sheets of paper.","first":"Fold three different designs. Throw each one three times and mark where the best one lands."},
     "uk": {"title":"Склади паперові літачки й влаштуй перегони","need":"Кілька аркушів паперу.","first":"Склади три різні моделі. Запусти кожну тричі й познач, де приземлилася найкраща."}
   },
@@ -105,7 +105,7 @@
     "uk": {"title":"Запроси когось на чай","need":"Чай і дві чашки.","first":"Постукай до сусідів або зателефонуй комусь із друзів і скажи: чай у мене за годину?"}
   },
   {
-    "id": "dumplings", "kind": "make", "time": [3], "who": "pgk", "where": "i", "energy": [2], "cost": 1, "needs": ["power"], "only": [], "places": [],
+    "id": "dumplings", "kind": "make", "time": [3], "who": "pgk", "where": "i", "energy": [2], "cost": 1, "needs": ["power"], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Make dumplings together","need":"Flour, water, salt and anything for a filling.","first":"One person makes the dough from 300 g flour, 150 ml warm water and a pinch of salt. The other makes a filling from what is in the fridge."},
     "uk": {"title":"Наліпи з кимось вареників","need":"Борошно, вода, сіль і будь-що для начинки.","first":"Хтось один замішує тісто з 300 г борошна, 150 мл теплої води й дрібки солі. Інший готує начинку з того, що є в холодильнику."}
   },
@@ -145,7 +145,7 @@
     "uk": {"title":"Змайструй невелику полицю","need":"Дошка, пилка, шурупи й два кронштейни.","first":"Виміряй місце, де полиця стала б у пригоді. Запиши ширину, перш ніж іти по дошку."}
   },
   {
-    "id": "salt-dough", "kind": "make", "time": [2], "who": "spk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "salt-dough", "kind": "make", "time": [2], "who": "spk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Model figures from salt dough","need":"Flour, salt and water.","first":"Mix 2 cups of flour, 1 cup of salt and 1 cup of water into a dough. Start with an animal."},
     "uk": {"title":"Зліпи фігурки із солоного тіста","need":"Борошно, сіль і вода.","first":"Заміси тісто з 2 склянок борошна, 1 склянки солі й 1 склянки води. Почни з якоїсь тварини."}
   },
@@ -190,7 +190,7 @@
     "uk": {"title":"Зроби перестановку в кімнаті","need":"Кімната й трохи терпіння.","first":"Спершу пересунь найбільші меблі. Усе інше стане на місця залежно від них."}
   },
   {
-    "id": "fort", "kind": "make", "time": [1,2], "who": "pk", "where": "i", "energy": [2], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "fort", "kind": "make", "time": [1,2], "who": "pk", "where": "i", "energy": [2], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Build a blanket fort","need":"Blankets, chairs and clothes pegs.","first":"Put two chairs back to back, a metre apart, and stretch the largest blanket between them."},
     "uk": {"title":"Збудуй халабуду з ковдр","need":"Ковдри, стільці й прищіпки.","first":"Постав два стільці спинками один до одного на відстані метра й натягни між ними найбільшу ковдру."}
   },
@@ -305,22 +305,22 @@
     "uk": {"title":"Опануй першу петлю гачком","need":"Гачок і клубок пряжі.","first":"Зроби на гачку початкову петлю. Двадцять разів протягни нитку крізь петлю, щоб вийшов ланцюжок."}
   },
   {
-    "id": "bracelet", "kind": "make", "time": [1,2], "who": "spk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "bracelet", "kind": "make", "time": [1,2], "who": "spk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Braid a bracelet from thread","need":"Three colours of thread or yarn and sticky tape.","first":"Cut three strands as long as your arm, knot them together at one end and tape the knot to the table. Braid until it fits your wrist."},
     "uk": {"title":"Сплети браслет із ниток","need":"Нитки або пряжа трьох кольорів і скотч.","first":"Відріж три нитки з руку завдовжки, зв’яжи їх вузлом з одного кінця й приклей вузол скотчем до столу. Плети косичку, доки не вистачить на зап’ястя."}
   },
   {
-    "id": "bird-feeder", "kind": "make", "time": [1,2], "who": "spk", "where": "i", "energy": [2], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "bird-feeder", "kind": "make", "time": [1,2], "who": "spk", "where": "i", "energy": [2], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Build a bird feeder","need":"An empty juice carton or plastic bottle, string and unsalted seeds.","first":"Cut a window in the side of the carton a few centimetres above the bottom. Hang it where you can see it from a window."},
     "uk": {"title":"Змайструй годівничку для птахів","need":"Порожній пакет від соку або пластикова пляшка, мотузка й несолоне насіння.","first":"Виріж у боковій стінці віконце за кілька сантиметрів від дна. Повісь годівничку там, де її видно з вікна."}
   },
   {
-    "id": "snowflakes", "kind": "make", "time": [1], "who": "spgk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "snowflakes", "kind": "make", "time": [1], "who": "spgk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Cut paper snowflakes","need":"Paper and scissors.","first":"Fold a square of paper in half three times to make a wedge. Cut notches out of every edge, then unfold."},
     "uk": {"title":"Виріж паперові сніжинки","need":"Папір і ножиці.","first":"Тричі склади паперовий квадрат навпіл, щоб вийшов клин. Повирізай зубчики з кожного краю й розгорни."}
   },
   {
-    "id": "old-photos", "kind": "calm", "time": [2], "who": "spg", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "old-photos", "kind": "calm", "time": [2], "who": "spg", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Sort a box of old printed photos","need":"A box or album of family photos and a pencil.","first":"Tip the photos out onto a table and sort them by decade. Write the names you know on the back in pencil."},
     "uk": {"title":"Розбери коробку старих фотографій","need":"Коробка або альбом із родинними фото й олівець.","first":"Висип фотографії на стіл і розклади за десятиліттями. На звороті олівцем підпиши імена, які знаєш."}
   },
@@ -360,17 +360,17 @@
     "uk": {"title":"Прорости насіння в банці","need":"Сочевиця, горох або пшениця, банка й шматок тканини.","first":"Замочи дві ложки насіння в банці на ніч. Від завтра промивай його й зливай воду двічі на день. За три дні паростки готові."}
   },
   {
-    "id": "green-onions", "kind": "make", "time": [1], "who": "sk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "green-onions", "kind": "make", "time": [1], "who": "sk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Grow green onions on the windowsill","need":"A few onions and jars of water.","first":"Stand each onion in the neck of a jar so that only the roots touch the water. Cut the first greens in about ten days."},
     "uk": {"title":"Вирости зелену цибулю на підвіконні","need":"Кілька цибулин і баночки з водою.","first":"Постав кожну цибулину в шийку банки так, щоб води торкалися лише корінці. Перше пір’я можна зрізати днів за десять."}
   },
   {
-    "id": "paper-boat", "kind": "make", "time": [1], "who": "spk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "paper-boat", "kind": "make", "time": [1], "who": "spk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Fold a paper boat and float it","need":"A sheet of paper and a bowl or bath of water.","first":"Fold the sheet in half and fold both top corners down to the middle. Fold the bottom strips up, one on each side: that is a hat. Open the hat and flatten it into a square, fold each bottom corner up to the top, open and flatten again, then pull the two top points apart."},
     "uk": {"title":"Склади паперовий кораблик і пусти його на воду","need":"Аркуш паперу й миска або ванна з водою.","first":"Склади аркуш навпіл і загни обидва верхні кути до середини. Відгорни нижні смужки вгору з обох боків: вийде шапка. Розкрий шапку й склади її у квадрат, загни нижні кути до верхнього з обох боків, знову розкрий у квадрат і розтягни два верхні кінчики в сторони."}
   },
   {
-    "id": "shadow-puppets", "kind": "make", "time": [1], "who": "pgk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "shadow-puppets", "kind": "make", "time": [1], "who": "pgk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Put on a shadow puppet show","need":"A torch and a blank wall.","first":"Darken the room and shine the torch at the wall. Start with a dog: palms together, thumbs up for ears, little finger down for the jaw."},
     "uk": {"title":"Влаштуй театр тіней","need":"Ліхтарик і порожня стіна.","first":"Затемни кімнату й спрямуй ліхтарик на стіну. Почни із собаки: долоні разом, великі пальці вгору замість вух, мізинець униз замість щелепи."}
   },
@@ -395,7 +395,7 @@
     "uk": {"title":"Постав виставу зі шкарпеткових ляльок","need":"Старі шкарпетки, ґудзики, фломастери й стіл, за яким можна сховатися.","first":"Зроби кожній шкарпетці двоє очей і дай ім’я. Домовтеся про перше речення історії, а решту вигадуйте на ходу."}
   },
   {
-    "id": "snowman", "kind": "make", "time": [1,2], "who": "pgk", "where": "o", "energy": [2], "cost": 0, "needs": ["daylight"], "only": [], "places": [],
+    "id": "snowman", "kind": "make", "time": [1,2], "who": "pgk", "where": "o", "energy": [2], "cost": 0, "needs": ["daylight"], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Build a snowman","need":"Wet snow and gloves.","first":"Pack a snowball in your hands and roll it until it is too heavy to push. That is the base."},
     "uk": {"title":"Зліпи сніговика","need":"Мокрий сніг і рукавиці.","first":"Зліпи в руках сніжку й коти її, доки стане заважкою. Це основа."}
   },
@@ -405,7 +405,7 @@
     "uk": {"title":"Годину ходи швидким кроком","need":"Зручне взуття.","first":"Іди від дому 30 хвилин у такому темпі, щоб розмовляти було трохи важко. Потім розвернися."}
   },
   {
-    "id": "jump-rope", "kind": "move", "time": [1], "who": "sk", "where": "o", "energy": [3], "cost": 0, "needs": ["dry"], "only": [], "places": [],
+    "id": "jump-rope", "kind": "move", "time": [1], "who": "sk", "where": "o", "energy": [3], "cost": 0, "needs": ["dry"], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Skip rope","need":"A skipping rope.","first":"Jump for 30 seconds, rest for 30 seconds. Do ten rounds."},
     "uk": {"title":"Пострибай на скакалці","need":"Скакалка.","first":"Стрибай 30 секунд, відпочивай 30 секунд. Зроби десять підходів."}
   },
@@ -415,12 +415,12 @@
     "uk": {"title":"Влаштуй змагання «стільчик біля стіни»","need":"Стіна й годинник.","first":"Сядь спиною до стіни так, щоб коліна були зігнуті під прямим кутом, і засічи, скільки протримаєшся. Найкраща з трьох спроб."}
   },
   {
-    "id": "ice-skate", "kind": "move", "time": [2], "who": "spgk", "where": "o", "energy": [2,3], "cost": 1, "needs": [], "only": [], "places": ["ice_rink"],
+    "id": "ice-skate", "kind": "move", "time": [2], "who": "spgk", "where": "o", "energy": [2,3], "cost": 1, "needs": [], "only": [], "places": ["ice_rink"], "tags": ["nostalgia"],
     "en": {"title":"Go ice skating","need":"A rink. Skates can usually be rented there.","first":"Lace the skates tighter than feels necessary. Do your first lap along the barrier."},
     "uk": {"title":"Покатайся на ковзанах","need":"Ковзанка. Ковзани зазвичай можна взяти напрокат на місці.","first":"Зашнуруй ковзани тугіше, ніж здається потрібним. Перше коло проїдь уздовж борту."}
   },
   {
-    "id": "sledging", "kind": "move", "time": [2], "who": "spgk", "where": "o", "energy": [2,3], "cost": 0, "needs": ["daylight"], "only": [], "places": [],
+    "id": "sledging", "kind": "move", "time": [2], "who": "spgk", "where": "o", "energy": [2,3], "cost": 0, "needs": ["daylight"], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Go sledging","need":"Snow, a hill and a sled.","first":"Choose a slope that ends in open, flat ground, far from roads and trees. Walk it once before the first ride."},
     "uk": {"title":"Покатайся на санчатах","need":"Сніг, гірка й санчата.","first":"Обери схил, який закінчується рівним відкритим місцем далеко від доріг і дерев. Перед першим спуском пройди його пішки."}
   },
@@ -440,7 +440,7 @@
     "uk": {"title":"Розімнися після дня за столом","need":"Дверний отвір.","first":"Стань у дверях, обіприся передпліччями на одвірки й нахилися вперед на 30 секунд. Потім зроби 10 повільних обертів плечима й 10 присідань."}
   },
   {
-    "id": "hide-seek", "kind": "move", "time": [1], "who": "gk", "where": "i", "energy": [2,3], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "hide-seek", "kind": "move", "time": [1], "who": "gk", "where": "i", "energy": [2,3], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Play hide and seek","need":"A home with a few good hiding places.","first":"Agree which rooms are out of bounds. The seeker counts to thirty out loud."},
     "uk": {"title":"Пограй у хованки","need":"Дім із кількома добрими схованками.","first":"Домовтеся, у які кімнати заходити не можна. Той, хто шукає, уголос рахує до тридцяти."}
   },
@@ -450,12 +450,12 @@
     "uk": {"title":"Зіграй у волейбол повітряною кулькою","need":"Повітряна кулька й мотузка.","first":"Натягни мотузку між двома стільцями замість сітки. Грайте до десяти очок. Кулька не повинна торкатися підлоги."}
   },
   {
-    "id": "hopscotch", "kind": "move", "time": [1], "who": "pk", "where": "o", "energy": [2], "cost": 1, "needs": ["daylight","dry"], "only": [], "places": [],
+    "id": "hopscotch", "kind": "move", "time": [1], "who": "pk", "where": "o", "energy": [2], "cost": 1, "needs": ["daylight","dry"], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Draw and play hopscotch","need":"A piece of chalk and a small stone.","first":"Draw eight numbered squares on the pavement. Throw the stone onto square one and hop over it."},
     "uk": {"title":"Намалюй класики й пострибай","need":"Шматок крейди й камінець.","first":"Намалюй на асфальті вісім пронумерованих клітинок. Кинь камінець на першу й перестрибни через неї."}
   },
   {
-    "id": "kite", "kind": "move", "time": [2], "who": "spgk", "where": "o", "energy": [2], "cost": 1, "needs": ["daylight","dry"], "only": [], "places": [],
+    "id": "kite", "kind": "move", "time": [2], "who": "spgk", "where": "o", "energy": [2], "cost": 1, "needs": ["daylight","dry"], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Fly a kite","need":"A kite and a windy day.","first":"Find an open field far from power lines and trees. Stand with your back to the wind and let the line out slowly."},
     "uk": {"title":"Запусти повітряного змія","need":"Повітряний змій і вітряний день.","first":"Знайди відкрите поле далеко від ліній електропередач і дерев. Стань спиною до вітру й повільно відпускай мотузку."}
   },
@@ -540,12 +540,12 @@
     "uk": {"title":"Знайди три сузір’я","need":"Ясна ніч.","first":"Знайди Великий Віз. Проведи лінію через дві крайні зорі його ковша вгору до Полярної зорі."}
   },
   {
-    "id": "family-recipe", "kind": "people", "time": [2,3], "who": "p", "where": "i", "energy": [1,2], "cost": 0, "needs": ["power"], "only": [], "places": [],
+    "id": "family-recipe", "kind": "people", "time": [2,3], "who": "p", "where": "i", "energy": [1,2], "cost": 0, "needs": ["power"], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Cook a family recipe with an older relative","need":"A relative, their kitchen and a notebook.","first":"Ask which dish they would be sad to see forgotten. Write it down in their words while they cook."},
     "uk": {"title":"Приготуй родинну страву зі старшим родичем","need":"Хтось із рідних, їхня кухня й блокнот.","first":"Спитай, яку страву їм було б шкода втратити. Записуй рецепт їхніми словами, поки вони готують."}
   },
   {
-    "id": "childhood-talk", "kind": "people", "time": [1,2], "who": "pg", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "childhood-talk", "kind": "people", "time": [1,2], "who": "pg", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Ask an older relative about their childhood","need":"Time and a cup of tea.","first":"Start with one question: what did your street look like when you were ten?"},
     "uk": {"title":"Розпитай старшого родича про дитинство","need":"Час і чашка чаю.","first":"Почни з одного запитання: якою була їхня вулиця, коли їм було десять?"}
   },
@@ -555,12 +555,12 @@
     "uk": {"title":"Обміняйся книжками з друзями","need":"Три книжки, які тобі не шкода позичити.","first":"Віднеси ці три книжки комусь із друзів і повернися додому з трьома чужими."}
   },
   {
-    "id": "charades", "kind": "people", "time": [1,2], "who": "gk", "where": "i", "energy": [2], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "charades", "kind": "people", "time": [1,2], "who": "gk", "where": "i", "energy": [2], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Play charades","need":"Paper, a pen and a bowl.","first":"Everyone writes five words on scraps of paper, folds them and mixes them in the bowl. No talking while you act."},
     "uk": {"title":"Зіграй у «Крокодила»","need":"Папір, ручка й миска.","first":"Кожен пише п’ять слів на клаптиках паперу, згортає й кидає в миску. Показувати треба мовчки."}
   },
   {
-    "id": "sing", "kind": "people", "time": [1], "who": "pgk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "sing", "kind": "people", "time": [1], "who": "pgk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Sing together","need":"Voices. A guitar helps, but is not needed.","first":"Each person names one song that everyone knows. Start with the easiest one."},
     "uk": {"title":"Поспівай із кимось разом","need":"Голоси. Гітара допоможе, але без неї теж можна.","first":"Кожен називає одну пісню, яку знають усі. Почніть із найпростішої."}
   },
@@ -570,7 +570,7 @@
     "uk": {"title":"Влаштуй вечір настільних ігор","need":"Стіл і щось попити.","first":"Запроси трьох людей і попроси кожного принести одну гру й одну закуску."}
   },
   {
-    "id": "postcard", "kind": "people", "time": [1], "who": "sk", "where": "o", "energy": [1], "cost": 1, "needs": [], "only": [], "places": [],
+    "id": "postcard", "kind": "people", "time": [1], "who": "sk", "where": "o", "energy": [1], "cost": 1, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Send a postcard","need":"A postcard, a stamp and an address.","first":"Buy the card at a post office, write it at the counter and post it before you leave."},
     "uk": {"title":"Надішли листівку","need":"Листівка, марка й адреса.","first":"Купи листівку на пошті, підпиши її просто біля стійки й відправ, перш ніж вийти."}
   },
@@ -580,7 +580,7 @@
     "uk": {"title":"Допоможи сусідам із якоюсь справою","need":"Сусіди, яким не завадить допомога.","first":"Постукай до старших сусідів і спитай, чи не треба чогось купити або принести."}
   },
   {
-    "id": "chess", "kind": "people", "time": [1,2], "who": "pk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "chess", "kind": "people", "time": [1,2], "who": "pk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Play chess or draughts on a real board","need":"A board and pieces.","first":"Set up the board. Whoever loses sets up the pieces for the next game."},
     "uk": {"title":"Зіграй у шахи або шашки на справжній дошці","need":"Дошка й фігури.","first":"Розстав фігури. Хто програв, той розставляє їх на наступну партію."}
   },
@@ -600,7 +600,7 @@
     "uk": {"title":"Влаштуй вечір історій при ліхтарику","need":"Ліхтарик і ковдри.","first":"Вимкни світло. Хто тримає ліхтарик, той розповідає, а на найцікавішому місці передає його далі."}
   },
   {
-    "id": "family-tree", "kind": "people", "time": [2], "who": "spk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "family-tree", "kind": "people", "time": [2], "who": "spk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Draw your family tree","need":"A large sheet of paper and a pencil.","first":"Put yourself at the bottom, then parents, then grandparents. Put a question mark by every name you are unsure of and ask a relative."},
     "uk": {"title":"Намалюй родинне дерево","need":"Великий аркуш паперу й олівець.","first":"Унизу напиши себе, вище батьків, ще вище бабусь і дідусів. Біля кожного імені, у якому є сумнів, постав знак питання й розпитай рідних."}
   },
@@ -680,7 +680,7 @@
     "uk": {"title":"Розфарбуй візерунок із кіл","need":"Папір, чашка й кольорові олівці.","first":"Обводь чашку знову й знову, доки аркуш не заповниться колами, що перетинаються. Кожен шматочок фарбуй іншим кольором, ніж сусідні."}
   },
   {
-    "id": "solitaire", "kind": "calm", "time": [1], "who": "s", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "solitaire", "kind": "calm", "time": [1], "who": "s", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Play solitaire with real cards","need":"A deck of cards.","first":"Deal seven piles: one card in the first, two in the second, up to seven. Turn the top card of each pile face up."},
     "uk": {"title":"Розклади пасьянс справжніми картами","need":"Колода карт.","first":"Розклади сім стосів: одна карта в першому, дві в другому й так до семи. Верхню карту кожного стосу переверни догори."}
   },
@@ -700,17 +700,17 @@
     "uk": {"title":"Запиши двадцять справ, які хочеш зробити цього року","need":"Папір і ручка.","first":"Пиши швидко й не оцінюй. Обведи ту справу, яку можна почати вже цього тижня."}
   },
   {
-    "id": "childhood-book", "kind": "calm", "time": [2,3], "who": "sk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "childhood-book", "kind": "calm", "time": [2,3], "who": "sk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Reread a book you loved as a child","need":"The book, from your shelf or the library.","first":"Read the first chapter aloud, the way it was once read to you."},
     "uk": {"title":"Перечитай улюблену книжку дитинства","need":"Ця книжка з твоєї полиці або з бібліотеки.","first":"Перший розділ прочитай уголос, так, як колись читали тобі."}
   },
   {
-    "id": "crossword", "kind": "calm", "time": [1], "who": "sp", "where": "i", "energy": [1], "cost": 1, "needs": [], "only": [], "places": [],
+    "id": "crossword", "kind": "calm", "time": [1], "who": "sp", "where": "i", "energy": [1], "cost": 1, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Solve a paper crossword","need":"A newspaper or puzzle book and a pencil.","first":"Fill in every answer you are sure of first. Then work only from letters you already have."},
     "uk": {"title":"Розв’яжи паперовий кросворд","need":"Газета або збірка кросвордів і олівець.","first":"Спершу впиши всі відповіді, у яких не сумніваєшся. Далі відштовхуйся лише від літер, які вже є."}
   },
   {
-    "id": "card-house", "kind": "calm", "time": [1], "who": "spk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "card-house", "kind": "calm", "time": [1], "who": "spk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "en": {"title":"Build a house of cards","need":"A deck of cards and a steady table.","first":"Lean two cards together into a tent. Build a second tent beside it and lay a card across the two tops."},
     "uk": {"title":"Збудуй картковий будиночок","need":"Колода карт і стійкий стіл.","first":"Зіпри дві карти одна на одну «наметом». Поруч постав другий «намет» і поклади карту зверху на обидва."}
   },
@@ -760,7 +760,7 @@
     "uk": {"title":"Сходи на публічну лекцію","need":"Бібліотека, музей або культурний центр неподалік.","first":"Прочитай дошку оголошень у найближчій бібліотеці. Піди на першу лекцію на тему, про яку нічого не знаєш."}
   },
   {
-    "id": "forgotten-box", "kind": "explore", "time": [1,2], "who": "spk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "forgotten-box", "kind": "explore", "time": [1,2], "who": "spk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "uk": {"title":"Зазирни в коробку, яку давно не відкривали","need":"Антресолі, комора або шафа із забутими коробками.","first":"Дістань одну коробку й викладай речі по одній. Про кожну спробуй згадати, звідки вона взялася."}
   },
   {
@@ -776,7 +776,7 @@
     "uk": {"title":"Дізнайся історію свого будинку","need":"Сусіди, які живуть тут найдовше.","first":"Постукай до найстарших сусідів і спитай, що було на цьому місці раніше й хто жив у твоїй квартирі."}
   },
   {
-    "id": "family-archive", "kind": "explore", "time": [2,3], "who": "spgk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "family-archive", "kind": "explore", "time": [2,3], "who": "spgk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "uk": {"title":"Переглянь родинний архів","need":"Папка або шухляда зі старими документами, листами й листівками.","first":"Розклади все на столі за роками. Відклади одну річ, про яку хочеш розпитати рідних."}
   },
   {
@@ -788,7 +788,7 @@
     "uk": {"title":"Влаштуй домашній музей","need":"Десять цікавих речей з усього дому, папірці й ручка.","first":"Кожен приносить кілька речей з історією. Напишіть до кожної табличку й проведіть одне одному екскурсію."}
   },
   {
-    "id": "radio-dial", "kind": "explore", "time": [1,2], "who": "sp", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "radio-dial", "kind": "explore", "time": [1,2], "who": "sp", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "uk": {"title":"Покрути ручку радіоприймача","need":"Радіоприймач із ручним налаштуванням.","first":"Повільно пройди весь діапазон від краю до краю. Зупиняйся на кожній станції хоча б на хвилину, навіть якщо не розумієш мови."}
   },
   {
@@ -804,7 +804,7 @@
     "uk": {"title":"Влаштуй домашню вікторину","need":"Папір, ручки й миска.","first":"Кожен пише п’ять запитань про те, на чому знається найкраще. Складіть їх у миску й тягніть по черзі."}
   },
   {
-    "id": "tongue-twisters", "kind": "learn", "time": [1], "who": "pgk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "tongue-twisters", "kind": "learn", "time": [1], "who": "pgk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "uk": {"title":"Влаштуй змагання зі скоромовок","need":"Кілька скоромовок, які хтось пам’ятає з дитинства.","first":"Кожен пригадує одну скоромовку й учить інших. Перемагає той, хто тричі поспіль скаже її без помилки."}
   },
   {
@@ -856,11 +856,11 @@
     "uk": {"title":"Навчися чеканити м’яч","need":"Футбольний м’яч.","first":"Підкинь м’яч руками, відбий ногою один раз і злови. Коли вийде десять разів поспіль, відбивай двічі."}
   },
   {
-    "id": "stone-skip", "kind": "learn", "time": [1,2], "who": "spgk", "where": "o", "energy": [2], "cost": 0, "needs": ["daylight","dry"], "only": [], "places": [],
+    "id": "stone-skip", "kind": "learn", "time": [1,2], "who": "spgk", "where": "o", "energy": [2], "cost": 0, "needs": ["daylight","dry"], "only": [], "places": [], "tags": ["nostalgia"],
     "uk": {"title":"Навчися пускати «жабки» по воді","need":"Міський ставок або тиха річка й пласкі камінці.","first":"Обери камінець завбільшки з пів долоні. Кидай низько, майже паралельно воді, і закручуй його вказівним пальцем."}
   },
   {
-    "id": "grass-whistle", "kind": "learn", "time": [1], "who": "pk", "where": "o", "energy": [1], "cost": 0, "needs": ["daylight","dry"], "only": [], "places": [],
+    "id": "grass-whistle", "kind": "learn", "time": [1], "who": "pk", "where": "o", "energy": [1], "cost": 0, "needs": ["daylight","dry"], "only": [], "places": [], "tags": ["nostalgia"],
     "uk": {"title":"Навчися свистіти на травинці","need":"Широка травинка.","first":"Затисни травинку між великими пальцями обох рук так, щоб вона була натягнута, і сильно дмухни в щілину між пальцями."}
   },
   {
@@ -876,7 +876,7 @@
     "uk": {"title":"Посади квіти або дерево у дворі","need":"Лопата, саджанець або цибулини й вода.","first":"Домовся із сусідами про місце. Викопай яму вдвічі ширшу за коріння."}
   },
   {
-    "id": "snow-fort", "kind": "make", "time": [2,3], "who": "pgk", "where": "o", "energy": [3], "cost": 0, "needs": ["daylight"], "only": [], "places": [],
+    "id": "snow-fort", "kind": "make", "time": [2,3], "who": "pgk", "where": "o", "energy": [3], "cost": 0, "needs": ["daylight"], "only": [], "places": [], "tags": ["nostalgia"],
     "uk": {"title":"Збудуй снігову фортецю","need":"Багато мокрого снігу й відро.","first":"Набивай сніг у відро й викладай «цеглини» півколом. Другий ряд клади зі зсувом, як справжню кладку."}
   },
   {
@@ -896,11 +896,11 @@
     "uk": {"title":"Зроби подарунок власноруч","need":"Те, що вмієш робити руками, і людина, яку хочеться порадувати.","first":"Спершу обери людину, а не річ. Запиши три речі, які вона любить, і зроби щось під одну з них."}
   },
   {
-    "id": "tree-decorations", "kind": "make", "time": [1,2], "who": "spgk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "tree-decorations", "kind": "make", "time": [1,2], "who": "spgk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "uk": {"title":"Зроби ялинкові прикраси","need":"Кольоровий папір, ножиці, клей і нитка.","first":"Виріж вісім однакових кіл і склади кожне навпіл. Склей їх половинками одне до одного, щоб вийшла куля, і вклей усередину петельку з нитки."}
   },
   {
-    "id": "handmade-cards", "kind": "make", "time": [1,2], "who": "spk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "handmade-cards", "kind": "make", "time": [1,2], "who": "spk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "uk": {"title":"Намалюй листівки власноруч","need":"Цупкий папір, олівці або фарби.","first":"Склади аркуш навпіл. На обкладинці намалюй одну просту річ, а всередині напиши два речення від руки."}
   },
   {
@@ -960,7 +960,7 @@
     "uk": {"title":"Проведи домашній турнір","need":"Аркуш для турнірної таблиці й каструля.","first":"Обери три змагання: армреслінг, хто довше простоїть на одній нозі, хто точніше кине шкарпетку в каструлю. Записуй очки на аркуші."}
   },
   {
-    "id": "yard-games", "kind": "people", "time": [1,2], "who": "gk", "where": "o", "energy": [2,3], "cost": 0, "needs": ["daylight","dry"], "only": [], "places": [],
+    "id": "yard-games", "kind": "people", "time": [1,2], "who": "gk", "where": "o", "energy": [2,3], "cost": 0, "needs": ["daylight","dry"], "only": [], "places": [], "tags": ["nostalgia"],
     "uk": {"title":"Згадай дворову гру й збери на неї людей","need":"М’яч, скакалка або резинка й кілька охочих.","first":"Обери гру з дитинства: вибивного, квача чи резинки. Поясни правила за хвилину й починай із трьома гравцями, решта підтягнеться."}
   },
   {
@@ -1000,7 +1000,187 @@
     "uk": {"title":"Послухай цілий альбом із заплющеними очима","need":"Програвач, радіо або колонка й місце, де можна лягти.","first":"Увімкни альбом від першої пісні до останньої, ляж на підлогу й нічого не роби, доки він не скінчиться."}
   },
   {
-    "id": "collection", "kind": "calm", "time": [1,2], "who": "sk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [],
+    "id": "collection", "kind": "calm", "time": [1,2], "who": "sk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
     "uk": {"title":"Наведи лад у своїй колекції","need":"Монети, значки, листівки чи камінці, які лежать купою.","first":"Розклади все на столі й посортуй за однією ознакою: роком, кольором чи країною."}
+  },
+  {
+    "id": "sea-battle", "kind": "people", "time": [1,2], "who": "pk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Зіграй у «Морський бій» на папері","need":"Два аркуші в клітинку й ручки.","first":"Кожен малює два поля 10 на 10 і розставляє кораблі: один на чотири клітинки, два на три, три на дві й чотири на одну. Стріляйте по черзі, називаючи клітинку: «Б-4»."}
+  },
+  {
+    "id": "dots-game", "kind": "people", "time": [1,2], "who": "pk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Зіграй у «Точки»","need":"Аркуш у клітинку й дві ручки різного кольору.","first":"По черзі ставте точки на перетинах ліній. Хто замкне свої точки навколо чужих, той забирає оточені. Перемагає той, хто оточить більше."}
+  },
+  {
+    "id": "balda", "kind": "learn", "time": [1,2], "who": "pgk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Зіграй у «Балду»","need":"Аркуш у клітинку й ручка.","first":"Намалюй поле 5 на 5 і впиши в середній рядок слово з п’яти літер. По черзі додавайте по одній літері так, щоб утворилося нове слово. Довше слово приносить більше очок."}
+  },
+  {
+    "id": "long-word", "kind": "learn", "time": [1], "who": "spgk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Склади якнайбільше слів з одного довгого","need":"Папір, ручка й годинник.","first":"Напиши довге слово, наприклад «електростанція». За десять хвилин склади з його літер якнайбільше коротших слів. У компанії перемагає найдовший список."}
+  },
+  {
+    "id": "cities-game", "kind": "people", "time": [1], "who": "pgk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Зіграй у «Міста»","need":"Двоє чи більше гравців.","first":"Перший називає місто, наступний називає місто на його останню літеру. Повторюватися не можна. Хто думає довше ніж пів хвилини, вибуває."}
+  },
+  {
+    "id": "broken-phone", "kind": "people", "time": [1], "who": "gk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Зіграй у «Зіпсований телефон»","need":"П’ятеро чи більше людей.","first":"Сядьте в ряд. Перший шепоче сусідові довге речення, той передає далі, як почув. Останній каже його вголос."}
+  },
+  {
+    "id": "durak", "kind": "people", "time": [1,2], "who": "pg", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Зіграй у «Дурня»","need":"Колода з 36 карт.","first":"Роздай по шість карт і відкрий козир. Перший хід за тим, у кого найменший козир."}
+  },
+  {
+    "id": "domino-lotto", "kind": "people", "time": [1,2], "who": "pgk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Зіграй у доміно або лото","need":"Коробка доміно чи лото з антресолей.","first":"У доміно перемішай кісточки долілиць і роздай по сім. У лото один дістає бочечки з мішечка й називає числа, решта закриває їх на картках."}
+  },
+  {
+    "id": "flick-checkers", "kind": "people", "time": [1], "who": "pk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Позбивай шашки щиглями","need":"Шашкова дошка й шашки.","first":"Розставте шашки в один ряд на протилежних краях дошки. По черзі щиглем збивайте чужі шашки своїми. Програє той, у кого не лишилося жодної."}
+  },
+  {
+    "id": "rubik", "kind": "learn", "time": [1,2], "who": "s", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Склади одну грань кубика Рубіка","need":"Кубик Рубіка.","first":"Обери колір за центральним квадратиком. Спершу збери навколо нього «хрест» із чотирьох бокових кубиків, а потім постав на місце кути."}
+  },
+  {
+    "id": "paper-fortune", "kind": "make", "time": [1], "who": "spk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Склади паперову «ворожку»","need":"Квадратний аркуш і фломастери.","first":"Загни всі чотири кути до центру, переверни й знову загни чотири кути до центру. Склади навпіл, просунь пальці під чотири кишеньки й напиши всередині вісім передбачень."}
+  },
+  {
+    "id": "paper-chain", "kind": "make", "time": [1,2], "who": "spgk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Склей паперову гірлянду-ланцюжок","need":"Кольоровий папір, ножиці й клей.","first":"Наріж смужки завширшки з палець. Першу склей кільцем, кожну наступну просувай у попереднє кільце й теж склеюй."}
+  },
+  {
+    "id": "flipbook", "kind": "make", "time": [1,2], "who": "sk", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Намалюй мультик на кутиках блокнота","need":"Блокнот і ручка.","first":"На останній сторінці намалюй у кутику чоловічка. На кожній попередній малюй його трохи інакше, а потім швидко прогортай сторінки."}
+  },
+  {
+    "id": "window-trace", "kind": "make", "time": [1], "who": "sk", "where": "i", "energy": [1], "cost": 0, "needs": ["daylight"], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Перемалюй картинку через віконне скло","need":"Картинка, чистий аркуш і олівець.","first":"Приклади картинку до вікна, накрий аркушем і обведи лінії, які просвічуються. Розфарбуй уже за столом."}
+  },
+  {
+    "id": "cup-phone", "kind": "learn", "time": [1], "who": "pk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Зроби телефон із двох стаканчиків","need":"Два паперові стаканчики, голка й кілька метрів нитки.","first":"Проколи денця, просунь нитку й зав’яжи вузлики всередині. Розійдіться, щоб нитка натяглася: один говорить у стаканчик, другий слухає."}
+  },
+  {
+    "id": "bubbles", "kind": "make", "time": [1], "who": "spk", "where": "o", "energy": [1,2], "cost": 0, "needs": ["dry"], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Зроби мильні бульбашки","need":"Пів склянки води, дві ложки засобу для посуду, ложечка цукру й соломинка.","first":"Розмішай усе в склянці й дай постояти десять хвилин. Розріж кінчик соломинки на чотири пелюстки й відігни їх."}
+  },
+  {
+    "id": "sun-bunny", "kind": "calm", "time": [1], "who": "spk", "where": "i", "energy": [1], "cost": 0, "needs": ["daylight"], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Пускай сонячних зайчиків","need":"Дзеркальце й сонячне вікно.","first":"Упіймай дзеркальцем промінь і спрямуй його на стіну. Якщо вдома є кіт, він долучиться."}
+  },
+  {
+    "id": "secret", "kind": "make", "time": [1], "who": "spk", "where": "o", "energy": [1,2], "cost": 0, "needs": ["daylight","dry"], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Зроби «секретик»","need":"Кольорові фантики, пелюстки чи намистини й прозора пластикова кришечка.","first":"Викопай під деревом ямку завглибшки з палець, виклади на дно візерунок, накрий кришечкою й присип землею. Залиш маленьке віконце й запам’ятай місце."}
+  },
+  {
+    "id": "rezynky", "kind": "move", "time": [1,2], "who": "pgk", "where": "o", "energy": [2,3], "cost": 0, "needs": ["dry"], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Пострибай у резинки","need":"Три метри білизняної гумки, зв’язаної в кільце.","first":"Двоє стають у гумку й натягують її на рівні кісточок, третій стрибає. Якщо вас двоє, натягни гумку на два стільці."}
+  },
+  {
+    "id": "kozaky", "kind": "move", "time": [2], "who": "gk", "where": "o", "energy": [3], "cost": 1, "needs": ["daylight","dry"], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Зіграй у «Козаків-розбійників»","need":"Крейда й дві команди.","first":"Розбійники тікають і малюють крейдою стрілки на асфальті. Козаки рахують до ста й ідуть по стрілках шукати."}
+  },
+  {
+    "id": "five-names", "kind": "move", "time": [1], "who": "pgk", "where": "o", "energy": [2], "cost": 0, "needs": ["daylight","dry"], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Зіграй у «Я знаю п’ять імен»","need":"М’яч.","first":"Відбивай м’яч об землю й на кожен удар кажи слово: «Я знаю п’ять імен дівчат: Оля раз, Ганна два…» Хто збився, передає м’яч."}
+  },
+  {
+    "id": "swing", "kind": "calm", "time": [1], "who": "spk", "where": "o", "energy": [1,2], "cost": 0, "needs": ["dry"], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Погойдайся на гойдалці","need":"Дитячий майданчик неподалік.","first":"Знайди вільну гойдалку. Розгойдайся так високо, як подобалося в дитинстві, а потім дай гойдалці зупинитися самій."}
+  },
+  {
+    "id": "cardboard-slide", "kind": "move", "time": [1,2], "who": "spgk", "where": "o", "energy": [2,3], "cost": 0, "needs": ["daylight"], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"З’їдь із гірки на картонці","need":"Сніг, гірка й шматок картону або клейонки.","first":"Обери схил без дерев і доріг унизу. Сідай на картонку й піднімай ноги."}
+  },
+  {
+    "id": "ice-cream", "kind": "calm", "time": [1], "who": "spgk", "where": "o", "energy": [1], "cost": 1, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"З’їж морозиво у вафельному стаканчику на лавці","need":"Кіоск із морозивом і лавка.","first":"Купи найпростіший пломбір. Їж повільно й нікуди не йди, доки не доїси."}
+  },
+  {
+    "id": "ferris", "kind": "explore", "time": [2], "who": "spgk", "where": "o", "energy": [1,2], "cost": 1, "needs": ["daylight","dry"], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Покатайся на колесі огляду або каруселі","need":"Парк з атракціонами й гроші на квиток.","first":"Обери атракціон, на який у дитинстві була найдовша черга. З колеса огляду знайди свій будинок."}
+  },
+  {
+    "id": "childhood-yard", "kind": "explore", "time": [2,3], "who": "sp", "where": "o", "energy": [1,2], "cost": 0, "needs": ["daylight"], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Навідайся у двір свого дитинства","need":"Адреса, де минуло дитинство, якщо вона в цьому місті.","first":"Пройди від дому до школи тією самою дорогою. Порахуй, що лишилося на місці, а що зникло."}
+  },
+  {
+    "id": "school-album", "kind": "calm", "time": [1,2], "who": "spg", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Погортай шкільний випускний альбом","need":"Випускний альбом або шкільні фото.","first":"Знайди себе на спільному фото. Про кожного в ряду спробуй згадати ім’я й одну історію."}
+  },
+  {
+    "id": "old-letters", "kind": "calm", "time": [1,2], "who": "s", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Перечитай старі листи й листівки","need":"Коробка з листами, листівками чи записками.","first":"Розклади їх за роками. Відклади одну листівку, на яку хочеться відповісти вже зараз."}
+  },
+  {
+    "id": "childhood-day", "kind": "make", "time": [1,2], "who": "s", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Запиши один день зі свого дитинства","need":"Зошит і ручка.","first":"Обери звичайний день, не свято. Почни з того, що було видно з вікна твоєї кімнати."}
+  },
+  {
+    "id": "letter-to-child", "kind": "make", "time": [1], "who": "s", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Напиши листа собі в дитинство","need":"Папір і ручка.","first":"Почни зі слів «Привіт, тобі зараз десять». Розкажи про три речі, які справдилися."}
+  },
+  {
+    "id": "friends-book", "kind": "people", "time": [1,2], "who": "spg", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Заведи анкету для друзів","need":"Зошит і кольорові ручки.","first":"На першій сторінці напиши запитання: улюблена пісня, страва, мрія. Дай зошит заповнити першій людині, яка зайде в гості."}
+  },
+  {
+    "id": "school-friends", "kind": "people", "time": [1], "who": "s", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Знайди когось зі шкільних друзів","need":"Телефон або спільні знайомі.","first":"Згадай, хто сидів із тобою за однією партою. Подзвони й запропонуй зустрітися цього місяця."}
+  },
+  {
+    "id": "reunion", "kind": "people", "time": [3], "who": "g", "where": "i", "energy": [2], "cost": 1, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Збери друзів дитинства на вечір спогадів","need":"Троє-четверо людей і старі фото.","first":"Попроси кожного принести одне фото й одну річ із тих часів. Починайте з питання: «А пам’ятаєш?»"}
+  },
+  {
+    "id": "youth-disco", "kind": "move", "time": [1,2], "who": "spg", "where": "i", "energy": [2,3], "cost": 0, "needs": ["power"], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Влаштуй дискотеку з музикою своєї юності","need":"Колонка або програвач і вільна кімната.","first":"Склади список із десяти пісень, під які танцювалося на шкільних дискотеках. Вимкни верхнє світло."}
+  },
+  {
+    "id": "cassette", "kind": "calm", "time": [1,2], "who": "sp", "where": "i", "energy": [1], "cost": 0, "needs": ["power"], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Послухай стару касету або платівку","need":"Магнітофон чи програвач і записи з антресолей.","first":"Обери касету без підпису. Слухай з того місця, де вона колись зупинилася."}
+  },
+  {
+    "id": "filmstrip", "kind": "people", "time": [1,2], "who": "pgk", "where": "i", "energy": [1], "cost": 0, "needs": ["power"], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Подивися діафільми на стіні","need":"Діапроєктор, плівки й біле простирадло.","first":"Повісь простирадло, вимкни світло й читай підписи вголос за ролями."}
+  },
+  {
+    "id": "film-camera", "kind": "explore", "time": [2,3], "who": "sp", "where": "o", "energy": [1,2], "cost": 2, "needs": ["daylight"], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Відзніми плівку на старий фотоапарат","need":"Плівковий фотоапарат і одна плівка.","first":"У тебе лише 36 кадрів, тому перед кожним порахуй до трьох. Знімай людей, а не краєвиди."}
+  },
+  {
+    "id": "sweet-sausage", "kind": "make", "time": [2], "who": "spgk", "where": "i", "energy": [1,2], "cost": 1, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Зроби солодку ковбаску з печива","need":"500 г печива, 200 г масла, банка згущеного молока й 3 ложки какао.","first":"Поламай печиво руками на шматочки, не кришачи на порох. Змішай із м’яким маслом, згущеним молоком і какао, загорни ковбаскою в пергамент і поклади в холодильник на три години."}
+  },
+  {
+    "id": "french-toast", "kind": "make", "time": [1], "who": "spgk", "where": "i", "energy": [1,2], "cost": 0, "needs": ["power"], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Насмаж грінок у яйці з молоком","need":"Батон, 2 яйця, пів склянки молока, дрібка солі й ложка цукру.","first":"Збий яйця з молоком, сіллю й цукром. Вмочай скибки з обох боків і смаж на маслі до золотавої скоринки."}
+  },
+  {
+    "id": "model-kit", "kind": "make", "time": [3], "who": "sk", "where": "i", "energy": [1,2], "cost": 2, "needs": ["light"], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Склей збірну модель, як у дитинстві","need":"Набір збірної моделі, клей і кусачки.","first":"Спершу прочитай інструкцію до кінця. Відокремлюй деталі лише тоді, коли вони потрібні, і спершу приміряй без клею."}
+  },
+  {
+    "id": "beads", "kind": "make", "time": [2], "who": "sk", "where": "i", "energy": [1], "cost": 1, "needs": ["light"], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Сплети фенечку з бісеру","need":"Бісер двох кольорів, волосінь і тонка голка.","first":"Набери чотири бісерини й пройди крізь першу ще раз, щоб вийшло кільце. Далі набирай по три й проходь крізь ту бісерину, з якої вийшла волосінь."}
+  },
+  {
+    "id": "parents-then", "kind": "people", "time": [1,2], "who": "pg", "where": "i", "energy": [1], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Розпитай батьків, якими вони були у твоєму віці","need":"Хтось із батьків або старших родичів і чай.","first":"Назви свій вік і спитай, де вони тоді жили, ким працювали й про що мріяли."}
+  },
+  {
+    "id": "porch-bench", "kind": "calm", "time": [1,2], "who": "spg", "where": "o", "energy": [1], "cost": 0, "needs": ["dry"], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Посидь на лавці біля під’їзду","need":"Лавка у дворі й жменя насіння чи яблуко.","first":"Сядь без телефона в руках. Привітайся з кожним, хто проходить повз."}
+  },
+  {
+    "id": "edible", "kind": "move", "time": [1], "who": "pgk", "where": "i", "energy": [1,2], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Зіграй у «Їстівне-неїстівне»","need":"М’яч.","first":"Ведучий кидає м’яч і називає слово. Якщо це їжа, м’яч треба зловити, якщо ні, відбити."}
+  },
+  {
+    "id": "sea-waves", "kind": "move", "time": [1], "who": "gk", "where": "i", "energy": [2], "cost": 0, "needs": [], "only": [], "places": [], "tags": ["nostalgia"],
+    "uk": {"title":"Зіграй у «Море хвилюється»","need":"Четверо чи більше гравців і трохи місця.","first":"Ведучий відвертається й каже: «Море хвилюється раз, море хвилюється два, море хвилюється три, морська фігура, замри!» Хто поворухнувся, стає ведучим."}
   }
 ]
