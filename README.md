@@ -89,7 +89,7 @@ Each pack lists up to 40 places per category, nearest to the city centre first: 
 
 An activity shows places when its `places` field names one of those categories. The data is only as good as OpenStreetMap is for that city. To fix a wrong or missing place, edit it on [openstreetmap.org](https://www.openstreetmap.org) and the next weekly run picks it up.
 
-To add a city, add one line to `data/cities.config.json` and run the update workflow.
+To add a city, add one line to `data/cities.config.json` with its centre and radius. Pushing that change to `main` starts the update workflow, which builds the new pack and redeploys the site.
 
 ## Contributing
 

@@ -1,7 +1,7 @@
 name: Update city packs
 
 # Rebuilds data/cities/*.json from OpenStreetMap and commits whatever changed, so the packs live in
-# the repository. Runs every Monday night and on demand from the Actions tab.
+# the repository. Runs every Monday night, when the city list changes, and on demand from the Actions tab.
 #
 # By default it downloads the Ukraine extract from download.geofabrik.de and picks the places out
 # of it, which does not depend on any query server. The "overpass" source asks the public Overpass
@@ -9,6 +9,10 @@ name: Update city packs
 on:
   schedule:
     - cron: "17 3 * * 1"
+  # Adding or changing a city builds its pack straight away.
+  push:
+    branches: [main]
+    paths: ["data/cities.config.json"]
   workflow_dispatch:
     inputs:
       cities:
