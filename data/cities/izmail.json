@@ -1,0 +1,87 @@
+{
+  "id": "izmail",
+  "updated": "2026-12-11",
+  "source": "© OpenStreetMap contributors, ODbL 1.0",
+  "places": {
+    "library": [
+      {"n":"ПП \"Фірма\"Бізнес-Партнер\"","h":"Mo-Fr 09:00-17:00","lat":45.35018,"lon":28.83664},
+      {"n":"Центральна міська бібліотека ім. І.П. Котляревського","e":"Central City Library. I.P. Kotlyarevskogo","lat":45.34062,"lon":28.83219},
+      {"n":"Центральна дитяча бібліотека","lat":45.35668,"lon":28.82325},
+      {"n":"Бібліотека № 4","e":"Library No. 4","h":"Mo-Th, Su 10:00-17:00","lat":45.34978,"lon":28.81866},
+      {"n":"Бібліотека ІДГУ","w":"http://lib.idgu.edu.ua/","lat":45.36061,"lon":28.81853},
+      {"n":"Дитяча бібліотека","h":"Mo-Fr 10:00-17:00","lat":45.36543,"lon":28.82723}
+    ],
+    "museum": [
+      {"n":"Історико-краєзнавчий музей Придунав'я","e":"Lower Danube Museum of Regional History","h":"Mo-Su 09:00-17:00","w":"http://pridunavie.com.ua/","lat":45.3442,"lon":28.83404},
+      {"n":"Музей О. В. Суворова","e":"Alexander Suvorov Museum","h":"Mo, We-Su 09:00-17:00","w":"https://hero.izmail-city.com/muzei/museum.html","lat":45.34261,"lon":28.83541},
+      {"n":"Картинна галерея","e":"Art Gallery","w":"https://museum-portal.com/ua/museum/izmail-art-gallery","lat":45.33748,"lon":28.83333},
+      {"n":"Діорама «Штурм фортеці Ізмаїл»","h":"PH,Mo-Su 09:00-17:00","lat":45.3392,"lon":28.80669}
+    ],
+    "arts": [
+      {"n":"Палац культури ім. Тараса Шевченкa","e":"Taras Shevchenko Palace of Culture","lat":45.34513,"lon":28.83641},
+      {"n":"Міський центр культури ім. Петра Чакіра","e":"Petro Chakyr City Culture Centre","lat":45.34074,"lon":28.83107},
+      {"n":"Будинок культури","e":"House of Culture","lat":45.37003,"lon":28.78784}
+    ],
+    "community": [
+      {"n":"Вільна","h":"We-Su 11:00-20:00","lat":45.35272,"lon":28.83222},
+      {"n":"Куявський","lat":45.34237,"lon":28.83256},
+      {"n":"Pro Ізмаїл","lat":45.3687,"lon":28.81292}
+    ],
+    "market": [
+      {"n":"Центральний ринок","e":"Main Marketplace","lat":45.34298,"lon":28.8401}
+    ],
+    "viewpoint": [
+      {"n":"","lat":45.33901,"lon":28.81409}
+    ],
+    "bowling": [
+      {"n":"Bessarabia","lat":45.33426,"lon":28.83319}
+    ],
+    "sauna": [
+      {"n":"Царська баня","lat":45.38272,"lon":28.83479}
+    ],
+    "table_tennis": [
+      {"n":"","lat":45.34916,"lon":28.83707},
+      {"n":"","lat":45.35317,"lon":28.83827},
+      {"n":"","lat":45.35546,"lon":28.81696},
+      {"n":"","lat":45.34414,"lon":28.80776}
+    ],
+    "park": [
+      {"n":"Університетський сквер","e":"Universytetskyi Square","lat":45.34972,"lon":28.83599},
+      {"n":"Бесарабський сквер","e":"Besarabskyi Square","lat":45.34834,"lon":28.83576},
+      {"n":"Сквер Незламності","e":"Nezlamnosti Square","lat":45.35225,"lon":28.83632},
+      {"n":"Семінарський сквер","e":"Seminarskyi Square","lat":45.34702,"lon":28.83553},
+      {"n":"Сонячний сквер","e":"Soniachnyi Square","lat":45.35176,"lon":28.83832},
+      {"n":"Студентський сквер","e":"Studentskyi Square","lat":45.35335,"lon":28.83651},
+      {"n":"Шевченківський сквер","e":"Shevchenkivskyi Square","lat":45.34539,"lon":28.83525},
+      {"n":"Театральний сквер","e":"Teatralnyi Square","lat":45.34547,"lon":28.83611},
+      {"n":"Тульчианівський сквер","e":"Tulchyanivskyi Square","lat":45.34411,"lon":28.83504},
+      {"n":"Український сквер","e":"Ukrainskyi Square","lat":45.35559,"lon":28.83689},
+      {"n":"Парк пам'яті","e":"Pamiaty Park","lat":45.35613,"lon":28.82827},
+      {"n":"Літературний сквер","e":"Literaturnyi Square","lat":45.34284,"lon":28.83478},
+      {"n":"Сквер Капітана Семенюка","e":"Kapitana Semeniuka Square","lat":45.34432,"lon":28.82617},
+      {"n":"Клушинський сквер","e":"Klushinskyi Square","h":"24/7","lat":45.35527,"lon":28.82529},
+      {"n":"Центральний сквер","e":"Tsentralnyi Square","lat":45.34207,"lon":28.83607},
+      {"n":"Чкаловський сквер","e":"Chkalovskyi Square","lat":45.34512,"lon":28.84277},
+      {"n":"Міський сад","e":"City Garden","lat":45.34104,"lon":28.83334},
+      {"n":"Свято-Покровський сквер","e":"Sviato-Pokrovskyi Square","lat":45.34085,"lon":28.83498},
+      {"n":"Барановський сквер","e":"Baranovskyi Square","lat":45.35906,"lon":28.83751},
+      {"n":"Грецький сквер","e":"Hretskyi Square","lat":45.33892,"lon":28.83407},
+      {"n":"Шкільний сквер","e":"Shkilnyi Square","lat":45.33756,"lon":28.83387},
+      {"n":"Матроський сквер","e":"Matroskiy Square","lat":45.33664,"lon":28.83366},
+      {"n":"Свято-Георгіївський сквер","e":"Sviato-Heorhiivskyi Square","lat":45.36291,"lon":28.83839},
+      {"n":"Госпітальний сквер","e":"Hospitalnyi Square","lat":45.33549,"lon":28.83343},
+      {"n":"Парк Дружби народів","e":"Druzhby Narodiv Park","lat":45.33107,"lon":28.83234},
+      {"n":"Свято-Нікольський сквер","e":"Sviato-Nikolskyi Square","lat":45.33303,"lon":28.84784},
+      {"n":"Придунайський парк","e":"Prydunaiskyi Park","lat":45.34101,"lon":28.80807}
+    ],
+    "second_hand": [
+      {"n":"Bros","h":"08:30-18:00","lat":45.34913,"lon":28.83278},
+      {"n":"Євроодяг","h":"Tu-Su 10:00-15:00","lat":45.34424,"lon":28.83882},
+      {"n":"British Mix","h":"Mo 08:00-16:00; Tu-Fr 08:00-19:00; Sa-Su 09:00-19:00","lat":45.35152,"lon":28.82353},
+      {"n":"British Mix","lat":45.3423,"lon":28.83784}
+    ],
+    "books": [
+      {"n":"Panda Books","h":"Mo-Fr 09:00-18:00; Sa-Su 10:00-17:00","lat":45.35641,"lon":28.82567}
+    ]
+  }
+}
